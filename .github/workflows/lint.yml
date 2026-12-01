@@ -128,6 +128,12 @@ jobs:
           # lockfile's commitlint. Super Linter's bundled copy is older and
           # rejects the shared config (header-breaking-change).
           VALIDATE_GIT_COMMITLINT: false
+          # On pull requests Super Linter formats its summary with the
+          # project's Prettier, whose node_modules (installed on the runner)
+          # don't load inside its container. The status checks still report
+          # each linter; galeed.link never saves the summary either.
+          ENABLE_GITHUB_ACTIONS_STEP_SUMMARY: false
+          ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT: false
           # Agent skills are third-party files, installed as-is; odd/ and
           # .impeccable/ are agent logs in Spanish, which codespell reads as
           # English typos. Super Linter matches absolute paths
