@@ -51,5 +51,5 @@ npm run verify      # all of the above
 - Branch flow: `feature/ggc-<n>-<slug>` → PR into `preview` → PR into `main`.
 - A pre-commit GGA review enforces `AGENTS.md` (no unused exports, no `any`,
   tokens, logical properties).
-- Legacy folders `assets/`, `html/`, `design/`, `sprites/` and `prepros.config`
-  are untracked leftovers of the old Pug site; do not build on them.
+- Legacy folders `design/` and `sprites/` are untracked leftovers of the old Pug
+  site; do not build on them.
