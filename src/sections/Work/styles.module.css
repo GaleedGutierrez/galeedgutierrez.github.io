@@ -32,11 +32,21 @@
 	   would cover it whole. */
 	@media (width >= 48em) {
 		grid-template-columns: 1fr 1fr;
+		align-items: start;
 		margin-block-start: -18svh;
+	}
+}
 
-		/* The second column runs a step lower: a staggered wall. */
-		& .item:nth-child(even) {
-			margin-block-start: var(--space-2xl);
+/* Each column stacks its own tiles, so the gap between them never depends
+   on the other column. */
+.column {
+	display: grid;
+	gap: var(--space-xl);
+
+	/* The second column runs a step lower: a staggered wall. */
+	@media (width >= 48em) {
+		& + & {
+			padding-block-start: var(--space-2xl);
 		}
 	}
 }

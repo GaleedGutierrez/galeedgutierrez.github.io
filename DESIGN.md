@@ -255,9 +255,10 @@ and close with `xl`.
   properties throughout.
 - **Splits:** text-heavy sections use a 5fr / 7fr grid with the heading in the
   narrow column, sticky on wide screens.
-- **The work wall:** two columns from 48em, the even column dropped by `2xl`
-  into a staggered wall, riding over a sticky ghost heading. One column on
-  phones, where the heading would be covered.
+- **The work wall:** two independent columns from 48em (first half of the
+  projects left, so source order stays chronological), the right one dropped by
+  `2xl` into a staggered wall, each with its own `xl` gap, riding over a sticky
+  ghost heading. One column on phones, where the heading would be covered.
 - **Measure:** body copy stops at 62ch; statements stop at 28 to 32ch; service
   descriptions at 40ch.
 - **Header:** 80px tall, avatar left, nav and theme toggle right. Below 48em

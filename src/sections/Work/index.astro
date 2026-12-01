@@ -9,6 +9,11 @@ import styles from './styles.module.css';
 
 const t = getDictionary(Astro.currentLocale);
 const projects = getFeaturedProjects(4);
+// Two independent columns, so a long title in one never stretches the other.
+// The first half goes left: source order stays chronological on phones and
+// for screen readers.
+const half = Math.ceil(projects.length / 2);
+const columns = [projects.slice(0, half), projects.slice(half)];
 ---
 
 <section
@@ -23,13 +28,17 @@ const projects = getFeaturedProjects(4);
 		>
 			{t.work.heading}
 		</h2>
-		<ul class={styles.grid}>
-			{projects.map((project) => (
-				<li class={styles.item}>
-					<ProjectTile project={project} />
-				</li>
+		<div class={styles.grid}>
+			{columns.map((column) => (
+				<ul class={styles.column}>
+					{column.map((project) => (
+						<li>
+							<ProjectTile project={project} />
+						</li>
+					))}
+				</ul>
 			))}
-		</ul>
+		</div>
 	</div>
 	<a
 		class={styles.all}
