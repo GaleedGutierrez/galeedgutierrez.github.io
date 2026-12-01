@@ -17,7 +17,7 @@
 }
 
 .body {
-	max-inline-size: min(100%, 640px);
+	max-inline-size: min(100%, calc(640 * var(--rem-scale)));
 
 	@mixin statement;
 }

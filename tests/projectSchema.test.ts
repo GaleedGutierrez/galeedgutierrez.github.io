@@ -49,6 +49,14 @@ describe('buildProjectSchema', () => {
 		});
 	});
 
+	it('gives the node a fragment @id without spaces or accents', () => {
+		const node = build({ project });
+
+		expect(node['@id']).toBe(`${String(node.url)}#work`);
+		expect(String(node['@id'])).toMatch(/^https:\/\/[\w.\/\-]+#work$/v);
+		expect(node.creator).toStrictEqual({ '@id': PERSON_ID });
+	});
+
 	it('leaves the image out when the project has none', () => {
 		expect(build({ project })).not.toHaveProperty('image');
 	});
