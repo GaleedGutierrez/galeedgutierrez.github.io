@@ -19,6 +19,7 @@
 	--fw-black: 900;
 
 	/* Sizes: fluid between 360px and 1440px viewports (postcss-utopia). */
+	--f-hero-name: 37vi; /* the hero name fills the viewport width */
 	--f-display-xl: utopia.clamp(72, 220); /* ghost section headings */
 	--f-display-lg: utopia.clamp(56, 136); /* contact close, service titles */
 	--f-display-md: utopia.clamp(36, 72); /* project titles */
@@ -30,6 +31,7 @@
 
 	/* Line height */
 	--lh-display: 0.88;
+	--lh-hero-name: 0.8;
 	--lh-statement: 1.12;
 	--lh-body: 1.55;
 

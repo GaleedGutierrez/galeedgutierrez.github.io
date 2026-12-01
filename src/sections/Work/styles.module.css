@@ -1,0 +1,59 @@
+.work {
+	position: relative;
+	display: grid;
+	gap: var(--space-xl);
+	padding: var(--space-xl) var(--gutter);
+}
+
+/* The ghost heading sticks only while the tiles pass over it. */
+.wall {
+	display: grid;
+}
+
+/* The heading sits behind the work at poster scale and stays while the
+   tiles scroll over it. */
+.ghost {
+	position: sticky;
+	inset-block-start: 30svh;
+	z-index: var(--z-base);
+	color: var(--color-fg-dim);
+	text-align: center;
+
+	@mixin display var(--f-display-xl);
+}
+
+.grid {
+	position: relative;
+	z-index: var(--z-raised);
+	display: grid;
+	gap: var(--space-xl) var(--space-l);
+	margin-block-start: -18svh;
+
+	@media (width >= 48em) {
+		grid-template-columns: 1fr 1fr;
+
+		/* The second column runs a step lower: a staggered wall. */
+		& .item:nth-child(even) {
+			margin-block-start: var(--space-2xl);
+		}
+	}
+}
+
+.all {
+	position: relative;
+	z-index: var(--z-raised);
+	display: inline-flex;
+	gap: var(--space-s);
+	align-items: center;
+	justify-self: start;
+	text-decoration-line: underline;
+	text-decoration-thickness: calc(3 * var(--rem-scale));
+	text-underline-offset: 0.12em;
+
+	@mixin display var(--f-display-md);
+}
+
+.arrow {
+	block-size: 0.7em;
+	inline-size: 0.7em;
+}

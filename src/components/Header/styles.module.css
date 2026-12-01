@@ -1,4 +1,6 @@
 .header {
+	position: relative;
+	z-index: var(--z-header);
 	display: flex;
 	gap: var(--space-m);
 	align-items: center;

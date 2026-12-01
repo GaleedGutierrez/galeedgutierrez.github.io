@@ -1,0 +1,37 @@
+.badge {
+	display: block;
+	block-size: utopia.clamp(120, 200);
+	inline-size: utopia.clamp(120, 200);
+	border-radius: 50%;
+	color: inherit;
+}
+
+.ring {
+	overflow: visible;
+	block-size: 100%;
+	inline-size: 100%;
+
+	/* Turns with the page scroll, never on its own (no pause control needed). */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: scroll()) and (animation-range: 0% 100%) {
+			animation: badge-turn linear both;
+			animation-timeline: scroll(root);
+		}
+	}
+}
+
+.text {
+	font-family: var(--font-display);
+	font-size: 17px;
+	font-stretch: var(--fs-condensed);
+	font-weight: var(--fw-semibold);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	fill: currentcolor;
+}
+
+@keyframes badge-turn {
+	to {
+		rotate: 720deg;
+	}
+}

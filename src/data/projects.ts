@@ -21,7 +21,7 @@ interface ProjectCase {
 }
 
 /** One project, personal or freelance, in the shape every page reads. */
-interface ProjectEntry {
+export interface ProjectEntry {
 	id: number;
 	kind: ProjectKind;
 	slug: string;

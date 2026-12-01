@@ -1,0 +1,45 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import ProjectTile from '@/components/ProjectTile/index.astro';
+import { getFeaturedProjects } from '@/data/projects';
+import { getDictionary } from '@/i18n';
+
+import styles from './styles.module.css';
+
+const t = getDictionary(Astro.currentLocale);
+const projects = getFeaturedProjects(4);
+---
+
+<section
+	aria-labelledby="proyectos-heading"
+	class={styles.work}
+	id="proyectos"
+>
+	<div class={styles.wall}>
+		<h2
+			class={styles.ghost}
+			id="proyectos-heading"
+		>
+			{t.work.heading}
+		</h2>
+		<ul class={styles.grid}>
+			{projects.map((project) => (
+				<li class={styles.item}>
+					<ProjectTile project={project} />
+				</li>
+			))}
+		</ul>
+	</div>
+	<a
+		class={styles.all}
+		href="/proyectos/"
+	>
+		{t.work.seeAll}
+		<Icon
+			aria-hidden="true"
+			class={styles.arrow}
+			name="lucide:arrow-right"
+		/>
+	</a>
+</section>

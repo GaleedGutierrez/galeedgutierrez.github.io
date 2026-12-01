@@ -18,3 +18,21 @@
 :root:not([data-theme]) [data-theme-toggle] {
 	visibility: hidden;
 }
+
+/* Text that comes up from dim to full ink as it crosses the viewport. The
+   static state (no support, reduced motion) is full ink. */
+.scroll-lit {
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) and (animation-range: entry) {
+			animation: scroll-lit linear both;
+			animation-timeline: view();
+			animation-range: entry 10% cover 40%;
+		}
+	}
+}
+
+@keyframes scroll-lit {
+	from {
+		color: var(--color-fg-dim);
+	}
+}

@@ -85,7 +85,6 @@ export const es = {
 	contact: {
 		heading: 'Hablemos de tu proyecto',
 		lead: 'Escríbeme por un proyecto freelance o una búsqueda de desarrollo frontend.',
-		socialHeading: 'También estoy en',
 	},
 	footer: {
 		credit: 'Diseño y desarrollo de Galeed Gutierrez.',

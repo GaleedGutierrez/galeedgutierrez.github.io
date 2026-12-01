@@ -1,0 +1,46 @@
+---
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+
+import type { ProjectEntry } from '@/data/projects';
+import { getDictionary } from '@/i18n';
+
+import styles from './styles.module.css';
+
+interface Props {
+	project: ProjectEntry;
+	/** Above the fold: load eagerly. */
+	eager?: boolean;
+}
+
+const { project, eager = false } = Astro.props;
+const t = getDictionary(Astro.currentLocale);
+const { default: screenshot } = await project.screenshot;
+const kind = project.kind === 'freelance' ? t.work.freelance : t.work.personal;
+---
+
+<a
+	class={styles.tile}
+	href={project.path}
+>
+	<Picture
+		alt=""
+		class={styles.image}
+		formats={['avif', 'webp']}
+		loading={eager ? 'eager' : 'lazy'}
+		sizes="(width >= 48em) 48vw, 100vw"
+		src={screenshot}
+		widths={[480, 800, 1200]}
+	/>
+	<span class={styles.meta}>
+		{kind} · {project.context}
+	</span>
+	<span class={styles.title}>
+		<span>{project.title}</span>
+		<Icon
+			aria-hidden="true"
+			class={styles.arrow}
+			name="lucide:arrow-up-right"
+		/>
+	</span>
+</a>

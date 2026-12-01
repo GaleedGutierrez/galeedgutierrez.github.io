@@ -1,0 +1,69 @@
+.services {
+	display: grid;
+	gap: var(--space-xl);
+	padding: var(--space-2xl) var(--gutter);
+	margin-block-start: var(--space-xl);
+	background-color: var(--color-inverse-bg);
+	color: var(--color-inverse-fg);
+}
+
+.heading {
+	@mixin display var(--f-display-xl);
+}
+
+.list {
+	display: grid;
+}
+
+.item {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--space-s) var(--space-l);
+	align-items: center;
+	padding-block: var(--space-l);
+	border-block-start: var(--rule) solid var(--color-inverse-dim);
+
+	@media (width >= 64em) {
+		grid-template-columns: auto 6fr 5fr;
+	}
+}
+
+/* The icon and the title come up to full ink as the service reaches the
+   middle of the screen; the description stays readable throughout. */
+.icon,
+.title {
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) and (animation-range: entry) {
+			animation: service-lit linear both;
+			animation-timeline: view();
+			animation-range: entry 40% cover 45%;
+		}
+	}
+}
+
+.icon {
+	block-size: utopia.clamp(48, 120);
+	inline-size: utopia.clamp(48, 120);
+	stroke-width: 1.25;
+}
+
+.title {
+	@mixin display var(--f-display-lg);
+}
+
+.description {
+	grid-column: 1 / -1;
+	max-inline-size: 40ch;
+
+	@mixin body var(--f-body-lg);
+
+	@media (width >= 64em) {
+		grid-column: auto;
+	}
+}
+
+@keyframes service-lit {
+	from {
+		color: var(--color-inverse-dim);
+	}
+}
