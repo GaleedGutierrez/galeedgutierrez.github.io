@@ -1,0 +1,10 @@
+# Cloudflare static asset headers (Pages reads this file). The build appends
+# the Content-Security-Policy to the /* rule (optimize() in astro.config.mjs).
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Vite names these files by content hash, so they never change in place.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

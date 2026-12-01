@@ -1,0 +1,37 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import { getDictionary } from '@/i18n';
+
+import styles from './styles.module.css';
+
+const t = getDictionary(Astro.currentLocale);
+---
+
+<button
+	class={styles.toggle}
+	data-theme-toggle
+	type="button"
+>
+	<span data-when="light">
+		<Icon
+			aria-hidden="true"
+			name="lucide:moon"
+			size={20}
+		/>
+		<span class="sr-only">{t.a11y.themeToDark}</span>
+	</span>
+	<span data-when="dark">
+		<Icon
+			aria-hidden="true"
+			name="lucide:sun"
+			size={20}
+		/>
+		<span class="sr-only">{t.a11y.themeToLight}</span>
+	</span>
+</button>
+<script>
+	import { initTheme } from '@/scripts/theme';
+
+	initTheme();
+</script>

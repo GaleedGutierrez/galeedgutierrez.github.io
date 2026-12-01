@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import { getProjects } from '@/data/projects';
+import ProjectDetail from '@/sections/ProjectDetail/index.astro';
+
+export const getStaticPaths = (() => {
+	const projects = getProjects();
+
+	return projects.map((project, index) => ({
+		// '/blog/personal-projects/29/shop-co/' becomes 'personal-projects/29/shop-co'
+		params: { path: project.path.replaceAll(/^\/blog\/|\/$/g, '') },
+		props: {
+			project,
+			next: projects[(index + 1) % projects.length] ?? project,
+		},
+	}));
+}) satisfies GetStaticPaths;
+
+const { project, next } = Astro.props;
+---
+
+<ProjectDetail
+	next={next}
+	project={project}
+/>

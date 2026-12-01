@@ -1,0 +1,26 @@
+.toggle {
+	display: grid;
+	place-items: center;
+	block-size: var(--avatar-size);
+	inline-size: var(--avatar-size);
+	border: var(--rule) solid var(--color-rule-strong);
+	border-radius: 50%;
+	transition:
+		background-color var(--duration-fast) var(--ease-out-expo),
+		color var(--duration-fast) var(--ease-out-expo);
+
+	&:hover {
+		background-color: var(--color-fg);
+		color: var(--color-bg);
+	}
+
+	/* Show the action for the theme on screen. */
+	& [data-when] {
+		display: none;
+	}
+
+	:root[data-theme="light"] & [data-when="light"],
+	:root[data-theme="dark"] & [data-when="dark"] {
+		display: contents;
+	}
+}

@@ -1,0 +1,55 @@
+/* Opaque like its screenshot: the ghost heading behind the work shows only
+   between tiles, never under their text. */
+.tile {
+	display: grid;
+	gap: var(--space-s);
+	background-color: var(--color-bg);
+	text-decoration: none;
+}
+
+.image {
+	object-fit: cover;
+	object-position: 50% 0;
+	overflow: hidden;
+	block-size: auto;
+	inline-size: 100%;
+	transition: scale var(--duration-slow) var(--ease-out-expo);
+	aspect-ratio: 16 / 10;
+
+	@media (prefers-reduced-motion: no-preference) {
+		.tile:hover & {
+			scale: 1.02;
+		}
+	}
+}
+
+.meta {
+	color: var(--color-fg-muted);
+}
+
+.title {
+	display: flex;
+	gap: var(--space-m);
+	justify-content: space-between;
+	align-items: flex-start;
+
+	@mixin display var(--f-display-md);
+}
+
+.arrow {
+	flex-shrink: 0;
+	block-size: 0.7em;
+	inline-size: 0.7em;
+	transition: translate var(--duration-base) var(--ease-out-expo);
+	stroke-width: 1.5;
+
+	@media (prefers-reduced-motion: no-preference) {
+		.tile:hover & {
+			translate: 0.08em -0.08em;
+		}
+	}
+}
+
+.tile:focus-visible {
+	outline-offset: var(--space-xs);
+}

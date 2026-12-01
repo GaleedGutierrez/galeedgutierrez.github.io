@@ -1,0 +1,48 @@
+.contact {
+	display: grid;
+	gap: var(--space-m);
+	padding: var(--space-2xl) var(--gutter) var(--space-xl);
+}
+
+.heading {
+	max-inline-size: 12ch;
+
+	@mixin display var(--f-display-xl);
+}
+
+.lead {
+	max-inline-size: 28ch;
+
+	@mixin statement;
+}
+
+.email {
+	display: flex;
+	gap: var(--space-m);
+	justify-content: space-between;
+	align-items: center;
+	padding-block: var(--space-m);
+	border-block-end: var(--rule) solid var(--color-rule-strong);
+	margin-block-start: var(--space-l);
+	text-decoration: none;
+}
+
+.address {
+	overflow-wrap: anywhere;
+
+	@mixin display var(--f-display-md), none;
+}
+
+.arrow {
+	flex-shrink: 0;
+	block-size: utopia.clamp(36, 72);
+	inline-size: utopia.clamp(36, 72);
+	transition: translate var(--duration-base) var(--ease-out-expo);
+	stroke-width: 1.25;
+
+	@media (prefers-reduced-motion: no-preference) {
+		.email:hover & {
+			translate: var(--space-xs) calc(-1 * var(--space-xs));
+		}
+	}
+}

@@ -1,0 +1,190 @@
+---
+import '@fontsource-variable/hubot-sans/wdth.css';
+import '@fontsource-variable/mona-sans/wght.css';
+import '@styles/index.css';
+
+import hubotSans from '@fontsource-variable/hubot-sans/files/hubot-sans-latin-wdth-normal.woff2?url';
+import monaSans from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
+import { education } from '@galeedgutierrez/shared-assets';
+import { SEO } from 'astro-seo';
+import { Schema } from 'astro-seo-schema';
+import type { Thing } from 'schema-dts';
+
+import Footer from '@/components/Footer/index.astro';
+import Header from '@/components/Header/index.astro';
+import { buildEducationSchema } from '@/data/educationSchema';
+import { person, PERSON_ID, SITE_URL, WEBSITE_ID } from '@/data/site';
+import { getDictionary } from '@/i18n';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** Error pages: noindex, no canonical and no JSON-LD. */
+	noindex?: boolean;
+	/** Extra JSON-LD nodes for this page (a project, the project list). */
+	schema?: Thing[];
+}
+
+const t = getDictionary(Astro.currentLocale);
+const {
+	title = t.meta.homeTitle,
+	description = t.meta.homeDescription,
+	noindex = false,
+	schema = [],
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+// astro-seo leaves out the canonical tag only for null.
+// eslint-disable-next-line unicorn/no-null -- see above
+const canonicalTag = noindex ? null : canonical;
+const studies = buildEducationSchema(education);
+const [givenName, ...familyNames] = person.name.split(' ');
+---
+
+<!doctype html>
+<html lang={t.meta.lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			content="width=device-width, initial-scale=1"
+			name="viewport"
+		/>
+		<!-- Follow the OS text size. Requires never setting font-size on html. -->
+		<meta
+			content="scale"
+			name="text-scale"
+		/>
+		<meta
+			content="light dark"
+			name="color-scheme"
+		/>
+		<!-- Resolve the theme before first paint (src/scripts/theme.ts owns the
+			 toggle; this copy only reads the stored preference). -->
+		<script is:inline>
+			(() => {
+				const root = document.documentElement;
+				let pref = 'system';
+				try {
+					const stored = localStorage.getItem('galeed:theme');
+					if (stored === 'light' || stored === 'dark') pref = stored;
+				} catch {
+					/* storage blocked: stay on system */
+				}
+				const resolved =
+					pref === 'system'
+						? window.matchMedia('(prefers-color-scheme: dark)')
+								.matches
+							? 'dark'
+							: 'light'
+						: pref;
+				// setAttribute (not dataset): PurgeCSS must see "data-theme".
+				root.setAttribute('data-theme', resolved);
+				root.setAttribute('data-theme-pref', pref);
+				root.style.colorScheme = resolved;
+			})();
+		</script>
+		<link
+			as="font"
+			crossorigin
+			href={hubotSans}
+			rel="preload"
+			type="font/woff2"
+		/>
+		<link
+			as="font"
+			crossorigin
+			href={monaSans}
+			rel="preload"
+			type="font/woff2"
+		/>
+		<link
+			href="/favicon.ico"
+			rel="icon"
+			sizes="32x32"
+		/>
+		<link
+			href="/favicon.svg"
+			rel="icon"
+			type="image/svg+xml"
+		/>
+		<link
+			href="/apple-touch-icon.png"
+			rel="apple-touch-icon"
+		/>
+		<link
+			href="/sitemap-index.xml"
+			rel="sitemap"
+		/>
+		<SEO
+			canonical={canonicalTag}
+			description={description}
+			extend={{
+				meta: [{ name: 'author', content: person.name }],
+			}}
+			noindex={noindex}
+			openGraph={{
+				basic: {
+					title,
+					type: 'website',
+					image: `${SITE_URL}/apple-touch-icon.png`,
+					url: canonical,
+				},
+				optional: {
+					description,
+					locale: t.meta.ogLocale,
+					siteName: person.name,
+				},
+			}}
+			title={title}
+		/>
+		{!noindex && (
+			<Schema
+				item={{
+					'@context': 'https://schema.org',
+					'@graph': [
+						{
+							'@type': 'WebSite',
+							'@id': WEBSITE_ID,
+							url: `${SITE_URL}/`,
+							name: person.name,
+							inLanguage: 'es-AR',
+							publisher: { '@id': PERSON_ID },
+						},
+						{
+							'@type': 'Person',
+							'@id': PERSON_ID,
+							name: person.name,
+							alternateName: [...person.alternateName],
+							givenName,
+							familyName: familyNames.join(' '),
+							url: `${SITE_URL}/`,
+							jobTitle: person.jobTitle,
+							email: `mailto:${person.email}`,
+							address: {
+								'@type': 'PostalAddress',
+								addressRegion: person.region,
+								addressCountry: 'AR',
+							},
+							sameAs: Object.values(person.socialLinks),
+							...studies,
+						},
+						...schema,
+					],
+				}}
+			/>
+		)}
+	</head>
+	<body id="top">
+		<a
+			class="skip-link"
+			href="#main"
+		>
+			{t.a11y.skipLink}
+		</a>
+		<Header />
+		<main id="main">
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

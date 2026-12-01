@@ -1,23 +1,26 @@
+# Top-most EditorConfig file. Prettier and shfmt read it too: indent_style,
+# indent_size, max_line_length and quote_type become their options.
 root = true
 
 [*]
 charset = utf-8
-indent_style = tab
-indent_size = 4
+end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
+indent_style = tab
+indent_size = 4
 max_line_length = 80
-spaces_around_operators = true
-indent_brace_style = K&R
-curly_bracket_next_line = false
-end_of_line = lf
 
-[*.{ts,js}]
+# Prettier's singleQuote. .astro covers the frontmatter; HTML attributes
+# keep double quotes (jsxSingleQuote).
+[*.{ts,tsx,mts,cts,js,jsx,cjs,mjs,astro}]
 quote_type = single
 
-[*.md]
-max_line_length = off
-trim_trailing_whitespace = false
+# YAML can't indent with tabs.
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
 
-[CHANGELOG.md]
-indent_size = false
+[*.md]
+indent_style = space
+indent_size = 2

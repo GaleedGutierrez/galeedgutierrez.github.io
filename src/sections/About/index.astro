@@ -1,0 +1,46 @@
+---
+import { education } from '@galeedgutierrez/shared-assets';
+
+import { getDictionary } from '@/i18n';
+
+import styles from './styles.module.css';
+
+const t = getDictionary(Astro.currentLocale);
+const studies = education.filter((study) => study.status !== 'unfinished');
+const year = (date: Date): string => String(date.getFullYear());
+---
+
+<section
+	aria-labelledby="sobre-mi-heading"
+	class={styles.about}
+	id="sobre-mi"
+>
+	<h2
+		class={styles.heading}
+		id="sobre-mi-heading"
+	>
+		{t.about.heading}
+	</h2>
+	<div class={styles.content}>
+		<p class:list={[styles.lead, 'scroll-lit']}>{t.about.lead}</p>
+		{t.about.body.map((paragraph) => (
+			<p class:list={[styles.body, 'scroll-lit']}>{paragraph}</p>
+		))}
+		<div class={styles.studies}>
+			<h3 class={styles.subheading}>{t.about.studiesHeading}</h3>
+			<ul class={styles.list}>
+				{studies.map((study) => (
+					<li class={styles.study}>
+						<span class={styles.title}>{study.title}</span>
+						<span class={styles.meta}>
+							{study.institution.name} · {year(study.startDate)}–
+							{study.endDate === undefined
+								? t.about.inProgress.toLowerCase()
+								: year(study.endDate)}
+						</span>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+</section>

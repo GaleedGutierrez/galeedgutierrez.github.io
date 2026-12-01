@@ -1,0 +1,38 @@
+/* Visible only while focused: the skip link. */
+.skip-link {
+	position: fixed;
+	inset-block-start: var(--space-xs);
+	inset-inline-start: var(--space-xs);
+	z-index: var(--z-skip-link);
+	padding: var(--space-xs) var(--space-s);
+	background-color: var(--color-fg);
+	color: var(--color-bg);
+	translate: 0 -200%;
+
+	&:focus-visible {
+		translate: 0;
+	}
+}
+
+/* Hidden while the head script sets the theme. */
+:root:not([data-theme]) [data-theme-toggle] {
+	visibility: hidden;
+}
+
+/* Text that comes up from dim to full ink as it crosses the viewport. The
+   static state (no support, reduced motion) is full ink. */
+.scroll-lit {
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) and (animation-range: entry) {
+			animation: scroll-lit linear both;
+			animation-timeline: view();
+			animation-range: entry 10% cover 40%;
+		}
+	}
+}
+
+@keyframes scroll-lit {
+	from {
+		color: var(--color-fg-muted);
+	}
+}
