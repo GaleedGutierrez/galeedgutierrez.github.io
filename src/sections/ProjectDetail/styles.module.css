@@ -1,0 +1,143 @@
+.project {
+	display: grid;
+	gap: var(--space-xl);
+	padding: var(--space-l) var(--gutter) var(--space-xl);
+}
+
+.back {
+	display: inline-flex;
+	gap: var(--space-xs);
+	align-items: center;
+	justify-self: start;
+}
+
+.intro {
+	display: grid;
+	gap: var(--space-m);
+}
+
+.kind {
+	color: var(--color-fg-muted);
+}
+
+.title {
+	overflow-wrap: anywhere;
+
+	@mixin display var(--f-display-xl);
+}
+
+.description {
+	max-inline-size: 32ch;
+
+	@mixin statement;
+}
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-s);
+}
+
+.link {
+	display: inline-flex;
+	gap: var(--space-xs);
+	align-items: center;
+	padding: var(--space-xs) var(--space-m);
+	border: var(--rule) solid var(--color-rule-strong);
+	border-radius: 999px;
+	text-decoration: none;
+	transition:
+		background-color var(--duration-fast) var(--ease-out-expo),
+		color var(--duration-fast) var(--ease-out-expo);
+
+	&:hover {
+		background-color: var(--color-fg);
+		color: var(--color-bg);
+	}
+
+	@mixin body var(--f-body-lg);
+}
+
+.private {
+	color: var(--color-fg-muted);
+}
+
+.screenshot {
+	block-size: auto;
+	inline-size: 100%;
+}
+
+.facts {
+	display: grid;
+	gap: var(--space-m);
+
+	@media (width >= 48em) {
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	}
+}
+
+.fact {
+	display: grid;
+	gap: var(--space-2xs);
+	align-content: start;
+	padding-block-start: var(--space-s);
+	border-block-start: var(--rule) solid var(--color-rule-strong);
+
+	& dt {
+		color: var(--color-fg-muted);
+	}
+
+	& dd {
+		@mixin body var(--f-body-lg);
+	}
+}
+
+.case {
+	display: grid;
+	gap: var(--space-m);
+
+	@media (width >= 64em) {
+		grid-template-columns: 5fr 7fr;
+	}
+}
+
+.case-heading {
+	@mixin display var(--f-display-lg);
+}
+
+.case-list {
+	display: grid;
+	gap: var(--space-s);
+
+	& li {
+		@mixin statement;
+	}
+}
+
+.next {
+	display: grid;
+	gap: var(--space-xs);
+	padding-block-start: var(--space-m);
+	border-block-start: var(--rule) solid var(--color-rule-strong);
+	text-decoration: none;
+}
+
+.next-label {
+	color: var(--color-fg-muted);
+}
+
+.next-title {
+	display: flex;
+	gap: var(--space-m);
+	justify-content: space-between;
+	align-items: center;
+
+	@mixin display var(--f-display-lg);
+}
+
+.next-arrow {
+	flex-shrink: 0;
+	block-size: 0.6em;
+	inline-size: 0.6em;
+	stroke-width: 1.5;
+}

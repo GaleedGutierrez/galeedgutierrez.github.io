@@ -1,0 +1,162 @@
+---
+import { getImage, Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+
+import type { ProjectEntry } from '@/data/projects';
+import { buildProjectSchema } from '@/data/projectSchema';
+import { getDictionary } from '@/i18n';
+import Layout from '@/layouts/Layout/index.astro';
+import { formatMonthYear } from '@/utils/date';
+
+import styles from './styles.module.css';
+
+interface Props {
+	project: ProjectEntry;
+	next: ProjectEntry;
+}
+
+const { project, next } = Astro.props;
+const t = getDictionary(Astro.currentLocale);
+const { default: screenshot } = await project.screenshot;
+const kind = project.kind === 'freelance' ? t.work.freelance : t.work.personal;
+const date = formatMonthYear(project.date, t.meta.lang);
+const results = project.case?.results;
+const caseSections = [
+	{ heading: t.project.challenges, items: project.case?.challenges ?? [] },
+	{ heading: t.project.solutions, items: project.case?.solutions ?? [] },
+	{
+		heading: t.project.results,
+		items: results
+			? [
+					...results.metrics,
+					...results.businessImpact,
+					...results.technicalAchievements,
+				]
+			: [],
+	},
+	{ heading: t.project.lessons, items: project.case?.lessons ?? [] },
+].filter((section) => section.items.length > 0);
+const links = [
+	{ href: project.liveUrl, label: t.project.liveSite },
+	{ href: project.repositoryUrl, label: t.project.repository },
+].filter(
+	(link): link is { href: string; label: string } => link.href !== undefined,
+);
+const { src: imageUrl } = await getImage({
+	src: screenshot,
+	format: 'webp',
+	width: 1024,
+});
+---
+
+<Layout
+	description={project.description}
+	schema={[buildProjectSchema({ project, imageUrl })]}
+	title={`${project.title} · ${kind} · Galeed Gutierrez`}
+>
+	<article
+		aria-labelledby="project-title"
+		class={styles.project}
+	>
+		<a
+			class={styles.back}
+			href="/proyectos/"
+		>
+			<Icon
+				aria-hidden="true"
+				name="lucide:arrow-left"
+			/>
+			{t.project.back}
+		</a>
+		<header class={styles.intro}>
+			<h1
+				class={styles.title}
+				id="project-title"
+			>
+				{project.title}
+			</h1>
+			<p class={styles.kind}>{kind}</p>
+			<p class={styles.description}>{project.description}</p>
+			{links.length > 0 ? (
+				<ul class={styles.links}>
+					{links.map(({ href, label }) => (
+						<li>
+							<a
+								class={styles.link}
+								href={href}
+								rel="noopener"
+								target="_blank"
+							>
+								{label}
+								<Icon
+									aria-hidden="true"
+									name="lucide:arrow-up-right"
+								/>
+								<span class="sr-only">
+									{t.a11y.opensInNewTab}
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class={styles.private}>{t.project.private}</p>
+			)}
+		</header>
+		<Picture
+			alt={`${t.a11y.screenshotAlt} ${project.title}`}
+			class={styles.screenshot}
+			formats={['avif', 'webp']}
+			loading="eager"
+			sizes="100vw"
+			src={screenshot}
+			widths={[640, 1024, 1600]}
+		/>
+		<dl class={styles.facts}>
+			<div class={styles.fact}>
+				<dt>{t.project.context}</dt>
+				<dd>{project.context}</dd>
+			</div>
+			{project.role && (
+				<div class={styles.fact}>
+					<dt>{t.project.role}</dt>
+					<dd>{project.role}</dd>
+				</div>
+			)}
+			<div class={styles.fact}>
+				<dt>{t.project.date}</dt>
+				<dd>{date}</dd>
+			</div>
+			<div class={styles.fact}>
+				<dt>{t.project.technologies}</dt>
+				<dd>
+					{project.technologies.map(({ name }) => name).join(', ')}
+				</dd>
+			</div>
+		</dl>
+		{caseSections.map(({ heading, items }) => (
+			<section class={styles.case}>
+				<h2 class={styles['case-heading']}>{heading}</h2>
+				<ul class={styles['case-list']}>
+					{items.map((item) => (
+						<li class="scroll-lit">{item}</li>
+					))}
+				</ul>
+			</section>
+		))}
+		<a
+			class={styles.next}
+			href={next.path}
+		>
+			<span class={styles['next-label']}>{t.project.next}</span>
+			<span class={styles['next-title']}>
+				{next.title}
+				<Icon
+					aria-hidden="true"
+					class={styles['next-arrow']}
+					name="lucide:arrow-right"
+				/>
+			</span>
+		</a>
+	</article>
+</Layout>

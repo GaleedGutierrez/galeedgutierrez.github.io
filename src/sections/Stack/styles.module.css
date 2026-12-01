@@ -1,0 +1,59 @@
+.stack {
+	overflow: clip;
+	padding-block: var(--space-m);
+	border-block: var(--rule) solid var(--color-rule-strong);
+	margin-inline: var(--gutter);
+}
+
+/* Static: every name, wrapped. With scroll-driven animation: one line that
+   slides as the band crosses the viewport. */
+.track {
+	display: flex;
+	gap: var(--space-m);
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-m);
+}
+
+.copy {
+	display: none;
+}
+
+.name {
+	&::after {
+		content: " ·" / "";
+	}
+
+	@mixin display var(--f-display-lg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) and (animation-range: entry) {
+		.track {
+			inline-size: max-content;
+			animation: stack-slide linear both;
+			animation-timeline: view();
+		}
+
+		.row {
+			flex-wrap: nowrap;
+		}
+
+		.copy {
+			display: flex;
+		}
+	}
+}
+
+@keyframes stack-slide {
+	from {
+		translate: 0;
+	}
+
+	to {
+		translate: -50%;
+	}
+}

@@ -1,0 +1,43 @@
+:root {
+	--rem-scale: calc(1rem / 16);
+
+	/* Faces come from Fontsource (variable). The fallbacks are metric-close
+	   condensed and grotesque system faces, so a slow font load does not
+	   reflow the page. */
+	--font-display:
+		"Hubot Sans Variable", "Arial Narrow", "Roboto Condensed", sans-serif;
+	--font-text:
+		"Mona Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	/* Width axis of the display face (font-stretch). */
+	--fs-condensed: 75%;
+
+	/* Weights */
+	--fw-regular: 400;
+	--fw-medium: 500;
+	--fw-semibold: 600;
+	--fw-black: 900;
+
+	/* Sizes: fluid between 360px and 1440px viewports (postcss-utopia). */
+
+	/* The hero name fills the content box between the gutters: "GALEED" is
+	   2.568em wide, so 0.385 of it leaves a hair of air. */
+	--f-hero-name: calc((100vi - 2 * var(--gutter)) * 0.385);
+	--f-display-xl: utopia.clamp(72, 220); /* ghost headings, contact */
+	--f-display-lg: utopia.clamp(56, 136); /* services, case headings */
+	--f-display-md: utopia.clamp(36, 72); /* project titles */
+	--f-display-sm: utopia.clamp(28, 44); /* project page subheads */
+	--f-statement: utopia.clamp(26, 48); /* hero and about statements */
+	--f-body-lg: utopia.clamp(18, 24);
+	--f-body: utopia.clamp(16, 18);
+
+	/* Line height */
+	--lh-display: 0.88;
+	--lh-hero-name: 0.8;
+	--lh-statement: 1.12;
+	--lh-body: 1.55;
+
+	/* Tracking */
+	--ls-display: -0.01em;
+	--ls-statement: -0.02em;
+}

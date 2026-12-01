@@ -1,0 +1,42 @@
+html {
+	background-color: var(--color-bg);
+	color: var(--color-fg);
+	scroll-behavior: smooth;
+	scrollbar-gutter: stable;
+	scrollbar-color: var(--color-fg-muted) var(--color-bg);
+
+	/* Never set font-size here: the page follows the OS text size. */
+
+	@media (prefers-reduced-motion: reduce) {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	overflow-x: clip;
+	accent-color: var(--color-fg);
+	caret-color: var(--color-fg);
+
+	@mixin body;
+}
+
+a {
+	color: inherit;
+	text-decoration-thickness: var(--rule);
+	text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+	outline: calc(2 * var(--rem-scale)) solid var(--color-fg);
+	outline-offset: calc(3 * var(--rem-scale));
+}
+
+::selection {
+	background-color: var(--color-fg);
+	color: var(--color-bg);
+}
+
+/* Anchor targets land clear of the sticky header. */
+[id] {
+	scroll-margin-block-start: var(--header-block-size);
+}

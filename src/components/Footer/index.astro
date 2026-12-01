@@ -1,0 +1,48 @@
+---
+import { person } from '@/data/site';
+import { getDictionary } from '@/i18n';
+
+import styles from './styles.module.css';
+
+const t = getDictionary(Astro.currentLocale);
+const links = [
+	{ href: '/proyectos/', label: t.nav.projects },
+	{ href: '/#servicios', label: t.nav.services },
+	{ href: '/#sobre-mi', label: t.nav.about },
+	{ href: '/#contacto', label: t.nav.contact },
+];
+const social = [
+	{ href: person.socialLinks.github, label: 'GitHub' },
+	{ href: person.socialLinks.linkedin, label: 'LinkedIn' },
+	{ href: person.socialLinks.x, label: 'X' },
+	{ href: person.socialLinks.linkHub, label: 'galeed.link' },
+];
+---
+
+<footer class={styles.footer}>
+	<ul class={styles.list}>
+		{links.map(({ href, label }) => (
+			<li>
+				<a href={href}>{label}</a>
+			</li>
+		))}
+	</ul>
+	<ul class={styles.list}>
+		{social.map(({ href, label }) => (
+			<li>
+				<a
+					href={href}
+					rel="me noopener"
+					target="_blank"
+				>
+					{label}
+					<span class="sr-only">{t.a11y.opensInNewTab}</span>
+				</a>
+			</li>
+		))}
+	</ul>
+	<p class={styles.credit}>
+		{t.footer.credit}
+		<a href="#top">{t.footer.backToTop}</a>
+	</p>
+</footer>

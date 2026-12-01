@@ -1,0 +1,14 @@
+/* Settings: custom properties only */
+@import "./settings/index.css";
+
+/* Tools: mixins (no CSS on their own) */
+@import "./tools/index.css";
+
+/* Generic: reset, in @layer reset */
+@import "./generic/index.css";
+
+/* Elements: bare HTML elements */
+@import "./elements/index.css";
+
+/* Utilities: last, so they win */
+@import "./utilities/index.css";

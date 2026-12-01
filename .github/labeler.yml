@@ -1,0 +1,121 @@
+---
+# Area labels from the files a pull request changes (actions/labeler, globs are
+# minimatch). The type label comes from the title: see workflows/labeler.yml.
+# Colors and descriptions live in labels.yml.
+
+"area: components":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/components/**"
+          - "src/sections/**"
+          - "src/layouts/**"
+          - "src/pages/*.astro"
+          - "src/pages/*.module.css"
+          - "src/scripts/**"
+          - "src/icons/**"
+
+"area: styles":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/styles/**"
+          - "src/**/*.css"
+          - "uno.config.ts"
+          - "postcss.config.js"
+
+"area: content":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/data/site.ts"
+          - "src/i18n/**"
+          - "src/assets/**"
+          - "src/utils/**"
+
+"area: projects":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/data/projects.ts"
+          - "src/pages/proyectos/**"
+          - "src/pages/blog/**"
+          - "src/sections/ProjectDetail/**"
+
+"area: seo":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/layouts/Layout/**"
+          - "public/robots.txt"
+          - "public/favicon.*"
+          - "public/*.png"
+
+"area: security":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "public/_headers"
+          - "SECURITY.md"
+          - ".github/workflows/codeql.yml"
+          - ".github/linters/trivy.yaml"
+
+"area: build":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "astro.config.mjs"
+          - "package.json"
+          - "package-lock.json"
+          - "tsconfig.json"
+          - ".nvmrc"
+          - "src/env.d.ts"
+
+"area: ci":
+  - changed-files:
+      # One file must match both: the templates are Markdown, so they are docs.
+      - all-globs-to-any-file:
+          - ".github/**"
+          - "!.github/**/*.md"
+
+"area: tests":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "tests/**"
+          - "**/*.test.ts"
+          - "vitest.config.ts"
+          - "playwright.config.ts"
+          - "lighthouserc.mjs"
+
+"area: tooling":
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".husky/**"
+          - ".vscode/**"
+          - ".github/linters/**"
+          - "eslint.config.js"
+          - "commitlint.config.ts"
+          - "prettier.config.*"
+          - ".markdownlint-cli2.mjs"
+          - ".textlintrc.cjs"
+          - ".stylelintrc.json"
+          - ".lintstagedrc.js"
+          - ".gga"
+          - ".*ignore"
+          - ".editorconfig"
+          - ".gitattributes"
+
+"area: docs":
+  - any:
+      # Root-level Markdown only: the skills under .agents/ and .claude/ are
+      # Markdown too, and belong to area: agents. So does CLAUDE.md: nearly
+      # every pull request updates it, which put area: docs on all of them.
+      - changed-files:
+          - all-globs-to-any-file:
+              - "*.md"
+              - "!CLAUDE.md"
+      - changed-files:
+          - any-glob-to-any-file:
+              - ".github/**/*.md"
+              - "LICENSE"
+
+"area: agents":
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".agents/**"
+          - ".claude/**"
+          - "CLAUDE.md"
+          - "skills-lock.json"

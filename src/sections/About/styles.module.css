@@ -1,0 +1,71 @@
+.about {
+	display: grid;
+	gap: var(--space-l);
+	padding: var(--space-2xl) var(--gutter) var(--space-xl);
+
+	@media (width >= 64em) {
+		grid-template-columns: 5fr 7fr;
+	}
+}
+
+.heading {
+	align-self: start;
+
+	@mixin display var(--f-display-lg);
+
+	@media (width >= 64em) {
+		position: sticky;
+		inset-block-start: var(--space-l);
+	}
+}
+
+.content {
+	display: grid;
+	gap: var(--space-m);
+}
+
+.lead {
+	@mixin statement;
+}
+
+.body {
+	max-inline-size: var(--measure);
+
+	@mixin body var(--f-body-lg);
+}
+
+.studies {
+	display: grid;
+	gap: var(--space-s);
+	padding-block-start: var(--space-l);
+}
+
+.subheading {
+	@mixin display var(--f-display-sm);
+}
+
+.list {
+	border-block-start: var(--rule) solid var(--color-rule);
+}
+
+.study {
+	display: grid;
+	gap: var(--space-2xs);
+	padding-block: var(--space-s);
+	border-block-end: var(--rule) solid var(--color-rule);
+
+	@media (width >= 48em) {
+		grid-template-columns: 1fr auto;
+		column-gap: var(--space-m);
+		align-items: baseline;
+	}
+}
+
+.title {
+	@mixin body var(--f-body-lg), var(--fw-medium);
+}
+
+.meta {
+	color: var(--color-fg-muted);
+	font-variant-numeric: tabular-nums;
+}
