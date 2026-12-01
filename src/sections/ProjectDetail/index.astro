@@ -1,9 +1,9 @@
 ---
-import { Picture } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 
 import type { ProjectEntry } from '@/data/projects';
-import { PERSON_ID, SITE_URL } from '@/data/site';
+import { buildProjectSchema } from '@/data/projectSchema';
 import { getDictionary } from '@/i18n';
 import Layout from '@/layouts/Layout/index.astro';
 import { formatMonthYear } from '@/utils/date';
@@ -42,23 +42,16 @@ const links = [
 ].filter(
 	(link): link is { href: string; label: string } => link.href !== undefined,
 );
-const url = new URL(project.path, SITE_URL).href;
+const { src: imageUrl } = await getImage({
+	src: screenshot,
+	format: 'webp',
+	width: 1024,
+});
 ---
 
 <Layout
 	description={project.description}
-	schema={[
-		{
-			'@type': 'CreativeWork',
-			'@id': `${url}#work`,
-			url,
-			name: project.title,
-			description: project.description,
-			dateCreated: project.date.toISOString(),
-			creator: { '@id': PERSON_ID },
-			keywords: project.technologies.map(({ name }) => name).join(', '),
-		},
-	]}
+	schema={[buildProjectSchema({ project, imageUrl })]}
 	title={`${project.title} · ${kind} · Galeed Gutierrez`}
 >
 	<article

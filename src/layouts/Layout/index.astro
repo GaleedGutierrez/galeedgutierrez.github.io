@@ -5,12 +5,14 @@ import '@styles/index.css';
 
 import hubotSans from '@fontsource-variable/hubot-sans/files/hubot-sans-latin-wdth-normal.woff2?url';
 import monaSans from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
+import { education } from '@galeedgutierrez/shared-assets';
 import { SEO } from 'astro-seo';
 import { Schema } from 'astro-seo-schema';
 import type { Thing } from 'schema-dts';
 
 import Footer from '@/components/Footer/index.astro';
 import Header from '@/components/Header/index.astro';
+import { buildEducationSchema } from '@/data/educationSchema';
 import { person, PERSON_ID, SITE_URL, WEBSITE_ID } from '@/data/site';
 import { getDictionary } from '@/i18n';
 
@@ -35,6 +37,7 @@ const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 // astro-seo leaves out the canonical tag only for null.
 // eslint-disable-next-line unicorn/no-null -- see above
 const canonicalTag = noindex ? null : canonical;
+const studies = buildEducationSchema(education);
 const [givenName, ...familyNames] = person.name.split(' ');
 ---
 
@@ -163,6 +166,7 @@ const [givenName, ...familyNames] = person.name.split(' ');
 								addressCountry: 'AR',
 							},
 							sameAs: Object.values(person.socialLinks),
+							...studies,
 						},
 						...schema,
 					],

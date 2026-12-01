@@ -9,6 +9,7 @@ import {
 } from '@galeedgutierrez/shared-assets';
 
 import { SITE_URL } from '@/data/site';
+import { toSafeUrl } from '@/utils/safeUrl';
 
 type ProjectKind = 'personal' | 'freelance';
 
@@ -92,8 +93,8 @@ const toPersonalEntry = (project: PersonalProject): ProjectEntry => {
 		screenshot: project.screenshot,
 		date: project.date,
 		context: `${project.course.name} · ${project.course.platform}`,
-		liveUrl: project.url,
-		repositoryUrl: project.repository,
+		liveUrl: toSafeUrl(project.url),
+		repositoryUrl: toSafeUrl(project.repository),
 		isHighlighted: false,
 	};
 };
@@ -114,7 +115,7 @@ const toFreelanceEntry = (project: FreelanceProject): ProjectEntry => {
 		date: project.endDate ?? project.startDate,
 		context: project.client.industry,
 		role: project.scope.myRole,
-		liveUrl: isPublic ? project.demoUrl : undefined,
+		liveUrl: isPublic ? toSafeUrl(project.demoUrl) : undefined,
 		case: {
 			challenges: project.challenges,
 			solutions: project.solutions,

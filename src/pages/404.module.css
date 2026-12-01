@@ -7,7 +7,7 @@
 }
 
 .code {
-	color: var(--color-fg-dim);
+	color: var(--color-fg-ghost);
 
 	@mixin display var(--f-hero-name), uppercase, var(--lh-hero-name);
 }
