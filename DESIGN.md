@@ -281,13 +281,13 @@ that needs to stand forward inverts or overlaps; nothing lifts on a shadow.
 
 ## Shapes
 
-Images and sections are square-cornered: project tiles crop to 4:5, index
-thumbnails to 4:3, both anchored to the top of the screenshot. Curvature is
-reserved for three small, deliberate forms: circles (the avatar, the theme
-toggle, the badge) and the pill outline of project links. Dividers are 1px
-hairlines (`--rule`), soft between list rows and full ink under actions and
-above fact columns. Arrows and service icons are drawn SVG strokes (1.25 to 1.5
-width) that scale with their text.
+Images and sections are square-cornered: project tiles and index thumbnails show
+the screenshot at its own 16:10, anchored to the top (the rare 16:9 shot loses a
+sliver at the sides). Curvature is reserved for three small, deliberate forms:
+circles (the avatar, the theme toggle, the badge) and the pill outline of
+project links. Dividers are 1px hairlines (`--rule`), soft between list rows and
+full ink under actions and above fact columns. Arrows and service icons are
+drawn SVG strokes (1.25 to 1.5 width) that scale with their text.
 
 ### Named Rules
 
@@ -316,14 +316,17 @@ marks are round, and they are fully round. No intermediate radius exists.
 
 ### Project Tile
 
-- Square-cornered 4:5 screenshot, muted metadata line, then the title in Display
-  MD with a drawn diagonal arrow. Hover scales the image to 1.02 over 640ms and
-  nudges the arrow up and right; both only without reduced motion.
+- Square-cornered 16:10 screenshot, then the title in Display MD with a drawn
+  diagonal arrow, then a muted metadata line. The tile is opaque (page ground),
+  so the ghost heading behind the work shows only between tiles. Hover scales
+  the image to 1.02 over 640ms and nudges the arrow up and right; both only
+  without reduced motion.
 
 ### Project Row (index)
 
-- Grayscale 4:3 thumbnail, Display SM title, muted metadata, tabular year and a
-  drawn arrow, ruled underneath. The thumbnail regains color on hover or focus.
+- Grayscale 16:10 thumbnail, Display SM title, muted metadata, tabular year and
+  a drawn arrow, ruled underneath. The thumbnail regains color on hover or
+  focus.
 
 ### Facts and Lists
 

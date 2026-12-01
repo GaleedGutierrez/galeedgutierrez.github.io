@@ -47,7 +47,7 @@
 	inline-size: 100%;
 	transition: filter var(--duration-base) var(--ease-out-expo);
 	filter: grayscale(1);
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 16 / 10;
 
 	.row:hover &,
 	.row:focus-visible & {

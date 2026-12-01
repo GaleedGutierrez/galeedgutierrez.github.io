@@ -1,6 +1,9 @@
+/* Opaque like its screenshot: the ghost heading behind the work shows only
+   between tiles, never under their text. */
 .tile {
 	display: grid;
 	gap: var(--space-s);
+	background-color: var(--color-bg);
 	text-decoration: none;
 }
 
@@ -11,7 +14,7 @@
 	block-size: auto;
 	inline-size: 100%;
 	transition: scale var(--duration-slow) var(--ease-out-expo);
-	aspect-ratio: 4 / 5;
+	aspect-ratio: 16 / 10;
 
 	@media (prefers-reduced-motion: no-preference) {
 		.tile:hover & {
