@@ -1,4 +1,7 @@
-**/*_normalize.scss
-/node_modules/*
-/**/main.css
-/**/index.css
+# Build and test output (stylelint doesn't read .gitignore; it skips
+# node_modules/ on its own).
+dist/
+lighthouse-report/
+.lighthouseci/
+playwright-report/
+test-results/

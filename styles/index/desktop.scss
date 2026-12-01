@@ -1,9 +1,0 @@
-/* stylelint-disable no-invalid-position-at-import-rule */
-@use "../settings/variables";
-
-/* stylelint-disable-next-line media-feature-name-no-unknown */
-@media screen and (width >= variables.$screen-desktop) {
-	// Organisms
-	@import "../organisms/about-me/aboutMe-desktop";
-	@import "../organisms/porfolio/portfolio-desktop";
-}
