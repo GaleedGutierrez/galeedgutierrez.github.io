@@ -1,0 +1,55 @@
+# CLAUDE.md
+
+Guidance for Claude Code in this repository. Code review rules live in
+`AGENTS.md`; product truth in `PRODUCT.md`.
+
+## What this is
+
+Personal portfolio of Galeed Gutierrez at galeedgutierrez.com: a static Astro +
+TypeScript site deployed to Cloudflare Pages. UI copy is Spanish today and
+i18n-ready; commit messages are Spanish Conventional Commits.
+
+## Commands
+
+```sh
+npm run dev         # astro dev on :4321
+npm run build       # galeed-git-history && astro build (post-build optimize: purge, subset fonts, inline CSS, CSP into dist/_headers)
+npm run lint:all    # eslint + stylelint + prettier
+npm run typecheck   # astro check
+npm test            # vitest run (tests/)
+npm run verify      # all of the above
+```
+
+## Architecture
+
+- **Configs are shared, never copied**: `@galeedgutierrez/frontend-config`
+  (prettier, postcss with utopia 360–1440, `optimize()`, `getLastModified()`),
+  `@galeedgutierrez/tsconfig/astro.json` (aliases `@/*`),
+  `@galeedgutierrez/eslint-config` (`galeed()`).
+- **Content comes from `@galeedgutierrez/shared-assets`**: projects, education,
+  technologies and images. `src/data/projects.ts` maps them to `ProjectEntry`
+  with routes taken from each project's `blogPostUrl`
+  (`/blog/<kind>-projects/<id>/<slug>/`), rendered by
+  `src/pages/blog/[...path].astro`.
+- **UI strings** live in `src/i18n/es.ts`; read them with
+  `getDictionary(Astro.currentLocale)`. Add a locale by adding a dictionary and
+  the Astro `i18n.locales` entry.
+- **Layout**: `src/layouts/Layout` (SEO, JSON-LD `@graph`, theme script before
+  paint), `src/components/*` and `src/sections/*`, one folder each with
+  `index.astro` + `styles.module.css`.
+- **CSS**: ITCSS in `src/styles` (settings tokens with `light-dark()`, tools
+  mixins `display`/`statement`/`body`, generic, elements, utilities) plus CSS
+  Modules. Stylelint moves `@mixin` after declarations, so overrides go in as
+  mixin parameters. Class names are kebab-case BEM.
+- **Motion**: scroll-driven animations only, inside
+  `prefers-reduced-motion: no-preference` and
+  `@supports (animation-timeline: view())`; the static state is the final
+  composition.
+
+## Conventions
+
+- Branch flow: `feature/ggc-<n>-<slug>` → PR into `preview` → PR into `main`.
+- A pre-commit GGA review enforces `AGENTS.md` (no unused exports, no `any`,
+  tokens, logical properties).
+- Legacy folders `assets/`, `html/`, `design/`, `sprites/` and `prepros.config`
+  are untracked leftovers of the old Pug site; do not build on them.

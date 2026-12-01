@@ -23,7 +23,6 @@ skills-lock.json
 /design/*
 /sprites/*
 /odd/*
-CLAUDE.md
 
 # CodeGraph index (also in .git/info/exclude, which the linters do not read)
 /.codegraph/*

@@ -1,0 +1,30 @@
+.not-found {
+	display: grid;
+	gap: var(--space-m);
+	align-content: center;
+	min-block-size: calc(100svh - var(--header-block-size));
+	padding: var(--space-xl) var(--gutter);
+}
+
+.code {
+	color: var(--color-fg-dim);
+
+	@mixin display var(--f-hero-name), uppercase, var(--lh-hero-name);
+}
+
+.title {
+	@mixin display var(--f-display-md);
+}
+
+.body {
+	max-inline-size: min(100%, 640px);
+
+	@mixin statement;
+}
+
+.cta {
+	display: inline-flex;
+	gap: var(--space-xs);
+	align-items: center;
+	justify-self: start;
+}

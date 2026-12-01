@@ -19,9 +19,9 @@ Branch: `feature/ggc-27-portfolio-astro` (from `origin/main`). Delivery: ask-on-
 | --- | --- | --- | --- | --- |
 | T1 | S1, S2, S4 | inline | done | `0bdb7f9`; build, lint, prettier pass; GGA review passed; native review unavailable (`lens_context_budget_exceeded`) |
 | T2 | S3, S7 | inline | done | layout, tokens, i18n, data module; RED then GREEN (10 tests); lint, stylelint, typecheck pass |
-| T3 | S3, S6 | inline | pending | |
-| T4 | S5 | inline | pending | |
-| T5 | S4 | inline | pending | |
+| T3 | S3, S6 | inline | done | `287f15c`; GGA passed; assessed medium, not due (under_budget) |
+| T4 | S5 | inline | done | `4f9200f`; 33 pages build; 11 tests; GGA passed; medium, not due |
+| T5 | S4 | inline | done | T5 commit (404 page, CLAUDE.md rewrite, .prettierignore) |
 | T6 | S1-S7 | inline + impeccable finish reviewer | pending | |
 
 - T1: scaffold Astro 7 + TS, shared configs, shared-assets, remove the legacy stack, build passes.
@@ -41,3 +41,12 @@ Route evidence: no Writer trigger reason (units depend on T1/T2 and run in seque
 - L5: project page routes follow shared-assets `blogPostUrl` (`/blog/personal-projects/<id>/<slug>/`) instead of the suggested `/proyectos/<id>`, so the single source of truth and existing links agree. Freelance projects have no URL in the data: they mirror the pattern under `/blog/freelance-projects/<id>/<slug>/`.
 - L6: T1 assessed high (item 5, dependencies and deploy headers); native review START refused with `lens_context_budget_exceeded` (30k lines, mostly legacy deletions and the lockfile). Recorded as unavailable; later UI commits stay small. `gentle-ai sync` ran first to clear `managed_assets_outdated`. Leftover untracked legacy folders (`assets/`, `html/`, `prepros.config`) were not deleted: the deletion was denied; the user decides.
 - L4: template analysis: monochrome, ultra-condensed display (Thunder, commercial: not used), grotesk body, scroll-driven hero reveal, scroll-lit paragraphs, staggered 2-column work grid over a ghost heading, marquee band, dark numbered services, giant contact close with a rotating circular badge.
+- L7 (2026-11-30): T2 `967fe45`, T3 `287f15c`, T4 `4f9200f` done; lint, stylelint, typecheck, 11 tests and build pass. User paused the work ("Hace un stop momentaneo, te digo cuando continuar"). Next: T5 (404, `.prettierignore` cleanup, CLAUDE.md rewrite for the new stack), then T6 (first-viewport capture, detector, finish review, DESIGN.md). Dev server may still be running on :4321.
+- L8 (2026-12-01): User resumed with the 5h quota at 94% ("podes continuar, pero tené en cuenta que nuestra quota ya se está por terminar") and then asked: "Escribí todo lo necesario para poder continuar más tarde, hasta que se reinicie nuestra quota." T5 done: `src/pages/404.astro` + `404.module.css` (noindex, `t.notFound`), CLAUDE.md rewritten for the Astro stack and tracked, `CLAUDE.md` removed from `.prettierignore`. lint:all, typecheck (0 errors) and build (`dist/404.html`) pass. RDD assess for the T5 commit: pending.
+  **Resume here (T6), in order:**
+  1. `npm run dev` (or reuse :4321) and run `impeccable first-viewport` capture for `/` at desktop and mobile into `.impeccable/review/`; run `impeccable detect --json` on `src/`.
+  2. Update the motion line in `.impeccable/surfaces/src-pages-index-astro.md`: the badge turns with scroll (`animation-timeline: scroll(root)`), nothing autoplays.
+  3. Spawn `impeccable-finish-reviewer` with the direction contract, the screenshots and `reference/craft-floor.md`; say the build is code-led, no image generation. Apply its material fixes, one commit.
+  4. Spawn `impeccable-documenter` to write `DESIGN.md` and `.impeccable/design.json`; commit.
+  5. Final `npm run verify` + build; mark T6 done; RDD assess each commit (`--base-ref HEAD~1 --committed-only`).
+  6. Report open items: legacy untracked folders (`assets/`, `html/`, `prepros.config`, user decides), duplicate project-level modern-web-guidance copy in `.agents/`/`.claude/`, dev-only npm audit (minimatch in eslint plugins). Push/PR only if the user asks.
