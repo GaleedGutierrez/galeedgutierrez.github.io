@@ -7,6 +7,8 @@ import { getDictionary } from '@/i18n';
 import styles from './styles.module.css';
 
 const t = getDictionary(Astro.currentLocale);
+// Lets a narrow screen break the address after the @, never inside a word.
+const [user, domain] = person.email.split('@', 2);
 ---
 
 <section
@@ -25,7 +27,10 @@ const t = getDictionary(Astro.currentLocale);
 		class={styles.email}
 		href={`mailto:${person.email}`}
 	>
-		<span class={styles.address}>{person.email}</span>
+		<span class={styles.address}>
+			{user}@<wbr />
+			{domain}
+		</span>
 		<Icon
 			aria-hidden="true"
 			class={styles.arrow}

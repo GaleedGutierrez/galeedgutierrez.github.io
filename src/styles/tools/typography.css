@@ -4,7 +4,7 @@
 /* Overrides are parameters, not declarations after the call: stylelint's
    order/order moves @mixin after a rule's own declarations. */
 @define-mixin display $size: var(--f-display-lg), $case: uppercase,
-	$leading: var(--lh-display) {
+	$leading: var(--lh-display), $wrap: balance {
 	font-family: var(--font-display);
 	font-size: $size;
 	font-stretch: var(--fs-condensed);
@@ -12,7 +12,7 @@
 	line-height: $leading;
 	letter-spacing: var(--ls-display);
 	text-transform: $case;
-	text-wrap: balance;
+	text-wrap: $wrap;
 }
 
 @define-mixin statement {

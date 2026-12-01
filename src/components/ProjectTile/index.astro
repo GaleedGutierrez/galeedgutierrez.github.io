@@ -32,9 +32,6 @@ const kind = project.kind === 'freelance' ? t.work.freelance : t.work.personal;
 		src={screenshot}
 		widths={[480, 800, 1200]}
 	/>
-	<span class={styles.meta}>
-		{kind} · {project.context}
-	</span>
 	<span class={styles.title}>
 		<span>{project.title}</span>
 		<Icon
@@ -42,5 +39,8 @@ const kind = project.kind === 'freelance' ? t.work.freelance : t.work.personal;
 			class={styles.arrow}
 			name="lucide:arrow-up-right"
 		/>
+	</span>
+	<span class={styles.meta}>
+		{kind} · {project.context}
 	</span>
 </a>

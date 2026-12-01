@@ -19,7 +19,10 @@
 	--fw-black: 900;
 
 	/* Sizes: fluid between 360px and 1440px viewports (postcss-utopia). */
-	--f-hero-name: 37vi; /* the hero name fills the viewport width */
+
+	/* The hero name fills the content box between the gutters: "GALEED" is
+	   2.568em wide, so 0.385 of it leaves a hair of air. */
+	--f-hero-name: calc((100vi - 2 * var(--gutter)) * 0.385);
 	--f-display-xl: utopia.clamp(72, 220); /* ghost section headings */
 	--f-display-lg: utopia.clamp(56, 136); /* contact close, service titles */
 	--f-display-md: utopia.clamp(36, 72); /* project titles */

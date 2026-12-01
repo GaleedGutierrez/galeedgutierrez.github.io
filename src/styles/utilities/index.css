@@ -33,6 +33,6 @@
 
 @keyframes scroll-lit {
 	from {
-		color: var(--color-fg-dim);
+		color: var(--color-fg-muted);
 	}
 }

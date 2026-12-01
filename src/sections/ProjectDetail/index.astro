@@ -76,13 +76,13 @@ const url = new URL(project.path, SITE_URL).href;
 			{t.project.back}
 		</a>
 		<header class={styles.intro}>
-			<p class={styles.kind}>{kind}</p>
 			<h1
 				class={styles.title}
 				id="project-title"
 			>
 				{project.title}
 			</h1>
+			<p class={styles.kind}>{kind}</p>
 			<p class={styles.description}>{project.description}</p>
 			{links.length > 0 ? (
 				<ul class={styles.links}>

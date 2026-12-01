@@ -3,6 +3,7 @@
 	--ink: oklch(15.5% 0.004 286); /* #0b0b0d */
 	--ink-800: oklch(27% 0.004 286); /* #26262a */
 	--ink-600: oklch(46% 0.006 286); /* #5a5a60 */
+	--ink-500: oklch(56% 0.006 286); /* #747479 */
 	--ink-400: oklch(71% 0.006 286); /* #a4a4aa */
 	--paper: oklch(96.6% 0.004 106); /* #f4f4f1 */
 	--paper-200: oklch(88% 0.004 106); /* #d9d9d5 */
@@ -18,6 +19,10 @@
 	/* Start state of text that lights up on scroll. Decorative only: the
 	   end state (and the reduced-motion state) is --color-fg. */
 	--color-fg-dim: light-dark(var(--paper-300), var(--ink-800));
+
+	/* Poster-scale headings behind the work: ≥ 3:1 on --color-bg in both
+	   themes (large text). */
+	--color-fg-ghost: var(--ink-500);
 	--color-rule: light-dark(var(--paper-200), var(--ink-800));
 	--color-rule-strong: var(--color-fg);
 
