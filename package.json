@@ -12,7 +12,8 @@
 	"author": "Galeed Gutierrez <galeedeveloper@gmail.com> (https://galeedgutierrez.com/)",
 	"type": "module",
 	"engines": {
-		"node": ">=22.17.1"
+		"node": ">=26.13.1",
+		"npm": ">=12.2.3"
 	},
 	"scripts": {
 		"dev": "astro dev",
@@ -23,13 +24,21 @@
 		"lint:fix": "eslint --fix .",
 		"prettier": "prettier ./ --check",
 		"prettier:fix": "prettier ./ --write",
-		"stylelint": "stylelint \"src/**/*.css\"",
-		"stylelint:fix": "stylelint --fix \"src/**/*.css\"",
-		"lint:all": "npm run lint && npm run stylelint && npm run prettier",
+		"stylelint": "stylelint \"**/*.css\"",
+		"stylelint:fix": "stylelint --fix \"**/*.css\"",
+		"lint-text": "textlint \"**/*.md\"",
+		"lint-text:fix": "textlint --fix \"**/*.md\"",
+		"lint-md": "markdownlint-cli2 && npm run lint-text",
+		"lint-md:fix": "markdownlint-cli2 --fix && npm run lint-text:fix",
+		"check-for-dupes": "jscpd ./",
+		"lint:all": "npm run lint && npm run stylelint && npm run prettier && npm run lint-md && npm run check-for-dupes",
 		"typecheck": "astro check",
-		"test": "vitest run",
+		"test:e2e": "playwright test",
 		"verify": "npm run lint:all && npm run typecheck && npm run test",
-		"prepare": "husky"
+		"commit": "commit",
+		"test": "vitest run",
+		"prepare": "husky",
+		"test:performance": "lighthouse http://localhost:4173/ --view --output html --output-path ./lighthouse-report/lighthouse-report.html --blocked-url-patterns=\"*kaspersky-labs.com*\" --blocked-url-patterns=\"*googletagmanager.com*\" --blocked-url-patterns=\"*google-analytics.com*\""
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "^3.7.6",
@@ -44,22 +53,61 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
+		"@axe-core/playwright": "^4.14.1",
 		"@commitlint/cli": "^21.2.4",
+		"@commitlint/prompt-cli": "^21.3.0",
 		"@galeedgutierrez/eslint-config": "^0.1.0",
 		"@galeedgutierrez/frontend-config": "^0.1.0",
 		"@galeedgutierrez/tsconfig": "^0.1.0",
 		"@iconify-json/lucide": "^1.2.58",
 		"@iconify-json/simple-icons": "^1.2.103",
+		"@lhci/cli": "^0.16.1",
+		"@playwright/test": "^1.65.1",
 		"@unocss/astro": "^66.13.0",
 		"eslint": "^10.15.0",
 		"husky": "^9.1.7",
+		"jscpd": "^5.4.3",
+		"lighthouse": "^13.6.0",
 		"lightningcss": "^1.30.1",
 		"lint-staged": "^16.2.7",
+		"markdownlint-cli2": "^0.24.2",
 		"prettier": "3.10.1",
 		"stylelint": "^18.0.0",
+		"textlint": "^16.1.4",
 		"typescript": "^6.0.3",
 		"unocss": "^66.13.0",
-		"vitest": "^5.1.1"
+		"vitest": "^5.1.1",
+		"yaml": "^2.9.1"
 	},
-	"prettier": "@galeedgutierrez/frontend-config/prettier"
+	"prettier": "@galeedgutierrez/frontend-config/prettier",
+	"jscpd": {
+		"threshold": 5,
+		"reporters": [
+			"silent"
+		],
+		"ignore": [
+			"**/.agents/**",
+			"**/.claude/**",
+			"**/.github/skills/**",
+			"**/.astro/**",
+			"**/node_modules/**",
+			"**/dist/**",
+			"**/dist-dev/**",
+			"**/build/**",
+			"**/coverage/**",
+			"**/playwright-report/**",
+			"**/test-results/**",
+			"**/lighthouse-report/**",
+			"**/.lighthouseci/**",
+			"**/tsconfig.*.json",
+			"**/components/ui/**",
+			"**/*.svg",
+			"**/*.md",
+			"**/package-lock.json"
+		],
+		"absolute": true
+	},
+	"browserslist": [
+		"baseline widely available with downstream"
+	]
 }

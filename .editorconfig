@@ -1,5 +1,5 @@
-# Top-most EditorConfig file. Prettier reads it too: indent_style, indent_size,
-# max_line_length and quote_type become its options.
+# Top-most EditorConfig file. Prettier and shfmt read it too: indent_style,
+# indent_size, max_line_length and quote_type become their options.
 root = true
 
 [*]
@@ -11,8 +11,8 @@ indent_style = tab
 indent_size = 4
 max_line_length = 80
 
-# Prettier's singleQuote. .astro covers the frontmatter; HTML attributes keep
-# double quotes.
+# Prettier's singleQuote. .astro covers the frontmatter; HTML attributes
+# keep double quotes (jsxSingleQuote).
 [*.{ts,tsx,mts,cts,js,jsx,cjs,mjs,astro}]
 quote_type = single
 

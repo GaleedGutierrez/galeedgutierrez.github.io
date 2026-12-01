@@ -2,12 +2,16 @@ import { galeed } from '@galeedgutierrez/eslint-config';
 
 export default galeed({
 	tsconfigRootDir: import.meta.dirname,
-	// Leftovers of the previous Pug/Sass site and local design explorations:
-	// not part of the Astro build.
+	// Impeccable's copies for Copilot and Codex: third-party files, installed
+	// as-is (the shared config already skips .agents/ and .claude/).
+	// Then this repo's own: the CodeGraph index, the old site's untracked
+	// leftovers and the ODD feature logbooks.
 	ignores: [
+		'.codex/**',
+		'.github/agents/**',
+		'.github/hooks/**',
+		'.github/skills/**',
 		'.codegraph/**',
-		'assets/**',
-		'html/**',
 		'design/**',
 		'sprites/**',
 		'odd/**',

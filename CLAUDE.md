@@ -14,11 +14,16 @@ i18n-ready; commit messages are Spanish Conventional Commits.
 ```sh
 npm run dev         # astro dev on :4321
 npm run build       # galeed-git-history && astro build (post-build optimize: purge, subset fonts, inline CSS, CSP into dist/_headers)
-npm run lint:all    # eslint + stylelint + prettier
+npm run lint:all    # eslint + stylelint + prettier + lint-md (markdownlint, textlint) + check-for-dupes (jscpd)
 npm run typecheck   # astro check
 npm test            # vitest run (tests/)
 npm run verify      # all of the above
+npm run test:e2e    # playwright + axe against `npm run preview` (build first)
 ```
+
+Linting matches galeed.link on purpose: the rules live in
+`@galeedgutierrez/frontend-config` and `@galeedgutierrez/eslint-config`; local
+config files only add this repo's ignores.
 
 ## Architecture
 

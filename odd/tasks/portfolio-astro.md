@@ -12,6 +12,9 @@ Branch: `feature/ggc-27-portfolio-astro` (from `origin/main`). Delivery: ask-on-
 - S5 Projects: "Página por proyecto (Recomendado)": home with highlighted projects, `/proyectos/<slug>` per project, and a projects index.
 - S6 Services: "Sitios y landing pages, Aplicaciones web, Diseño a código, Performance y accesibilidad".
 - S7 Language: "Español, pero que quede listo como para agregar inglés también." Spanish only now; UI strings in a per-locale dictionary, Astro i18n with `es` unprefixed default.
+- S8 Tests: "quiero que tambien respetes los test e2e y unitarios que tengo en galeed.link pero aquí en galeedgutierrez.com". Port galeed.link's unit tests (Vitest: schema builders, color tokens, link safety, UnoCSS output vs stylelint) and e2e tests (Playwright + axe, every page type, light and dark, desktop and mobile), adapted to this site's code; same configs (`vitest.config.ts`, `playwright.config.ts` on the `npm run preview` build).
+- S9 GitHub: "también quiero que copies y adpates todo lo de mi .github de galeed.link a aquí." Every file under galeed.link `.github/` (workflows, issue/PR templates, labels, labeler, dependabot, CODEOWNERS, linters, agents, skills, hooks) copied, with repo names, branches (`main` and `preview`), paths and labels adapted; plus the tooling those workflows run (lint-md, check-for-dupes, test:e2e, lhci) and the `issueForms` test.
+- S10 Linting: "Tambien que respetes todo lo relacionada linting que tengo en mi galeed.link, en esa parte si me gustaría que sean igual por eso mismo cree un repositorio explusivo para esa conf https://github.com/GaleedGutierrez/frontend-config". Same lint scripts, tools, versions and config files as galeed.link; local configs differ only by this repo's ignores.
 
 ## Tasks
 
@@ -22,7 +25,10 @@ Branch: `feature/ggc-27-portfolio-astro` (from `origin/main`). Delivery: ask-on-
 | T3 | S3, S6 | inline | done | `287f15c`; GGA passed; assessed medium, not due (under_budget) |
 | T4 | S5 | inline | done | `4f9200f`; 33 pages build; 11 tests; GGA passed; medium, not due |
 | T5 | S4 | inline | done | T5 commit (404 page, CLAUDE.md rewrite, .prettierignore) |
-| T6 | S1-S7 | inline + impeccable finish reviewer | pending | |
+| T6 | S1-S7 | inline + impeccable finish reviewer | in progress | steps 1-2 `43a7edd` |
+| T7 | S8, S9, S10 | inline | done | T7 commit; lint:all exit 0 (eslint, stylelint **/*.css, prettier, markdownlint, textlint, jscpd 2.84% < 5%); 11 tests pass |
+| T8 | S9 | delegated writer (parallel with T9) | pending | `.github/` copy + adaptation + `issueForms` test |
+| T9 | S8 | delegated writer (parallel with T8) | pending | unit + e2e tests |
 
 - T1: scaffold Astro 7 + TS, shared configs, shared-assets, remove the legacy stack, build passes.
 - T2: direction contract, design tokens, base layout (header, footer, theme toggle), i18n dictionary.
@@ -50,3 +56,15 @@ Route evidence: no Writer trigger reason (units depend on T1/T2 and run in seque
   4. Spawn `impeccable-documenter` to write `DESIGN.md` and `.impeccable/design.json`; commit.
   5. Final `npm run verify` + build; mark T6 done; RDD assess each commit (`--base-ref HEAD~1 --committed-only`).
   6. Report open items: legacy untracked folders (`assets/`, `html/`, `prepros.config`, user decides), duplicate project-level modern-web-guidance copy in `.agents/`/`.claude/`, dev-only npm audit (minimatch in eslint plugins). Push/PR only if the user asks.
+- **L9 (2026-12-01)** User: "continue". Then, verbatim: "borra las carpetas viejas, si hay una copia de modern-web-guidance local y ya existe la global borra la local."
+  - Deleted untracked `assets/`, `html/`, `prepros.config` (the three listed to the user; `design/` and `sprites/` were not in that list, kept). Local `modern-web-guidance` in `.agents/skills/` was identical to the global copy (`diff -rq` empty); deleted it, the `.claude/skills/` symlink to it, and its `skills-lock.json` entry.
+  - T6 step 1: first-viewport 1440x900 and 390x844 into `.impeccable/review/` (git-ignored). Thesis h1 100% / 97%. Mailto "not wholly inside" is a false positive (hero link at 799–836 of 900; second match is the contact section). "Empty stretch" is the 260svh sticky hero runway. `impeccable detect --json src`: 0 findings.
+  - T6 step 2: surface brief motion line corrected (marquee on `view()`, badge on `scroll(root)`, nothing autoplays); CLAUDE.md legacy note updated. Commit `43a7edd`.
+  - RDD assess (untracked excluded, they are not in the commits): `21215b4` medium, under_budget; `43a7edd` medium, under_budget. Not auto-reviewed.
+  - Step 3 in progress: impeccable-finish-reviewer launched.
+- **L10 (2026-12-01)** User, verbatim: "quiero que tambien respetes los test e2e y unitarios que tengo en galeed.link pero aquí en galeedgutierrez.com y también quiero que copies y adpates todo lo de mi .github de galeed.link a aquí."
+  - Source: local `../galeed.link` at `c352d73`. Tests: `tests/{educationSchema,worksSchema,tokens,linkSafety,unocss,issueForms}.test.ts`, `tests/e2e/a11y.spec.ts`, `playwright.config.ts`. `.github/`: 11 workflows, issue forms, PR template, labels/labeler/issue-label, dependabot, CODEOWNERS, linters (codespell, trivy), Copilot impeccable agents/skills/hooks.
+  - Route: T7 (shared tooling in `package.json`/lockfile) inline by the parent first; then T8 (`.github/`) and T9 (tests) as two parallel writers. Writer trigger (a): two independent units with disjoint edit surfaces, each several files and 100+ lines. The parent owns git and `package.json`.
+- **L11 (2026-12-01)** User, verbatim: "Tambien que respetes todo lo relacionada linting que tengo en mi galeed.link, en esa parte si me gustaría que sean igual por eso mismo cree un repositorio explusivo para esa conf https://github.com/GaleedGutierrez/frontend-config"
+  - Diffed every lint file. Already identical: .stylelintrc.json, .stylelintignore, commitlint.config.ts, .husky/*, .textlintrc.cjs, .gga, tsconfig.json, .nvmrc, .gitattributes. Aligned: eslint.config.js, .editorconfig, .prettierignore, .markdownlint-cli2.mjs, .textlintignore, scripts (stylelint glob, lint-md, check-for-dupes, commit, test:e2e, test:performance), jscpd, browserslist, engines, devDeps. Remaining differences are this repo's ignores only (.codegraph, design, sprites, odd, .impeccable).
+  - Finish reviewer returned 8 material fixes (contrast of scroll-lit start states, ghost PROYECTOS heading, hero name overflow, focus under ink panel, services overflow on phones, eyebrow labels, contact email break). Applying inline after T7.
