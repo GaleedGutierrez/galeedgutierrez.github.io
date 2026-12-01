@@ -88,6 +88,12 @@ describe('getProjects', () => {
 		}
 	});
 
+	it('puts every project page under /blog/', () => {
+		for (const project of projects) {
+			expect(project.path.startsWith('/blog/')).toBe(true);
+		}
+	});
+
 	it('sorts projects newest first', () => {
 		const times = projects.map((project) => project.date.getTime());
 

@@ -1,0 +1,89 @@
+.page {
+	display: grid;
+	gap: var(--space-m);
+	padding: var(--space-xl) var(--gutter);
+}
+
+.heading {
+	@mixin display var(--f-display-xl);
+}
+
+.intro {
+	max-inline-size: 30ch;
+	margin-block-end: var(--space-l);
+
+	@mixin statement;
+}
+
+.list {
+	border-block-start: var(--rule) solid var(--color-rule-strong);
+}
+
+.row {
+	display: grid;
+	grid-template-columns: calc(96 * var(--rem-scale)) 1fr;
+	grid-template-areas:
+		"thumb title"
+		"thumb meta";
+	column-gap: var(--space-m);
+	align-items: center;
+	padding-block: var(--space-s);
+	border-block-end: var(--rule) solid var(--color-rule);
+	text-decoration: none;
+
+	@media (width >= 64em) {
+		grid-template-columns:
+			calc(240 * var(--rem-scale)) minmax(0, 5fr) minmax(0, 4fr)
+			auto auto;
+		grid-template-areas: "thumb title meta year arrow";
+	}
+}
+
+.thumb {
+	grid-area: thumb;
+	object-fit: cover;
+	object-position: 50% 0;
+	block-size: auto;
+	inline-size: 100%;
+	transition: filter var(--duration-base) var(--ease-out-expo);
+	filter: grayscale(1);
+	aspect-ratio: 4 / 3;
+
+	.row:hover &,
+	.row:focus-visible & {
+		filter: none;
+	}
+}
+
+.title {
+	grid-area: title;
+
+	@mixin display var(--f-display-sm);
+}
+
+.meta {
+	grid-area: meta;
+	color: var(--color-fg-muted);
+}
+
+.year {
+	display: none;
+	font-variant-numeric: tabular-nums;
+
+	@media (width >= 64em) {
+		display: block;
+		grid-area: year;
+	}
+}
+
+.arrow {
+	display: none;
+	block-size: calc(32 * var(--rem-scale));
+	inline-size: calc(32 * var(--rem-scale));
+	stroke-width: 1.5;
+
+	@media (width >= 64em) {
+		display: block;
+		grid-area: arrow;
+	}
+}

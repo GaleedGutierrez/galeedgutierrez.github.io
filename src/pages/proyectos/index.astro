@@ -1,0 +1,81 @@
+---
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+
+import { getProjects } from '@/data/projects';
+import { PERSON_ID, SITE_URL } from '@/data/site';
+import { getDictionary } from '@/i18n';
+import Layout from '@/layouts/Layout/index.astro';
+
+import styles from './styles.module.css';
+
+const t = getDictionary(Astro.currentLocale);
+const projects = await Promise.all(
+	getProjects().map(async (project) => {
+		const { default: image } = await project.screenshot;
+
+		return { ...project, image };
+	}),
+);
+const year = (date: Date): string => String(date.getFullYear());
+---
+
+<Layout
+	description={t.meta.projectsDescription}
+	schema={[
+		{
+			'@type': 'CollectionPage',
+			'@id': `${SITE_URL}/proyectos/#page`,
+			url: `${SITE_URL}/proyectos/`,
+			name: t.meta.projectsTitle,
+			author: { '@id': PERSON_ID },
+		},
+	]}
+	title={t.meta.projectsTitle}
+>
+	<section
+		aria-labelledby="projects-heading"
+		class={styles.page}
+	>
+		<h1
+			class={styles.heading}
+			id="projects-heading"
+		>
+			{t.projects.heading}
+		</h1>
+		<p class={styles.intro}>{t.projects.intro}</p>
+		<ul class={styles.list}>
+			{projects.map((project, index) => (
+				<li>
+					<a
+						class={styles.row}
+						href={project.path}
+					>
+						<Picture
+							alt=""
+							class={styles.thumb}
+							formats={['avif', 'webp']}
+							loading={index < 4 ? 'eager' : 'lazy'}
+							sizes="(width >= 48em) 240px, 96px"
+							src={project.image}
+							widths={[192, 480]}
+						/>
+						<span class={styles.title}>{project.title}</span>
+						<span class={styles.meta}>
+							{project.kind === 'freelance'
+								? t.work.freelance
+								: t.work.personal}
+							· {project.context}
+						</span>
+						<span class={styles.year}>{year(project.date)}</span>
+						<Icon
+							aria-hidden="true"
+							class={styles.arrow}
+							name="lucide:arrow-up-right"
+						/>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+</Layout>
