@@ -8,7 +8,7 @@ export const es = {
 		homeTitle:
 			'Galeed Gutierrez · Desarrollador frontend en Jujuy, Argentina',
 		homeDescription:
-			'Portfolio de Galeed Gutierrez, desarrollador frontend en Jujuy, Argentina. Sitios y aplicaciones web con Astro, React y TypeScript, rápidos y accesibles.',
+			'Galeed Gutierrez, desarrollador frontend en Jujuy, Argentina. Construyo sitios y aplicaciones web con Astro, React y TypeScript que cargan rápido y se usan sin mouse.',
 		projectsTitle: 'Proyectos · Galeed Gutierrez',
 		projectsDescription:
 			'Trabajo freelance y proyectos de Galeed Gutierrez, del más reciente al más antiguo, cada uno con su página.',
@@ -33,7 +33,7 @@ export const es = {
 	hero: {
 		name: 'Galeed',
 		statement:
-			'Desarrollo sitios y aplicaciones web rápidos, accesibles y hechos a medida.',
+			'Construyo sitios y aplicaciones web que cargan rápido y se pueden usar sin mouse.',
 		badge: 'Disponible para proyectos freelance · Jujuy, Argentina · ',
 		badgeLink: 'Ir a contacto',
 	},
@@ -41,8 +41,8 @@ export const es = {
 		heading: 'Sobre mí',
 		lead: 'Soy Galeed Gutierrez, desarrollador frontend en Jujuy, Argentina.',
 		body: [
-			'Trabajo con las materias primas de la web: HTML semántico, CSS moderno y TypeScript, y sumo React o Astro cuando el proyecto lo pide.',
-			'Me importa que lo que construyo cargue rápido, se pueda usar con teclado y lector de pantalla, y siga siendo fácil de mantener cuando yo no esté mirando.',
+			'Empiezo cada proyecto con HTML semántico, CSS y TypeScript, y sumo React o Astro cuando la interfaz lo necesita.',
+			'Me importa que lo que entrego cargue rápido y se pueda usar con teclado y lector de pantalla. Construí este sitio desde cero con ese criterio, y cada cambio pasa por pruebas automáticas de accesibilidad y rendimiento antes de publicarse.',
 		],
 		studiesHeading: 'Formación',
 		inProgress: 'En curso',
@@ -63,28 +63,28 @@ export const es = {
 			{
 				title: 'Sitios y landing pages',
 				description:
-					'Sitios de contenido y páginas de producto en Astro o HTML y CSS: livianos, accesibles y fáciles de actualizar.',
+					'Sitios de contenido y páginas de producto en Astro, o en HTML y CSS cuando no hace falta más. Cargan rápido también con datos móviles.',
 			},
 			{
 				title: 'Aplicaciones web',
 				description:
-					'Interfaces con estado en React y TypeScript, y aplicaciones full-stack con Node y Express cuando hace falta un servidor.',
+					'Paneles, formularios y herramientas en React y TypeScript. Si hace falta un servidor, lo sumo con Node y Express, como en el YouTube Downloader que construí para un cliente.',
 			},
 			{
 				title: 'Diseño a código',
 				description:
-					'Tu diseño de Figma convertido en una interfaz responsive, fiel al detalle y con componentes que se pueden mantener.',
+					'Paso tu diseño de Figma a código que respeta cada espaciado y tipografía, del celular al escritorio.',
 			},
 			{
 				title: 'Performance y accesibilidad',
 				description:
-					'Auditoría y corrección de sitios existentes: Core Web Vitals, WCAG y SEO técnico.',
+					'Reviso tu sitio actual, te entrego la lista de problemas de velocidad, accesibilidad (WCAG) y SEO técnico, y los corrijo.',
 			},
 		],
 	},
 	contact: {
 		heading: 'Hablemos de tu proyecto',
-		lead: 'Escríbeme por un proyecto freelance o una búsqueda de desarrollo frontend.',
+		lead: 'Escríbeme con lo que necesitas construir o con tu búsqueda de frontend. Respondo desde Jujuy, Argentina (UTC−3).',
 	},
 	footer: {
 		credit: 'Diseño y desarrollo de Galeed Gutierrez.',
