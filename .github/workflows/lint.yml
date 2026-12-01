@@ -120,6 +120,16 @@ jobs:
           # .markdownlint-cli2.jsonc; Super Linter's copy reads its bundled
           # template, a looser config.
           VALIDATE_MARKDOWN: false
-          # Agent skills are third-party files, installed as-is. Super Linter
-          # matches absolute paths (/github/workspace/...): anchor on "/", not "^".
-          FILTER_REGEX_EXCLUDE: (^|/)\.(agents|claude|codex)/|(^|/)\.github/(agents|hooks|skills)/
+          # Prettier checks YAML in the job above (npm run prettier). Super
+          # Linter's copy loads the shared config and fails on its native
+          # binding.
+          VALIDATE_YAML_PRETTIER: false
+          # The commitlint workflow lints the commits and the PR title with the
+          # lockfile's commitlint. Super Linter's bundled copy is older and
+          # rejects the shared config (header-breaking-change).
+          VALIDATE_GIT_COMMITLINT: false
+          # Agent skills are third-party files, installed as-is; odd/ and
+          # .impeccable/ are agent logs in Spanish, which codespell reads as
+          # English typos. Super Linter matches absolute paths
+          # (/github/workspace/...): anchor on "/", not "^".
+          FILTER_REGEX_EXCLUDE: (^|/)\.(agents|claude|codex|impeccable)/|(^|/)\.github/(agents|hooks|skills)/|(^|/)odd/
