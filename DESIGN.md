@@ -1,0 +1,402 @@
+---
+name: Galeed Gutierrez
+description:
+  A frontend developer's portfolio set as a monochrome poster wall that the
+  scroll reveals.
+colors:
+  ink: "oklch(15.5% 0.004 286)"
+  ink-800: "oklch(27% 0.004 286)"
+  ink-600: "oklch(43% 0.006 286)"
+  ink-530: "oklch(53% 0.006 286)"
+  ink-460: "oklch(60% 0.006 286)"
+  ink-400: "oklch(71% 0.006 286)"
+  paper: "oklch(96.6% 0.004 106)"
+  paper-200: "oklch(88% 0.004 106)"
+  paper-300: "oklch(81% 0.004 106)"
+typography:
+  display-hero:
+    fontFamily:
+      "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "calc(0.385 * (100vi - 2 * var(--gutter)))"
+    fontWeight: 900
+    lineHeight: 0.8
+    letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 75"
+  display-xl:
+    fontFamily:
+      "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "clamp(4.5rem, 1.4167rem + 13.7037vw, 13.75rem)"
+    fontWeight: 900
+    lineHeight: 0.88
+    letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 75"
+  display-lg:
+    fontFamily:
+      "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "clamp(3.5rem, 1.8333rem + 7.4074vw, 8.5rem)"
+    fontWeight: 900
+    lineHeight: 0.88
+    letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 75"
+  display-md:
+    fontFamily:
+      "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "clamp(2.25rem, 1.5rem + 3.3333vw, 4.5rem)"
+    fontWeight: 900
+    lineHeight: 0.88
+    letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 75"
+  display-sm:
+    fontFamily:
+      "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "clamp(1.75rem, 1.4167rem + 1.4815vw, 2.75rem)"
+    fontWeight: 900
+    lineHeight: 0.88
+    letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 75"
+  statement:
+    fontFamily:
+      "Mona Sans Variable, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(1.625rem, 1.1667rem + 2.037vw, 3rem)"
+    fontWeight: 500
+    lineHeight: 1.12
+    letterSpacing: "-0.02em"
+  body-lg:
+    fontFamily:
+      "Mona Sans Variable, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(1.125rem, 1rem + 0.5556vw, 1.5rem)"
+    fontWeight: 400
+    lineHeight: 1.55
+  body:
+    fontFamily:
+      "Mona Sans Variable, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem)"
+    fontWeight: 400
+    lineHeight: 1.55
+  label-badge:
+    fontFamily:
+      "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    letterSpacing: "0.04em"
+    fontVariation: "'wdth' 75"
+rounded:
+  none: "0"
+  pill: "999px"
+  circle: "50%"
+spacing:
+  2xs: "0.25rem"
+  xs: "0.5rem"
+  s: "clamp(0.75rem, 0.6667rem + 0.3704vw, 1rem)"
+  m: "clamp(1.25rem, 1rem + 1.1111vw, 2rem)"
+  l: "clamp(2rem, 1.3333rem + 2.963vw, 4rem)"
+  xl: "clamp(4rem, 2.6667rem + 5.9259vw, 8rem)"
+  2xl: "clamp(6rem, 3.8333rem + 9.6296vw, 12.5rem)"
+  gutter: "clamp(1rem, 0.6667rem + 1.4815vw, 2rem)"
+components:
+  pill-link:
+    textColor: "{colors.ink}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.pill}"
+    padding: "0.5rem clamp(1.25rem, 1rem + 1.1111vw, 2rem)"
+  pill-link-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+  theme-toggle:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.circle}"
+    size: "3rem"
+  theme-toggle-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+  nav-link:
+    textColor: "{colors.ink}"
+    typography: "{typography.body-lg}"
+  project-tile-title:
+    textColor: "{colors.ink}"
+    typography: "{typography.display-md}"
+  services-band:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    padding:
+      "clamp(6rem, 3.8333rem + 9.6296vw, 12.5rem) clamp(1rem, 0.6667rem +
+      1.4815vw, 2rem)"
+  badge:
+    textColor: "{colors.ink}"
+    typography: "{typography.label-badge}"
+    rounded: "{rounded.circle}"
+    size: "clamp(7.5rem, 5.8333rem + 7.4074vw, 12.5rem)"
+---
+
+# Design System: Galeed Gutierrez
+
+## Overview
+
+**Creative North Star: "The Poster Wall"** The site is set like a wall of
+printed posters rather than an app. The name, the work and the services are
+compressed display type at architectural scale, in ink on paper, and the scroll
+performs the reveal: an ink panel with the portrait slides over the hero,
+paragraphs come up from grey to full ink, the technology band slides, the badge
+turns. Nothing moves on its own, and every animation ends on the composition a
+reader without motion already sees.
+
+Density is low and the scale contrast is extreme: one-word headings reach 220px
+while body copy stays at reading size inside a 62ch measure. Structure comes
+from hairline rules, square image crops and whole-band inversion, never from
+cards, shadows or tinted surfaces. Color belongs to the work alone: project
+screenshots are the only chromatic pixels on the page.
+
+The two themes are exact inverses. Every color is a `light-dark()` application
+over one ink and paper scale, so the light theme is ink on paper and the dark
+theme is paper on ink, with the same contrast floors in both.
+
+**Key Characteristics:**
+
+- Committed monochrome, ink and paper; color only from project screenshots.
+- Hubot Sans at width 75 and weight 900, uppercase, leading under 1, for every
+  heading; Mona Sans for statements and body.
+- Hairline rules (1px) as the only dividers; square crops; no shadows.
+- Inversion as the one surface change: the hero ink panel and the services band.
+- Scroll-linked motion only, with the static state as the final frame.
+
+## Colors
+
+A single neutral scale from ink to paper, applied through semantic
+`light-dark()` tokens so each role flips between themes without a second
+palette.
+
+### Primary
+
+- **Press Ink** (`ink`): text, strong rules, focus outlines, selection and the
+  hover fill of pill links and the theme toggle in the light theme; the page
+  background in the dark theme. Applied as `--color-fg` / `--color-bg`.
+
+### Neutral
+
+- **Poster Paper** (`paper`): page background in light, text in dark. The
+  inverse of Press Ink in every role.
+- **Graphite** (`ink-600`, light) and **Ash** (`ink-400`, dark): secondary text
+  through `--color-fg-muted`, at least 7:1 on the background in both themes.
+  Metadata, dates, labels and the start state of scroll-lit text.
+- **Ghost Grey** (`ink-530`, light) and **Smoke** (`ink-460`, dark): the
+  poster-scale heading that sits behind the work wall (`--color-fg-ghost`), at
+  least 4.5:1 so it still reads as large text.
+- **Fog Rule** (`paper-200`, light) and **Soot Rule** (`ink-800`, dark): soft
+  hairlines between list rows and above the footer (`--color-rule`).
+- **Inverse set**: `--color-inverse-bg`, `--color-inverse-fg`,
+  `--color-inverse-muted` and `--color-inverse-dim` mirror the base roles for
+  the ink panel and the services band; `ink-800` / `paper-300` draw the rules
+  inside the band.
+
+### Named Rules
+
+**The Screenshot-Only Color Rule.** No hue enters the interface. Accents, tints
+and gradients do not exist; project screenshots carry all the color, and the
+index list keeps them grayscale until hover or focus.
+
+**The Two Floors Rule.** Secondary text clears 7:1 and ghost display type clears
+4.5:1 in both themes. A new grey is a new application of the existing scale that
+meets one of these floors, never a fresh value.
+
+## Typography
+
+**Display Font:** Hubot Sans Variable (with Arial Narrow, Roboto Condensed)
+**Body Font:** Mona Sans Variable (with system-ui, Segoe UI)
+
+**Character:** A compressed, black-weight grotesque shouts the names and
+headings like poster type, and its sibling grotesque speaks the sentences in a
+calm, medium voice. Both come from the same family, so the pairing reads as one
+hand at two volumes.
+
+### Hierarchy
+
+- **Display Hero** (900, width 75, fills the content box, 0.8): the name
+  "GALEED" only, sized so it spans the gutters exactly; reused at the same size
+  for the 404 code.
+- **Display XL** (900, width 75, 72 to 220px, 0.88): the ghost work heading, the
+  services heading, the contact close, the projects index heading and project
+  page titles.
+- **Display LG** (900, width 75, 56 to 136px, 0.88): the about heading, service
+  titles, case headings, technology names, the next-project link.
+- **Display MD** (900, width 75, 36 to 72px, 0.88): project tile titles, the
+  "all projects" link, the email address in the contact block (mixed case).
+- **Display SM** (900, width 75, 28 to 44px, 0.88): subheads on project pages
+  and rows of the projects index.
+- **Statement** (500, 26 to 48px, 1.12, -0.02em): hero and about statements,
+  page intros, case list items. Balanced wrap, 28 to 32ch.
+- **Body LG** (400, 18 to 24px, 1.55): navigation, paragraphs, service
+  descriptions, fact values. Pretty wrap, 62ch measure.
+- **Body** (400, 16 to 18px, 1.55): base text, metadata, footer.
+- **Badge Label** (600, width 75, uppercase, 0.04em): the circular text of the
+  badge only.
+
+### Named Rules
+
+**The Compressed Shout Rule.** Every heading uses the display mixin: Hubot Sans,
+width 75, weight 900, uppercase, leading 0.88 or tighter, balanced wrap.
+Overrides go in as mixin parameters (size, case, leading, wrap), never as
+declarations after the call. The email address is the one mixed-case display
+line.
+
+**The OS Text Size Rule.** The root font size is never set; every size is a
+fluid clamp in rem between 360px and 1440px viewports, so the page follows the
+reader's text-size preference.
+
+## Layout
+
+The page is full-bleed with one fluid gutter (16 to 32px) on both sides and a
+single spacing scale (`2xs` to `2xl`) interpolated between 360px and 1440px
+viewports. Vertical rhythm is generous: sections open with `2xl` (96 to 200px)
+and close with `xl`.
+
+- **Breakpoints:** `48em` (two-column work wall, footer row, full header nav)
+  and `64em` (5fr / 7fr split for about and project cases, wide index rows,
+  three-column service rows). Media queries use range syntax and logical
+  properties throughout.
+- **Splits:** text-heavy sections use a 5fr / 7fr grid with the heading in the
+  narrow column, sticky on wide screens.
+- **The work wall:** two columns from 48em, the even column dropped by `2xl`
+  into a staggered wall, riding over a sticky ghost heading. One column on
+  phones, where the heading would be covered.
+- **Measure:** body copy stops at 62ch; statements stop at 28 to 32ch; service
+  descriptions at 40ch.
+- **Header:** 80px tall, avatar left, nav and theme toggle right. Below 48em
+  only the projects link stays; the anchors move to the footer.
+- **Hero:** the hero stage is one viewport tall and sticky inside a 260svh track
+  while the panel opens; without scroll-driven animation it is a single static
+  viewport with the split already open.
+
+## Elevation & Depth
+
+The system is flat. There are no shadows, no blurs and no gradients. Depth comes
+from three devices only: inversion (an ink panel or band over paper), stacking
+order (the ghost heading sits behind the tiles that scroll over it, on `z-base`
+and `z-raised`), and sticky positioning (the hero stage, the about heading, the
+ghost heading).
+
+### Named Rules
+
+**The Flat Ink Rule.** A surface is either the page or its inverse. Anything
+that needs to stand forward inverts or overlaps; nothing lifts on a shadow.
+
+## Shapes
+
+Images and sections are square-cornered: project tiles crop to 4:5, index
+thumbnails to 4:3, both anchored to the top of the screenshot. Curvature is
+reserved for three small, deliberate forms: circles (the avatar, the theme
+toggle, the badge) and the pill outline of project links. Dividers are 1px
+hairlines (`--rule`), soft between list rows and full ink under actions and
+above fact columns. Arrows and service icons are drawn SVG strokes (1.25 to 1.5
+width) that scale with their text.
+
+### Named Rules
+
+**The Circle-Or-Square Rule.** A container is square; only controls and identity
+marks are round, and they are fully round. No intermediate radius exists.
+
+## Components
+
+### Buttons and Action Links
+
+- **Pill link** (project demo and repository): 1px full-ink outline, pill
+  radius, `xs` by `m` padding, Body LG. Hover fills with ink and turns the text
+  to paper over 160ms on the expo ease-out.
+- **Theme toggle:** a 48px circle with a full-ink hairline and a drawn sun/moon
+  icon; same ink fill on hover. Hidden until the head script has set the theme.
+- **Email line** (contact): the address in Display MD on a full-width row ruled
+  underneath in full ink, with a large drawn arrow that steps up and right on
+  hover.
+- **Focus:** a 2px ink outline offset 3px everywhere; tiles offset by `xs`.
+
+### Navigation
+
+- Header links in Body LG with an underline that is transparent at rest and
+  appears on hover or on the current page. Footer repeats the anchors in a
+  wrapped row above a muted credit line.
+
+### Project Tile
+
+- Square-cornered 4:5 screenshot, muted metadata line, then the title in Display
+  MD with a drawn diagonal arrow. Hover scales the image to 1.02 over 640ms and
+  nudges the arrow up and right; both only without reduced motion.
+
+### Project Row (index)
+
+- Grayscale 4:3 thumbnail, Display SM title, muted metadata, tabular year and a
+  drawn arrow, ruled underneath. The thumbnail regains color on hover or focus.
+
+### Facts and Lists
+
+- Definition columns topped by a full-ink hairline, muted term, Body LG value.
+  Education rows are ruled with the soft rule and use tabular numerals for
+  dates.
+
+### Hero Ink Panel (signature)
+
+- A decorative, inert copy of the hero layer in the inverse colors with the
+  grayscale portrait, clipped open by the scroll from the right edge to the
+  right half (wide screens) or the lower 42% (phones). The name inverts where
+  the panel covers it. The static and reduced-motion state is the open split.
+
+### Services Band (signature)
+
+- A full-width inverse band. Each service is a ruled row with a drawn icon, a
+  Display LG title and a Body LG description; the icon and title come up from
+  inverse-muted to full ink as the row reaches mid-screen.
+
+### Technology Band
+
+- Technology names in Display LG separated by middle dots between two full-ink
+  rules. Static: the names wrap. With scroll-driven animation: one line that
+  slides half its length while the band crosses the viewport.
+
+### Badge
+
+- A 120 to 200px circle of uppercase text ("Disponible para proyectos freelance
+  · Jujuy, Argentina ·") linking to the contact section. It turns two full
+  rotations across the whole page scroll, never on its own.
+
+### Motion Grammar
+
+- Scroll-linked only: `view()` and `scroll(root)` timelines, each inside
+  `prefers-reduced-motion: no-preference` and an `@supports` check for
+  `animation-timeline`. Keyframes declare only the `from` state, so the resting
+  style is the end frame.
+- Hover feedback is the one time-based motion: 160ms for color, 320ms for arrow
+  travel, 640ms for image scale, all on `cubic-bezier(0.16, 1, 0.3, 1)`.
+
+### Named Rules
+
+**The Final-Frame Rule.** The page without animation is the finished
+composition. An animation may only start from a muted, clipped or offset state
+and resolve to the static one; nothing autoplays and nothing loops on a clock.
+
+## Do's and Don'ts
+
+### Do
+
+- **Do** set every heading through the display mixin, passing size, case,
+  leading or wrap as parameters.
+- **Do** take every color from the semantic `light-dark()` applications, never
+  from the private ink and paper primitives.
+- **Do** separate content with 1px hairlines: the soft rule between rows, the
+  full-ink rule under actions and above fact columns.
+- **Do** invert a whole band or panel when a surface must change, using the
+  inverse token set.
+- **Do** wrap scroll-driven motion in `prefers-reduced-motion: no-preference`
+  and `@supports (animation-timeline: …)`, and declare only the start state.
+- **Do** draw arrows and icons as SVG strokes of 1.25 to 1.5 width.
+- **Do** use logical properties, the fluid spacing scale and kebab-case BEM
+  class names in CSS Modules.
+
+### Don't
+
+- **Don't** introduce a hue, tint or gradient into the interface; color comes
+  only from project screenshots.
+- **Don't** add shadows, blurs or elevated cards.
+- **Don't** round a container or image; radius is either none, a full circle or
+  a pill.
+- **Don't** autoplay or loop motion on a timer; tie it to scroll or to hover.
+- **Don't** set the root font size or size type in fixed pixels.
+- **Don't** add a grey that misses the 7:1 (secondary text) or 4.5:1 (ghost
+  display) floor in either theme.
