@@ -1,0 +1,15 @@
+:root {
+	/* Page gutter and the one spacing rhythm (fluid, 360px → 1440px). */
+	--gutter: utopia.clamp(16, 32);
+	--space-2xs: calc(4 * var(--rem-scale));
+	--space-xs: calc(8 * var(--rem-scale));
+	--space-s: utopia.clamp(12, 16);
+	--space-m: utopia.clamp(20, 32);
+	--space-l: utopia.clamp(32, 64);
+	--space-xl: utopia.clamp(64, 128);
+	--space-2xl: utopia.clamp(96, 200);
+	--measure: 62ch;
+	--rule: calc(1 * var(--rem-scale));
+	--header-block-size: calc(80 * var(--rem-scale));
+	--avatar-size: calc(48 * var(--rem-scale));
+}

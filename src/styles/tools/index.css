@@ -1,0 +1,2 @@
+/* Mixins live in typography.css; postcss-mixins loads them by glob. This file
+   keeps the ITCSS layer visible in src/styles/index.css. */

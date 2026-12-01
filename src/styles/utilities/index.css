@@ -1,0 +1,20 @@
+/* Visible only while focused: the skip link. */
+.skip-link {
+	position: fixed;
+	inset-block-start: var(--space-xs);
+	inset-inline-start: var(--space-xs);
+	z-index: var(--z-skip-link);
+	padding: var(--space-xs) var(--space-s);
+	background-color: var(--color-fg);
+	color: var(--color-bg);
+	translate: 0 -200%;
+
+	&:focus-visible {
+		translate: 0;
+	}
+}
+
+/* Hidden while the head script sets the theme. */
+:root:not([data-theme]) [data-theme-toggle] {
+	visibility: hidden;
+}

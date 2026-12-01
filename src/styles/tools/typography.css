@@ -1,0 +1,29 @@
+/* Mixins: postcss-mixins reads this folder, so CSS Modules call them without
+   importing it. They produce no CSS on their own. */
+@define-mixin display $size: var(--f-display-lg) {
+	font-family: var(--font-display);
+	font-size: $size;
+	font-stretch: var(--fs-condensed);
+	font-weight: var(--fw-black);
+	line-height: var(--lh-display);
+	letter-spacing: var(--ls-display);
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+
+@define-mixin statement {
+	font-family: var(--font-text);
+	font-size: var(--f-statement);
+	font-weight: var(--fw-medium);
+	line-height: var(--lh-statement);
+	letter-spacing: var(--ls-statement);
+	text-wrap: balance;
+}
+
+@define-mixin body $size: var(--f-body) {
+	font-family: var(--font-text);
+	font-size: $size;
+	font-weight: var(--fw-regular);
+	line-height: var(--lh-body);
+	text-wrap: pretty;
+}

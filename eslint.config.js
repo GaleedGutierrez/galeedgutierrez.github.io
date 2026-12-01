@@ -4,5 +4,12 @@ export default galeed({
 	tsconfigRootDir: import.meta.dirname,
 	// Leftovers of the previous Pug/Sass site and local design explorations:
 	// not part of the Astro build.
-	ignores: ['assets/**', 'html/**', 'design/**', 'sprites/**', 'odd/**'],
+	ignores: [
+		'.codegraph/**',
+		'assets/**',
+		'html/**',
+		'design/**',
+		'sprites/**',
+		'odd/**',
+	],
 });

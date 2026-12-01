@@ -1,0 +1,53 @@
+---
+import portrait from '@galeedgutierrez/shared-assets/assets/images/me/me-small.webp';
+import { Image } from 'astro:assets';
+
+import ThemeToggle from '@/components/ThemeToggle/index.astro';
+import { getDictionary } from '@/i18n';
+
+import styles from './styles.module.css';
+
+const t = getDictionary(Astro.currentLocale);
+const links = [
+	{ href: '/proyectos/', label: t.nav.projects },
+	{ href: '/#servicios', label: t.nav.services },
+	{ href: '/#sobre-mi', label: t.nav.about },
+	{ href: '/#contacto', label: t.nav.contact },
+];
+const current = Astro.url.pathname;
+---
+
+<header class={styles.header}>
+	<a
+		class={styles.home}
+		href="/"
+	>
+		<Image
+			alt=""
+			class={styles.avatar}
+			height={96}
+			loading="eager"
+			src={portrait}
+			width={96}
+		/>
+		<span class="sr-only">{t.nav.home}</span>
+	</a>
+	<nav aria-label={t.a11y.mainNav}>
+		<ul class={styles.list}>
+			{links.map(({ href, label }) => (
+				<li>
+					<a
+						aria-current={
+							current.startsWith(href) ? 'page' : undefined
+						}
+						class={styles.link}
+						href={href}
+					>
+						{label}
+					</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+	<ThemeToggle />
+</header>
