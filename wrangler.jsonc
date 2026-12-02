@@ -10,5 +10,8 @@
 		"not_found_handling": "404-page",
 		// /proyectos/ serves proyectos/index.html; /proyectos redirects there.
 		"html_handling": "auto-trailing-slash"
-	}
+	},
+	// Pull request builds run `npx wrangler preview`, which needs this block.
+	// Empty: previews reuse the assets and settings above.
+	"previews": {}
 }
