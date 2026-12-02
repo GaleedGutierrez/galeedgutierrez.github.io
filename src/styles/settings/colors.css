@@ -1,6 +1,6 @@
 :root {
 	/* ---------- Primitives (private: only the applications below use them) ---------- */
-	--ink: oklch(15.5% 0.004 286); /* #0b0b0d */
+	--ink: oklch(15.5% 0.004 286); /* #0c0c0e */
 	--ink-800: oklch(27% 0.004 286); /* #26262a */
 	--ink-600: oklch(43% 0.006 286); /* #4f4f53 */
 	--ink-530: oklch(53% 0.006 286); /* #6b6b6f */

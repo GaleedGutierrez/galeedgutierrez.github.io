@@ -47,6 +47,13 @@ config files only add this repo's ignores.
   mixins `display`/`statement`/`body`, generic, elements, utilities) plus CSS
   Modules. Stylelint moves `@mixin` after declarations, so overrides go in as
   mixin parameters. Class names are kebab-case BEM.
+- **SEO / GEO**: identity lives in `src/data/site.ts` and must match galeed.link
+  (name, description, sameAs). The home is a `ProfilePage` about the `Person`
+  (`src/data/personSchema.ts`); `/llms.txt` and `/site.webmanifest` are built
+  from the same data. `robots.txt` sends `Content-Signal: ai-train=no`.
+  `public/og.jpg` (1200×630) and the `icon-*.png` are rendered from the site's
+  tokens, fonts and portrait: regenerate them when the name, role, portrait or
+  mark change.
 - **Motion**: scroll-driven animations only, inside
   `prefers-reduced-motion: no-preference` and
   `@supports (animation-timeline: view())`; the static state is the final

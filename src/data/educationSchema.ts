@@ -5,7 +5,7 @@ import type {
 	HighSchool,
 } from 'schema-dts';
 
-interface EducationSchema {
+export interface EducationSchema {
 	affiliation: (CollegeOrUniversity | HighSchool)[];
 	alumniOf: (CollegeOrUniversity | HighSchool)[];
 	hasCredential: EducationalOccupationalCredential[];

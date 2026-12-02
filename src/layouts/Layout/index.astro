@@ -5,7 +5,9 @@ import '@styles/index.css';
 
 import hubotSans from '@fontsource-variable/hubot-sans/files/hubot-sans-latin-wdth-normal.woff2?url';
 import monaSans from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
-import { education } from '@galeedgutierrez/shared-assets';
+import { getLastModified } from '@galeedgutierrez/frontend-config/git';
+import { education, technologies } from '@galeedgutierrez/shared-assets';
+import portrait from '@galeedgutierrez/shared-assets/assets/images/me/me-large.webp';
 import { SEO } from 'astro-seo';
 import { Schema } from 'astro-seo-schema';
 import type { Thing } from 'schema-dts';
@@ -13,7 +15,11 @@ import type { Thing } from 'schema-dts';
 import Footer from '@/components/Footer/index.astro';
 import Header from '@/components/Header/index.astro';
 import { buildEducationSchema } from '@/data/educationSchema';
+import { buildPersonSchema, buildProfilePageSchema } from '@/data/personSchema';
+import { FEATURED_COUNT, getFeaturedProjects } from '@/data/projects';
+import { projectWorkId } from '@/data/projectSchema';
 import { person, PERSON_ID, SITE_URL, WEBSITE_ID } from '@/data/site';
+import { THEME_COLORS } from '@/data/themeColors';
 import { getDictionary } from '@/i18n';
 
 interface Props {
@@ -23,6 +29,8 @@ interface Props {
 	noindex?: boolean;
 	/** Extra JSON-LD nodes for this page (a project, the project list). */
 	schema?: Thing[];
+	/** The home: a ProfilePage about the Person, with og:type profile. */
+	profile?: boolean;
 }
 
 const t = getDictionary(Astro.currentLocale);
@@ -31,14 +39,42 @@ const {
 	description = t.meta.homeDescription,
 	noindex = false,
 	schema = [],
+	profile = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 // astro-seo leaves out the canonical tag only for null.
 // eslint-disable-next-line unicorn/no-null -- see above
 const canonicalTag = noindex ? null : canonical;
-const studies = buildEducationSchema(education);
 const [givenName, ...familyNames] = person.name.split(' ');
+const personNode = buildPersonSchema({
+	imageUrl: portrait.src,
+	knowsAbout: Object.values(technologies).map(({ name }) => name),
+	education: buildEducationSchema(education),
+});
+const profileNodes = profile
+	? [
+			buildProfilePageSchema({
+				url: canonical,
+				title,
+				description,
+				// Last content commit, not the build time.
+				dateModified: getLastModified().toISOString(),
+				mentions: getFeaturedProjects(FEATURED_COUNT).map(({ path }) =>
+					projectWorkId(path),
+				),
+			}),
+		]
+	: [];
+// public/og.jpg: 1200×630 link-preview card, rendered from the site's own
+// tokens, fonts and portrait. Regenerate it when the name, role or portrait
+// change. JPEG, because some networks don't render WebP previews.
+const ogImage = {
+	url: `${SITE_URL}/og.jpg`,
+	alt: `${person.name}, ${person.occupation.name.toLowerCase()} en ${person.region}, ${person.country}.`,
+	width: 1200,
+	height: 630,
+};
 ---
 
 <!doctype html>
@@ -57,6 +93,16 @@ const [givenName, ...familyNames] = person.name.split(' ');
 		<meta
 			content="light dark"
 			name="color-scheme"
+		/>
+		<meta
+			content={THEME_COLORS.light}
+			media="(prefers-color-scheme: light)"
+			name="theme-color"
+		/>
+		<meta
+			content={THEME_COLORS.dark}
+			media="(prefers-color-scheme: dark)"
+			name="theme-color"
 		/>
 		<!-- Resolve the theme before first paint (src/scripts/theme.ts owns the
 			 toggle; this copy only reads the stored preference). -->
@@ -112,6 +158,10 @@ const [givenName, ...familyNames] = person.name.split(' ');
 			rel="apple-touch-icon"
 		/>
 		<link
+			href="/site.webmanifest"
+			rel="manifest"
+		/>
+		<link
 			href="/sitemap-index.xml"
 			rel="sitemap"
 		/>
@@ -119,14 +169,36 @@ const [givenName, ...familyNames] = person.name.split(' ');
 			canonical={canonicalTag}
 			description={description}
 			extend={{
-				meta: [{ name: 'author', content: person.name }],
+				link: [
+					{
+						rel: 'alternate',
+						type: 'text/plain',
+						href: '/llms.txt',
+						title: 'llms.txt',
+					},
+				],
+				meta: [
+					{ name: 'author', content: person.name },
+					...(profile
+						? [
+								{
+									property: 'profile:first_name',
+									content: givenName,
+								},
+								{
+									property: 'profile:last_name',
+									content: familyNames.join(' '),
+								},
+							]
+						: []),
+				],
 			}}
 			noindex={noindex}
 			openGraph={{
 				basic: {
 					title,
-					type: 'website',
-					image: `${SITE_URL}/apple-touch-icon.png`,
+					type: profile ? 'profile' : 'website',
+					image: ogImage.url,
 					url: canonical,
 				},
 				optional: {
@@ -134,8 +206,21 @@ const [givenName, ...familyNames] = person.name.split(' ');
 					locale: t.meta.ogLocale,
 					siteName: person.name,
 				},
+				image: {
+					alt: ogImage.alt,
+					height: ogImage.height,
+					type: 'image/jpeg',
+					width: ogImage.width,
+				},
 			}}
 			title={title}
+			twitter={{
+				card: 'summary_large_image',
+				creator: person.xHandle,
+				title,
+				description,
+				imageAlt: ogImage.alt,
+			}}
 		/>
 		{!noindex && (
 			<Schema
@@ -150,24 +235,8 @@ const [givenName, ...familyNames] = person.name.split(' ');
 							inLanguage: 'es-AR',
 							publisher: { '@id': PERSON_ID },
 						},
-						{
-							'@type': 'Person',
-							'@id': PERSON_ID,
-							name: person.name,
-							alternateName: [...person.alternateName],
-							givenName,
-							familyName: familyNames.join(' '),
-							url: `${SITE_URL}/`,
-							jobTitle: person.jobTitle,
-							email: `mailto:${person.email}`,
-							address: {
-								'@type': 'PostalAddress',
-								addressRegion: person.region,
-								addressCountry: 'AR',
-							},
-							sameAs: Object.values(person.socialLinks),
-							...studies,
-						},
+						...profileNodes,
+						personNode,
 						...schema,
 					],
 				}}

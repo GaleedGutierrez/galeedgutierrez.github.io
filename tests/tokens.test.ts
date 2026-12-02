@@ -4,6 +4,8 @@ import { globSync, readFileSync } from 'node:fs';
 import { transform } from 'lightningcss';
 import { describe, expect, it } from 'vitest';
 
+import { THEME_COLORS } from '@/data/themeColors';
+
 /**
  * Read a CSS file without comments: they mention [data-theme] and would trip
  * the override check.
@@ -124,6 +126,15 @@ describe('color tokens', () => {
 			);
 		},
 	);
+
+	// <meta name="theme-color"> and the web manifest take hex only: keep
+	// THEME_COLORS on the page backgrounds.
+	it.each([
+		['light', 'paper', THEME_COLORS.light],
+		['dark', 'ink', THEME_COLORS.dark],
+	])('THEME_COLORS.%s is --%s in hex', (_theme, token, hex) => {
+		expect(hexOf(token)).toBe(hex);
+	});
 
 	// Primitives are private: a component that reads one would skip the
 	// light-dark() application and break in one of the themes.

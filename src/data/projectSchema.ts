@@ -10,6 +10,14 @@ interface ProjectSchemaInput {
 }
 
 /**
+ * The `@id` of a project's CreativeWork node, so other pages can point at it.
+ * @param path - Route of the project page.
+ * @returns The node's `@id`.
+ */
+export const projectWorkId = (path: string): string =>
+	`${new URL(path, SITE_URL).href}#work`;
+
+/**
  * The project's JSON-LD node. Built from the entry the page shows, so the
  * markup never claims more than the page does. Points back to the Person by
  * `@id`.
@@ -24,7 +32,7 @@ export const buildProjectSchema = ({
 
 	return {
 		'@type': 'CreativeWork',
-		'@id': `${url}#work`,
+		'@id': projectWorkId(project.path),
 		url,
 		name: project.title,
 		description: project.description,

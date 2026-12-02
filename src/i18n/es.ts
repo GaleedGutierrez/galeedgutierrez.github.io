@@ -110,6 +110,17 @@ export const es = {
 		lessons: 'Aprendizajes',
 		next: 'Siguiente proyecto',
 	},
+	// Headings and labels of /llms.txt, the Markdown summary for AI answer
+	// engines.
+	llms: {
+		technologies: 'Tecnologías',
+		profile: 'Perfil y contacto',
+		portfolio: 'Portfolio',
+		email: 'Email',
+		freelance: 'Trabajo freelance',
+		personal: 'Proyectos personales',
+		platzi: 'Certificados de Platzi',
+	},
 	notFound: {
 		heading: 'Página no encontrada',
 		body: 'Esta dirección no existe o cambió de lugar.',
