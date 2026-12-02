@@ -186,5 +186,59 @@ const [givenName, ...familyNames] = person.name.split(' ');
 			<slot />
 		</main>
 		<Footer />
+		<script
+			defer
+			is:inline
+			src={'https://www.googletagmanager.com/gtag/js?id=G-98YK5RC3VZ'}
+			type="text/partytown"
+		></script>
+		<script
+			defer
+			is:inline
+			type="text/partytown"
+		>
+			// Hits come only from the live site. localhost, the dev server,
+			// preview deploys and CI set Google's opt-out flag instead:
+			// Lighthouse can't block this worker's requests, so its runs
+			// would count as visits.
+			if (location.hostname !== 'galeedgutierrez.com') {
+				window['ga-disable-G-98YK5RC3VZ'] = true;
+			}
+			window.dataLayer = window.dataLayer || [];
+			// On window, not a function declaration: Partytown wraps each
+			// inline script in a function, so a declared gtag would stay local
+			// and the main thread's forwarded gtag() calls would hit undefined.
+			window.gtag = function gtag() {
+				dataLayer.push(arguments);
+			};
+			gtag('js', new Date());
+
+			gtag('config', 'G-98YK5RC3VZ');
+		</script>
+		<!-- Web Vitals run on the main thread, bundled from npm. In Partytown's
+			 Web Worker, PerformanceObserver has no LCP, layout-shift or event
+			 entries, so nothing would be reported. Only gtag stays in Partytown:
+			 the call below is forwarded to it. -->
+		<script>
+			import { type Metric, onCLS, onINP, onLCP } from 'web-vitals';
+
+			const sendToGoogleAnalytics = ({
+				name,
+				delta,
+				id,
+			}: Metric): void => {
+				// Partytown's forward stub; missing when analytics is blocked.
+				globalThis.gtag?.('event', name, {
+					event_category: 'Web Vitals',
+					event_label: id,
+					value: Math.round(name === 'CLS' ? delta * 1000 : delta),
+					non_interaction: true,
+				});
+			};
+
+			onCLS(sendToGoogleAnalytics);
+			onINP(sendToGoogleAnalytics);
+			onLCP(sendToGoogleAnalytics);
+		</script>
 	</body>
 </html>
