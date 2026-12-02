@@ -3,9 +3,9 @@ name: 🎭 Playwright
 on: # yamllint disable-line rule:truthy
   # Branch pushes run once, through their pull request.
   push:
-    branches: [main, preview]
+    branches: [main]
   pull_request:
-    branches: [main, preview]
+    branches: [main]
 
 permissions: {}
 
