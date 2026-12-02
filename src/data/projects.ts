@@ -136,6 +136,9 @@ export const getProjects = (): ProjectEntry[] =>
 		...personalProjects.map((project) => toPersonalEntry(project)),
 	].toSorted(byNewest);
 
+/** How many projects the home page shows. */
+export const FEATURED_COUNT = 4;
+
 /**
  * The projects the home page shows: freelance work first, then the newest
  * personal projects.

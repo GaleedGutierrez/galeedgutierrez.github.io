@@ -1,4 +1,4 @@
-# Cloudflare static asset headers (Pages reads this file). The build appends
+# Cloudflare static asset headers (Workers reads this file). The build appends
 # the Content-Security-Policy to the /* rule (optimize() in astro.config.mjs).
 /*
   Strict-Transport-Security: max-age=31536000
