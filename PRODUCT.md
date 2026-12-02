@@ -8,12 +8,12 @@ web
 
 ## Stack
 
-Astro + TypeScript, static output, deployed to Cloudflare Pages on
-`galeedgutierrez.com`. Interactive code is TypeScript (Astro `<script>`) or a
-React island when a component needs state; no plain JavaScript files. Configs
-come from `@galeedgutierrez/frontend-config`, `@galeedgutierrez/tsconfig` and
-`@galeedgutierrez/eslint-config`, the same packages the sibling project
-galeed.link uses.
+Astro + TypeScript, static output, deployed to Cloudflare Workers (static
+assets) on `galeedgutierrez.com`. Interactive code is TypeScript (Astro
+`<script>`) or a React island when a component needs state; no plain JavaScript
+files. Configs come from `@galeedgutierrez/frontend-config`,
+`@galeedgutierrez/tsconfig` and `@galeedgutierrez/eslint-config`, the same
+packages the sibling project galeed.link uses.
 
 ## Users
 
@@ -61,8 +61,8 @@ told as a case (problem, solution, results, lessons) instead of a thumbnail.
   Project data includes challenges, solutions, results and lessons for freelance
   work, which the project pages use.
 - A light and a dark theme that follow the OS, with a manual toggle.
-- Hosting is Cloudflare Pages: `public/_headers` carries the security and cache
-  headers and the build writes the Content-Security-Policy.
+- Hosting is Cloudflare Workers static assets: `public/_headers` carries the
+  security and cache headers and the build writes the Content-Security-Policy.
 - Assumption, to confirm: the same Lighthouse budgets as galeed.link
   (performance 0.9, other categories 1, LCP 2.5 s, CLS 0.1, TBT 200 ms).
 
