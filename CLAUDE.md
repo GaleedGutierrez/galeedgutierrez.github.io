@@ -51,6 +51,18 @@ config files only add this repo's ignores.
   `prefers-reduced-motion: no-preference` and
   `@supports (animation-timeline: view())`; the static state is the final
   composition.
+- **Analytics** (same setup as galeed.link): GA4 `G-98YK5RC3VZ` runs in
+  Partytown and must be assigned to `window.gtag` (Partytown wraps inline
+  scripts in a function, so a declared `gtag` stays local). Web Vitals run on
+  the main thread from `web-vitals`: in a worker, `PerformanceObserver` has no
+  LCP, layout-shift or event entries. Off `galeedgutierrez.com` (localhost,
+  preview deploys, CI) the script sets Google's `ga-disable-<ID>` flag, since
+  Lighthouse's `blockedUrlPatterns` doesn't reach Partytown's worker.
+  - Cloudflare Web Analytics injects its beacon at the edge, so its origins are
+    listed by hand in `cspHeaders.sources`. `/~partytown/*` gets its own policy
+    (`cspHeaders.partytown`): gtag needs eval and blob workers there only.
+- **Bundle report**: `ENABLE_SOURCEMAP=true npm run build` emits source maps and
+  runs Sonda. `astro.config.mjs` loads `.env` first, if there is one.
 
 ## Conventions
 
