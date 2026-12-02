@@ -53,7 +53,8 @@ config files only add this repo's ignores.
 
 ## Conventions
 
-- Branch flow: `feature/ggc-<n>-<slug>` → PR into `preview` → PR into `main`.
+- Branch flow: `feature/ggc-<n>-<slug>` → PR into `main`; Cloudflare Pages
+  builds a preview for every pull request.
 - A pre-commit GGA review enforces `AGENTS.md` (no unused exports, no `any`,
   tokens, logical properties).
 - Legacy folders `design/` and `sprites/` are untracked leftovers of the old Pug

@@ -2,11 +2,11 @@
 name: 📝 Commitlint
 on:
   # Branch pushes are linted locally by the pre-push hook, and in CI by their
-  # pull request: main and preview only need its merge commits checked.
+  # pull request: main only needs its merge commits checked.
   push:
-    branches: [main, preview]
+    branches: [main]
   pull_request:
-    branches: [main, preview]
+    branches: [main]
     # edited: the title is linted too, and the type label comes from it.
     types: [opened, edited, synchronize, reopened]
 

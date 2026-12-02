@@ -3,9 +3,9 @@ name: 💅 Lint
 on: # yamllint disable-line rule:truthy
   # Branch pushes run once, through their pull request.
   push:
-    branches: [main, preview]
+    branches: [main]
   pull_request:
-    branches: [main, preview]
+    branches: [main]
 
 # Super Linter's job grants itself statuses: write below.
 permissions:

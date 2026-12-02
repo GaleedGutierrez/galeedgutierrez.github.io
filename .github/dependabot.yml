@@ -11,8 +11,6 @@ updates:
     labels:
       - dependencies
     directory: "/"
-    # Branch flow: pull requests go into preview, then preview into main.
-    target-branch: preview
     schedule:
       interval: "weekly"
     # Wait a week after a release: most malicious versions are caught and
@@ -33,8 +31,6 @@ updates:
     labels:
       - dependencies
     directory: "/"
-    # Branch flow: pull requests go into preview, then preview into main.
-    target-branch: preview
     schedule:
       interval: "weekly"
     # Wait a week after a release: most malicious versions are caught and
