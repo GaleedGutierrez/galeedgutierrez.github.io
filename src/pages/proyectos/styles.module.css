@@ -46,12 +46,16 @@
 	block-size: auto;
 	inline-size: 100%;
 	transition: filter var(--duration-base) var(--ease-out-expo);
-	filter: grayscale(1);
 	aspect-ratio: 16 / 10;
 
-	.row:hover &,
-	.row:focus-visible & {
-		filter: none;
+	/* Grayscale only where hover can reveal the color; touch keeps it. */
+	@media (hover: hover) {
+		filter: grayscale(1);
+
+		.row:hover &,
+		.row:focus-visible & {
+			filter: none;
+		}
 	}
 }
 
