@@ -6,8 +6,9 @@ Guidance for Claude Code in this repository. Code review rules live in
 ## What this is
 
 Personal portfolio of Galeed Gutierrez at galeedgutierrez.com: a static Astro +
-TypeScript site deployed to Cloudflare Pages. UI copy is Spanish today and
-i18n-ready; commit messages are Spanish Conventional Commits.
+TypeScript site deployed to Cloudflare Workers (static assets,
+`wrangler.jsonc`). UI copy is Spanish today and i18n-ready; commit messages are
+Spanish Conventional Commits.
 
 ## Commands
 
