@@ -7,6 +7,7 @@ import { buildProjectSchema } from '@/data/projectSchema';
 import { getDictionary } from '@/i18n';
 import Layout from '@/layouts/Layout/index.astro';
 import { formatMonthYear } from '@/utils/date';
+import { splitEmoji } from '@/utils/emoji';
 
 import styles from './styles.module.css';
 
@@ -76,7 +77,15 @@ const { src: imageUrl } = await getImage({
 				{project.title}
 			</h1>
 			<p class={styles.kind}>{kind}</p>
-			<p class={styles.description}>{project.description}</p>
+			<p class={styles.description}>
+				{splitEmoji(project.description).map((part, index) =>
+					index % 2 === 1 ? (
+						<span aria-hidden="true">{part}</span>
+					) : (
+						part
+					),
+				)}
+			</p>
 			{links.length > 0 ? (
 				<ul class={styles.links}>
 					{links.map(({ href, label }) => (

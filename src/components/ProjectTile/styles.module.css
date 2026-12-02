@@ -13,8 +13,20 @@
 	overflow: hidden;
 	block-size: auto;
 	inline-size: 100%;
-	transition: scale var(--duration-slow) var(--ease-out-expo);
+	transition:
+		scale var(--duration-slow) var(--ease-out-expo),
+		filter var(--duration-base) var(--ease-out-expo);
 	aspect-ratio: 16 / 10;
+
+	/* Grayscale only where hover can reveal the color; touch keeps it. */
+	@media (hover: hover) {
+		filter: grayscale(1);
+
+		.tile:hover &,
+		.tile:focus-visible & {
+			filter: none;
+		}
+	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		.tile:hover & {
