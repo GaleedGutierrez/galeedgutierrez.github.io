@@ -1,8 +1,10 @@
 .hero {
 	/* The split the ink panel opens to: the right half below the header on
-	   wide screens, the lower part on phones. Also the static state. */
+	   wide screens, the lower part on phones. Also the static state.
+	   The gap between GAL and EED sits 0.03em right of the center, so the
+	   edge goes there and no letter is cut. */
 	--split-start: var(--header-block-size);
-	--split-inline: 50%;
+	--split-inline: calc(50% + var(--f-hero-name) * 0.03);
 
 	position: relative;
 	margin-block-start: calc(-1 * var(--header-block-size));
@@ -18,6 +20,12 @@
 		@supports (animation-timeline: view()) and (animation-range: entry) {
 			block-size: 260svh;
 			view-timeline: --hero block;
+
+			/* The header scrolls away before the panel opens, so the panel
+			   runs to the top instead of leaving a band where it was. */
+			@media (width >= 48em) {
+				--split-start: 0%;
+			}
 		}
 	}
 }
