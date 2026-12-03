@@ -219,7 +219,8 @@ hand at two volumes.
 - **Display LG** (900, width 75, 56 to 136px, 1): the about heading, service
   titles, case headings, technology names, the next-project link.
 - **Display MD** (900, width 75, 36 to 72px, 1): project tile titles, the "all
-  projects" link, the email address in the contact block (mixed case).
+  projects" link (leading 1.25, for its underline), the email address in the
+  contact block (mixed case).
 - **Display SM** (900, width 75, 28 to 44px, 1): subheads on project pages and
   rows of the projects index.
 - **Statement** (500, 26 to 48px, 1.12, -0.02em): hero and about statements,
@@ -235,9 +236,10 @@ hand at two volumes.
 **The Compressed Shout Rule.** Every heading uses the display mixin: Hubot Sans,
 width 75, weight 900, uppercase, leading 1, balanced wrap. Accents rise 0.91em
 and the tilde of Ñ 0.94em, so only a line that never wraps (the hero name, 0.8)
-goes tighter. Overrides go in as mixin parameters (size, case, leading, wrap),
-never as declarations after the call. The email address is the one mixed-case
-display line.
+goes tighter, and an underlined display link (1.25) looser: its rule drops 0.2em
+below the baseline and keeps 0.1em of air above the next line. Overrides go in
+as mixin parameters (size, case, leading, wrap), never as declarations after the
+call. The email address is the one mixed-case display line.
 
 **The OS Text Size Rule.** The root font size is never set; every size is a
 fluid clamp in rem between 360px and 1440px viewports, so the page follows the
@@ -327,8 +329,9 @@ marks are round, and they are fully round. No intermediate radius exists.
 ### Project Row (index)
 
 - Grayscale 16:10 thumbnail, Display SM title, muted metadata, tabular year and
-  a drawn arrow, ruled underneath. The thumbnail regains color on hover or
-  focus.
+  a drawn arrow, ruled underneath. The text starts level with the top of the
+  thumbnail; side by side, the columns share the title's first baseline. The
+  thumbnail regains color on hover or focus.
 
 ### Facts and Lists
 

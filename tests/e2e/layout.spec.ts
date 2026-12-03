@@ -156,7 +156,7 @@ for (const width of PHONES) {
 		expect(split.flat()).toStrictEqual([]);
 	});
 
-	test(`project thumbnails share a center with their text at ${width}px`, async ({
+	test(`project thumbnails start level with their text at ${width}px`, async ({
 		page,
 	}) => {
 		await page.setViewportSize({ width, height: 800 });
@@ -167,25 +167,20 @@ for (const width of PHONES) {
 			.locator('main a:has(img)')
 			.evaluateAll((rows) =>
 				rows.map((row) => {
-					const center = (box: DOMRect): number =>
-						(box.top + box.bottom) / 2;
 					const image = row.querySelector('img');
-					const text = [...row.querySelectorAll(':scope > span')]
+					const tops = [...row.querySelectorAll(':scope > span')]
 						.map((span) => span.getBoundingClientRect())
-						.filter((box) => box.height > 0);
-					const top = Math.min(...text.map((box) => box.top));
-					const bottom = Math.max(...text.map((box) => box.bottom));
+						.filter((box) => box.height > 0)
+						.map((box) => box.top);
 
 					return Math.abs(
-						center(
-							image?.getBoundingClientRect() ?? new DOMRect(),
-						) -
-							(top + bottom) / 2,
+						(image?.getBoundingClientRect().top ?? 0) -
+							Math.min(...tops),
 					);
 				}),
 			);
 
-		expect(Math.max(...offsets)).toBeLessThanOrEqual(4);
+		expect(Math.max(...offsets)).toBeLessThanOrEqual(1);
 	});
 
 	test(`home tiles show whole screenshots at ${width}px`, async ({

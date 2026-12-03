@@ -109,7 +109,13 @@ const collisions = async (page: Page): Promise<string[]> =>
 				reach += value instanceof CSSUnitValue ? value.value : 0;
 			}
 
-			return isUnderlined ? reach : 0;
+			// A rule that grazes the caps below still reads as touching them:
+			// keep a tenth of an em of air under it.
+			const fontSize = styles?.get('font-size');
+			const air =
+				fontSize instanceof CSSUnitValue ? 0.1 * fontSize.value : 0;
+
+			return isUnderlined ? reach + air : 0;
 		};
 
 		const elements = document.querySelectorAll<HTMLElement>(selector);
