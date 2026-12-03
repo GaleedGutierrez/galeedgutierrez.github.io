@@ -1,8 +1,11 @@
 .stack {
-	overflow: clip;
 	padding-block: var(--space-m);
 	border-block: var(--rule) solid var(--color-rule-strong);
 	margin-inline: var(--gutter);
+}
+
+.window {
+	overflow: clip;
 }
 
 /* Static: every name, wrapped. With scroll-driven animation: one line that
@@ -32,6 +35,18 @@
 
 @media (prefers-reduced-motion: no-preference) {
 	@supports (animation-timeline: view()) and (animation-range: entry) {
+		/* The names fade out at the edges instead of being cut mid-letter. The
+		   mask reads only alpha, so any opaque color works. */
+		.window {
+			mask-image: linear-gradient(
+				to right,
+				transparent,
+				var(--color-fg) var(--gutter),
+				var(--color-fg) calc(100% - var(--gutter)),
+				transparent
+			);
+		}
+
 		.track {
 			inline-size: max-content;
 			animation: stack-slide linear both;

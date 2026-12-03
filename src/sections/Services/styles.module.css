@@ -20,7 +20,7 @@
 	grid-template-columns: minmax(0, 1fr);
 	gap: var(--space-s) var(--space-l);
 	align-items: center;
-	padding-block: var(--space-l);
+	padding-block: var(--space-m);
 	border-block-start: var(--rule) solid var(--color-inverse-dim);
 
 	/* Phones stack the icon above the title, so long titles keep the band's
@@ -50,25 +50,16 @@
 }
 
 .icon {
-	block-size: utopia.clamp(48, 120);
-	inline-size: utopia.clamp(48, 120);
+	block-size: utopia.clamp(40, 80);
+	inline-size: utopia.clamp(40, 80);
 	stroke-width: 1.25;
 }
 
+/* A step below the section heading, so the four rows read as a list and the
+   band stays short. ACCESIBILIDAD (5.7em) fits the 6fr track at every
+   desktop width. */
 .title {
-	--service-title-size: var(--f-display-lg);
-
-	@mixin display var(--service-title-size);
-
-	/* 7.2% of the content width fits the longest word, ACCESIBILIDAD
-	   (5.7em), in the 6fr track at every desktop width, a step below the
-	   section heading. */
-	@media (width >= 64em) {
-		--service-title-size: min(
-			var(--f-display-lg),
-			calc((100vi - 2 * var(--gutter)) * 0.072)
-		);
-	}
+	@mixin display var(--f-display-md);
 }
 
 .description {
