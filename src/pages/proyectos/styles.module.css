@@ -91,3 +91,45 @@
 		grid-area: arrow;
 	}
 }
+
+/* The archive: course work kept for the record, in plain text rows. */
+.archive-heading {
+	margin-block-start: var(--space-xl);
+
+	@mixin display var(--f-display-md);
+}
+
+.entry {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas:
+		"title year"
+		"meta meta";
+	column-gap: var(--space-m);
+	align-items: baseline;
+	padding-block: var(--space-xs);
+	border-block-end: var(--rule) solid var(--color-rule);
+	text-decoration: none;
+
+	@media (width >= 64em) {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+		grid-template-areas: "title meta year";
+	}
+}
+
+.entry-title {
+	grid-area: title;
+
+	.entry:hover &,
+	.entry:focus-visible & {
+		text-decoration-line: underline;
+	}
+
+	@mixin body var(--f-body-lg);
+}
+
+.entry-year {
+	grid-area: year;
+	color: var(--color-fg-muted);
+	font-variant-numeric: tabular-nums;
+}
