@@ -4,7 +4,7 @@
 	padding: var(--space-2xl) var(--gutter) var(--space-xl);
 
 	@media (width >= 64em) {
-		grid-template-columns: 5fr 7fr;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 	}
 }
 

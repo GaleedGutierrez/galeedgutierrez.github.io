@@ -28,12 +28,11 @@
 	display: grid;
 	gap: var(--space-xl) var(--space-l);
 
-	/* The tiles ride over the heading from tablet up; on phones the first tile
-	   would cover it whole. */
+	/* Two columns from tablet up. The tiles start below the heading, so it
+	   lands whole, then ride over it while it sticks. */
 	@media (width >= 48em) {
 		grid-template-columns: 1fr 1fr;
 		align-items: start;
-		margin-block-start: -18svh;
 	}
 }
 

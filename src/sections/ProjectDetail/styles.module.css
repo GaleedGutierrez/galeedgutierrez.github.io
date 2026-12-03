@@ -96,13 +96,25 @@
 	display: grid;
 	gap: var(--space-m);
 
+	/* Fixed tracks, so every section starts its list at the same line. */
 	@media (width >= 64em) {
-		grid-template-columns: 5fr 7fr;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 	}
 }
 
 .case-heading {
-	@mixin display var(--f-display-lg);
+	--case-heading-size: var(--f-display-lg);
+
+	@mixin display var(--case-heading-size);
+
+	/* 7.2% of the content width fits the longest heading, APRENDIZAJES
+	   (5.3em), in the 5fr track at every desktop width. */
+	@media (width >= 64em) {
+		--case-heading-size: min(
+			var(--f-display-lg),
+			calc((100vi - 2 * var(--gutter)) * 0.072)
+		);
+	}
 }
 
 .case-list {
