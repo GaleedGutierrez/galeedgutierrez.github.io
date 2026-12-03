@@ -126,6 +126,19 @@
 	}
 }
 
+/* A freelance case ends on the offer before the next project. */
+.contact {
+	display: flex;
+	gap: var(--space-m);
+	justify-content: space-between;
+	align-items: center;
+	padding-block: var(--space-m);
+	border-block-start: var(--rule) solid var(--color-rule-strong);
+	text-decoration: none;
+
+	@mixin display var(--f-display-md);
+}
+
 .next {
 	display: grid;
 	gap: var(--space-xs);

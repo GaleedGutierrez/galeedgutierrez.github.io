@@ -153,6 +153,19 @@ const { src: imageUrl } = await getImage({
 				</ul>
 			</section>
 		))}
+		{project.kind === 'freelance' && (
+			<a
+				class={styles.contact}
+				href="/#contacto"
+			>
+				{t.contact.heading}
+				<Icon
+					aria-hidden="true"
+					class={styles['next-arrow']}
+					name="lucide:arrow-right"
+				/>
+			</a>
+		)}
 		<a
 			class={styles.next}
 			href={next.path}

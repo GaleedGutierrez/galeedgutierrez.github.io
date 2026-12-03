@@ -69,3 +69,7 @@
 	color: var(--color-fg-muted);
 	font-variant-numeric: tabular-nums;
 }
+
+.years {
+	white-space: nowrap;
+}

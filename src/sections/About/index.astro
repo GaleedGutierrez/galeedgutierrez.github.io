@@ -8,6 +8,9 @@ import styles from './styles.module.css';
 const t = getDictionary(Astro.currentLocale);
 const studies = education.filter((study) => study.status !== 'unfinished');
 const year = (date: Date): string => String(date.getFullYear());
+// One string, so the range never breaks after the dash.
+const years = ({ startDate, endDate }: (typeof studies)[number]): string =>
+	`${year(startDate)}–${endDate === undefined ? t.about.inProgress.toLowerCase() : year(endDate)}`;
 ---
 
 <section
@@ -33,10 +36,8 @@ const year = (date: Date): string => String(date.getFullYear());
 					<li class={styles.study}>
 						<span class={styles.title}>{study.title}</span>
 						<span class={styles.meta}>
-							{study.institution.name} · {year(study.startDate)}–
-							{study.endDate === undefined
-								? t.about.inProgress.toLowerCase()
-								: year(study.endDate)}
+							{study.institution.name}&nbsp;·{' '}
+							<span class={styles.years}>{years(study)}</span>
 						</span>
 					</li>
 				))}

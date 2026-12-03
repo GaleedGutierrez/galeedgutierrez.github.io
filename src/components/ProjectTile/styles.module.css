@@ -9,7 +9,10 @@
 
 .image {
 	object-fit: cover;
-	object-position: 50% 0;
+
+	/* 16:9 screenshots lose their sides in the 16:10 tile: keep the left,
+	   where their headings start. */
+	object-position: 0 0;
 	overflow: hidden;
 	block-size: auto;
 	inline-size: 100%;
