@@ -57,16 +57,19 @@ const collisions = async (page: Page): Promise<string[]> =>
 				// Screen reader text is clipped to a pixel, never seen.
 				const isHidden = parent.closest('.sr-only') !== null;
 				const text = node.textContent ?? '';
+				let offset = 0;
 
-				for (let index = 0; index < text.length; index++) {
+				// By code point: half of an emoji's surrogate pair measures as
+				// a missing glyph.
+				for (const char of text) {
 					const range = document.createRange();
 
-					range.setStart(node, index);
-					range.setEnd(node, index + 1);
+					range.setStart(node, offset);
+					range.setEnd(node, offset + char.length);
+					offset += char.length;
 
 					const { top, left, right, width } =
 						range.getBoundingClientRect();
-					const char = text.charAt(index);
 
 					if (!isHidden && width > 0 && char.trim()) {
 						glyphs.push({ char, top, left, right });
