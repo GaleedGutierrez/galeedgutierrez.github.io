@@ -10,8 +10,8 @@
 .image {
 	object-fit: cover;
 
-	/* 16:9 screenshots lose their sides in the 16:10 tile: keep the left,
-	   where their headings start. */
+	/* Side by side, 16:9 screenshots lose their sides in the 16:10 tile:
+	   keep the left, where their headings start. */
 	object-position: 0 0;
 	overflow: hidden;
 	block-size: auto;
@@ -19,7 +19,13 @@
 	transition:
 		scale var(--duration-slow) var(--ease-out-expo),
 		filter var(--duration-base) var(--ease-out-expo);
-	aspect-ratio: 16 / 10;
+
+	/* Tiles share a row from 48em, so they share a ratio. Below, one tile
+	   per row keeps each screenshot whole, at the ratio of its width and
+	   height attributes. */
+	@media (width >= 48em) {
+		aspect-ratio: 16 / 10;
+	}
 
 	/* Grayscale only where hover can reveal the color; touch keeps it. */
 	@media (hover: hover) {
