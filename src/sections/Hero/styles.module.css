@@ -91,6 +91,11 @@
 }
 
 .portrait {
+	/* Light: paper text, so the photo goes dark. Dark: the panel is paper
+	   with ink text, so the photo goes light, squeezed into its upper grays
+	   so the ink clears 4.5:1 over its darkest pixel. */
+	--portrait-filter: grayscale(1) brightness(0.62) contrast(1.15);
+
 	position: absolute;
 	inset-inline-end: 0;
 	inset-block-end: 0;
@@ -98,7 +103,18 @@
 	object-position: 50% 20%;
 	block-size: calc(100% - var(--split-start));
 	inline-size: calc(100% - var(--split-inline));
-	filter: grayscale(1) brightness(0.62) contrast(1.15);
+	filter: var(--portrait-filter);
+
+	:root[data-theme="dark"] & {
+		--portrait-filter: grayscale(1) contrast(0.4) brightness(1.75);
+	}
+
+	/* Without the theme script, the page follows the OS. */
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme]) & {
+			--portrait-filter: grayscale(1) contrast(0.4) brightness(1.75);
+		}
+	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) and (animation-range: entry) {
