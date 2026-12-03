@@ -3,7 +3,6 @@ import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 
 import type { ProjectEntry } from '@/data/projects';
-import { getDictionary } from '@/i18n';
 
 import styles from './styles.module.css';
 
@@ -14,9 +13,7 @@ interface Props {
 }
 
 const { project, eager = false } = Astro.props;
-const t = getDictionary(Astro.currentLocale);
 const { default: screenshot } = await project.screenshot;
-const kind = t.kinds[project.kind];
 ---
 
 <a
@@ -42,14 +39,6 @@ const kind = t.kinds[project.kind];
 			class={styles.arrow}
 			name="lucide:arrow-up-right"
 		/>
-	</span>
-	<!-- After the title in the link's name; shown above the screenshot. -->
-	<span
-		class={styles.kind}
-		lang={kind.lang}
-	>
-		{kind.label}
-		<span class="sr-only">,&nbsp;</span>
 	</span>
 	<span class={styles.meta}>{project.context}</span>
 </a>

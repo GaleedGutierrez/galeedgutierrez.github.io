@@ -75,18 +75,6 @@ test('the projects index splits freelance, open source and the laboratory', asyn
 	).toHaveCount(0);
 });
 
-test('every home tile names its kind of project', async ({ page }) => {
-	await page.goto('/');
-
-	await expect(page.locator('#proyectos a')).toContainText([
-		'Freelance',
-		'Open source',
-		'Laboratorio',
-		'Laboratorio',
-		'Ver todos los proyectos',
-	]);
-});
-
 test('the open-source page links to its merged pull request', async ({
 	page,
 }) => {

@@ -52,7 +52,7 @@ export const es = {
 		heading: 'Proyectos',
 		seeAll: 'Ver todos los proyectos',
 	},
-	// One entry per ProjectKind: the label on tiles and pages, and the section
+	// One entry per ProjectKind: the label on project pages, and the section
 	// of /proyectos. `lang` marks a label read in another language.
 	kinds: {
 		freelance: {

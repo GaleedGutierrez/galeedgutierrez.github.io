@@ -44,17 +44,6 @@
 	}
 }
 
-/* The category reads first on screen and after the title for screen
-   readers, so the link's name still starts with the project. */
-.kind {
-	justify-self: start;
-	order: -1;
-	padding: var(--space-2xs) var(--space-xs);
-	border: var(--rule) solid currentcolor;
-	font-variant-caps: all-small-caps;
-	letter-spacing: 0.06em;
-}
-
 .meta {
 	color: var(--color-fg-muted);
 }
