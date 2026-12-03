@@ -59,8 +59,7 @@ const collisions = async (page: Page): Promise<string[]> =>
 				const text = node.textContent ?? '';
 				let offset = 0;
 
-				// By code point: half of an emoji's surrogate pair measures as
-				// a missing glyph.
+				// By code point, so an emoji is never split in half.
 				for (const char of text) {
 					const range = document.createRange();
 
@@ -71,7 +70,14 @@ const collisions = async (page: Page): Promise<string[]> =>
 					const { top, left, right, width } =
 						range.getBoundingClientRect();
 
-					if (!isHidden && width > 0 && char.trim()) {
+					// Emoji come from the system's emoji font, not the site's,
+					// and measure differently on every platform.
+					const isEmoji =
+						/\p{Extended_Pictographic}|\u{200D}|\u{FE0F}/u.test(
+							char,
+						);
+
+					if (!isHidden && !isEmoji && width > 0 && char.trim()) {
 						glyphs.push({ char, top, left, right });
 					}
 				}
