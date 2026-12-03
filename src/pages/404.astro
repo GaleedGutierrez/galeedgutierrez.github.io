@@ -31,15 +31,25 @@ const t = getDictionary(Astro.currentLocale);
 			{t.notFound.heading}
 		</h1>
 		<p class={styles.body}>{t.notFound.body}</p>
-		<a
-			class={styles.cta}
-			href="/"
-		>
-			<Icon
-				aria-hidden="true"
-				name="lucide:arrow-left"
-			/>
-			{t.notFound.cta}
-		</a>
+		<ul class={styles.links}>
+			<li>
+				<a
+					class={styles.cta}
+					href="/"
+				>
+					<Icon
+						aria-hidden="true"
+						name="lucide:arrow-left"
+					/>
+					{t.notFound.cta}
+				</a>
+			</li>
+			<li>
+				<a href="/proyectos/">{t.nav.projects}</a>
+			</li>
+			<li>
+				<a href="/#contacto">{t.nav.contact}</a>
+			</li>
+		</ul>
 	</section>
 </Layout>
