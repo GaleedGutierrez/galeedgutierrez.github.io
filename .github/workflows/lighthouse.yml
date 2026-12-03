@@ -36,6 +36,17 @@ jobs:
       - name: 📥 Install Dependencies
         run: npm ci
 
+      # Astro keeps the images it optimizes (about 70 of the 77 seconds of a
+      # build) here. Restored after npm ci, which empties node_modules. Each
+      # file name holds its source's content hash and the options, so an older
+      # cache never serves a stale image.
+      - name: 🖼️ Restore optimized images
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.astro/assets
+          key: astro-assets-${{ runner.os }}-${{ hashFiles('package-lock.json', 'astro.config.mjs', 'src/**/*.astro') }}
+          restore-keys: astro-assets-${{ runner.os }}-
+
       - name: 🏗️ Build App
         run: npm run build
 
