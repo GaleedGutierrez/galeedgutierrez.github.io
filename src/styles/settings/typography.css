@@ -31,8 +31,10 @@
 	--f-body-lg: utopia.clamp(18, 24);
 	--f-body: utopia.clamp(16, 18);
 
-	/* Line height */
-	--lh-display: 0.88;
+	/* Line height. Display accents rise 0.91em above the baseline and the
+	   tilde of Ñ 0.94em, so wrapped display lines need 1 to clear the line
+	   above (tests/e2e/lineSpacing.spec.ts). The hero name never wraps. */
+	--lh-display: 1;
 	--lh-hero-name: 0.8;
 	--lh-statement: 1.12;
 	--lh-body: 1.55;
