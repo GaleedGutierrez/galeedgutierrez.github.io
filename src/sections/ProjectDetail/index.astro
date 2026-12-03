@@ -20,6 +20,10 @@ const { project, next } = Astro.props;
 const t = getDictionary(Astro.currentLocale);
 const { default: screenshot } = await project.screenshot;
 const kind = t.kinds[project.kind];
+// Letters in the title's longest word, which decides how large it can be.
+const longestWord = Math.max(
+	...project.title.split(/\s+/).map((word) => word.length),
+);
 const date = formatMonthYear(project.date, t.meta.lang);
 const caseSections = [
 	{
@@ -69,7 +73,10 @@ const { src: imageUrl } = await getImage({
 		</a>
 		<header class={styles.intro}>
 			<h1
-				class={styles.title}
+				class:list={[
+					styles.title,
+					longestWord > 10 && styles['title-long'],
+				]}
 				id="project-title"
 			>
 				{project.title}

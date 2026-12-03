@@ -21,9 +21,26 @@
 }
 
 .title {
+	/* Balance only moves breaks between words: a word wider than the column
+	   still splits. 19% of the content width keeps a 10-letter word,
+	   DOWNLOADER (4.8em), whole on a 320px phone; overflow-wrap stays as the
+	   last resort. */
+	--title-size: min(
+		var(--f-display-xl),
+		calc((100vi - 2 * var(--gutter)) * 0.19)
+	);
+
 	overflow-wrap: anywhere;
 
-	@mixin display var(--f-display-xl);
+	@mixin display var(--title-size);
+}
+
+/* Titles with a longer word, such as ANIMATIONLAND. */
+.title-long {
+	--title-size: min(
+		var(--f-display-xl),
+		calc((100vi - 2 * var(--gutter)) * 0.145)
+	);
 }
 
 .description {
