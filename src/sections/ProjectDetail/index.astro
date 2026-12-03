@@ -157,7 +157,10 @@ const { src: imageUrl } = await getImage({
 			class={styles.next}
 			href={next.path}
 		>
-			<span class={styles['next-label']}>{t.project.next}</span>
+			<span class={styles['next-label']}>
+				{t.project.next}
+				<span class="sr-only">:&nbsp;</span>
+			</span>
 			<span class={styles['next-title']}>
 				{next.title}
 				<Icon

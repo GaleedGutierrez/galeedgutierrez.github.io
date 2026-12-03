@@ -15,6 +15,21 @@ const links = [
 	{ href: '/#contacto', label: t.nav.contact },
 ];
 const current = Astro.url.pathname;
+/**
+ * `page` on the link's own page; `true` on a project page (`/blog/...`),
+ * which belongs to the projects section without being its index.
+ * @param href - The link's target.
+ * @returns The `aria-current` value, if any.
+ */
+const currentOf = (href: string): 'page' | 'true' | undefined => {
+	if (current.startsWith(href)) {
+		return 'page';
+	}
+
+	return href === '/proyectos/' && current.startsWith('/blog/')
+		? 'true'
+		: undefined;
+};
 ---
 
 <header class={styles.header}>
@@ -37,9 +52,7 @@ const current = Astro.url.pathname;
 			{links.map(({ href, label }) => (
 				<li>
 					<a
-						aria-current={
-							current.startsWith(href) ? 'page' : undefined
-						}
+						aria-current={currentOf(href)}
 						class={styles.link}
 						href={href}
 					>
