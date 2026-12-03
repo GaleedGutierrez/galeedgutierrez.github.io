@@ -98,3 +98,143 @@ test('the Proyectos heading lands whole before the tiles ride over it', async ({
 
 	expect(isCovered).toBe(false);
 });
+
+/** Phone widths, the narrowest first. */
+const PHONES = [320, 390] as const;
+
+for (const width of PHONES) {
+	test(`project titles keep every word whole at ${width}px`, async ({
+		baseURL,
+		browser,
+		page,
+	}) => {
+		await page.goto('/proyectos/');
+
+		const paths = await page
+			.locator('main a[href^="/blog/"]')
+			.evaluateAll((links) =>
+				links.map((link) => link.getAttribute('href') ?? ''),
+			);
+		const context = await browser.newContext({
+			baseURL,
+			viewport: { width, height: 800 },
+		});
+		const split = await Promise.all(
+			paths.map(async (path) => {
+				const tab = await context.newPage();
+
+				await tab.goto(path);
+				await tab.evaluate(async () => document.fonts.ready);
+
+				// A word wider than the heading is the only way it splits.
+				return tab.locator('h1').evaluate((heading) => {
+					const probe = document.createElement('span');
+
+					probe.style.whiteSpace = 'nowrap';
+					heading.append(probe);
+
+					const words = heading.firstChild?.textContent
+						?.trim()
+						.split(/\s+/)
+						.filter((word) => {
+							probe.textContent = word;
+
+							return (
+								probe.getBoundingClientRect().width >
+								heading.clientWidth
+							);
+						});
+
+					probe.remove();
+
+					return words ?? [];
+				});
+			}),
+		);
+
+		await context.close();
+		expect(split.flat()).toStrictEqual([]);
+	});
+
+	test(`project thumbnails share a center with their text at ${width}px`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width, height: 800 });
+		await page.goto('/proyectos/');
+		await page.evaluate(async () => document.fonts.ready);
+
+		const offsets = await page
+			.locator('main a:has(img)')
+			.evaluateAll((rows) =>
+				rows.map((row) => {
+					const center = (box: DOMRect): number =>
+						(box.top + box.bottom) / 2;
+					const image = row.querySelector('img');
+					const text = [...row.querySelectorAll(':scope > span')]
+						.map((span) => span.getBoundingClientRect())
+						.filter((box) => box.height > 0);
+					const top = Math.min(...text.map((box) => box.top));
+					const bottom = Math.max(...text.map((box) => box.bottom));
+
+					return Math.abs(
+						center(
+							image?.getBoundingClientRect() ?? new DOMRect(),
+						) -
+							(top + bottom) / 2,
+					);
+				}),
+			);
+
+		expect(Math.max(...offsets)).toBeLessThanOrEqual(4);
+	});
+
+	test(`home tiles show whole screenshots at ${width}px`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width, height: 800 });
+		await page.goto('/');
+
+		const cropped = await page
+			.locator('#proyectos a img')
+			.evaluateAll((images) =>
+				images
+					.filter((image) => {
+						const box = image.getBoundingClientRect();
+						const ratio =
+							Number(image.getAttribute('width')) /
+							Number(image.getAttribute('height'));
+
+						return Math.abs(box.width / box.height - ratio) > 0.01;
+					})
+					.map((image) => image.closest('a')?.textContent.trim()),
+			);
+
+		expect(cropped).toStrictEqual([]);
+	});
+
+	for (const path of [
+		'/',
+		'/proyectos/',
+		'/blog/freelance-projects/0/youtube-downloader/',
+	]) {
+		test(`links on ${path} are at least 24px square at ${width}px`, async ({
+			page,
+		}) => {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto(path);
+			await page.evaluate(async () => document.fonts.ready);
+
+			const small = await page.locator('main a').evaluateAll((links) =>
+				links
+					.filter((link) => {
+						const box = link.getBoundingClientRect();
+
+						return box.width < 24 || box.height < 24;
+					})
+					.map((link) => link.textContent.trim()),
+			);
+
+			expect(small).toStrictEqual([]);
+		});
+	}
+}
