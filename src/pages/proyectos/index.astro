@@ -2,7 +2,13 @@
 import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 
-import { getArchivedProjects, getSelectedProjects } from '@/data/projects';
+import {
+	getArchivedLabProjects,
+	getProjectsByKind,
+	getSelectedLabProjects,
+	type ProjectEntry,
+	type ProjectKind,
+} from '@/data/projects';
 import { PERSON_ID, SITE_URL } from '@/data/site';
 import { getDictionary } from '@/i18n';
 import Layout from '@/layouts/Layout/index.astro';
@@ -10,14 +16,34 @@ import Layout from '@/layouts/Layout/index.astro';
 import styles from './styles.module.css';
 
 const t = getDictionary(Astro.currentLocale);
-const selected = await Promise.all(
-	getSelectedProjects().map(async (project) => {
-		const { default: image } = await project.screenshot;
+const withImages = (projects: ProjectEntry[]) =>
+	Promise.all(
+		projects.map(async (project) => {
+			const { default: image } = await project.screenshot;
 
-		return { ...project, image };
-	}),
-);
-const archived = getArchivedProjects();
+			return { ...project, image };
+		}),
+	);
+// Client work first, then open source, then what was built to learn. The
+// laboratory shows its picks with screenshots; the archive follows as text.
+const groups = [
+	{
+		kind: 'freelance' as ProjectKind,
+		...t.kinds.freelance,
+		projects: await withImages(getProjectsByKind('freelance')),
+	},
+	{
+		kind: 'open-source' as ProjectKind,
+		...t.kinds['open-source'],
+		projects: await withImages(getProjectsByKind('open-source')),
+	},
+	{
+		kind: 'personal' as ProjectKind,
+		...t.kinds.personal,
+		projects: await withImages(getSelectedLabProjects()),
+	},
+];
+const archived = getArchivedLabProjects();
 const year = (date: Date): string => String(date.getFullYear());
 ---
 
@@ -45,73 +71,94 @@ const year = (date: Date): string => String(date.getFullYear());
 			{t.projects.heading}
 		</h1>
 		<p class={styles.intro}>{t.projects.intro}</p>
-		<ul class={styles.list}>
-			{selected.map((project, index) => (
-				<li>
-					<a
-						class={styles.row}
-						href={project.path}
-					>
-						<Picture
-							alt=""
-							class={styles.thumb}
-							formats={['avif', 'webp']}
-							loading={index < 4 ? 'eager' : 'lazy'}
-							sizes="(width >= 48em) 240px, 96px"
-							src={project.image}
-							widths={[192, 288, 480, 720]}
-						/>
-						<span class={styles.title}>
-							{project.title}
-							<span class="sr-only">,&nbsp;</span>
-						</span>
-						<span class={styles.meta}>
-							{project.kind === 'freelance'
-								? t.work.freelance
-								: t.work.personal}
-							· {project.context}
-						</span>
-						<span class={styles.year}>
-							<span class="sr-only">,&nbsp;</span>
-							{year(project.date)}
-						</span>
-						<Icon
-							aria-hidden="true"
-							class={styles.arrow}
-							name="lucide:arrow-up-right"
-						/>
-					</a>
-				</li>
-			))}
-		</ul>
-		<h2
-			class={styles['archive-heading']}
-			id="archive-heading"
-		>
-			{t.projects.archiveHeading}
-		</h2>
-		<ul
-			aria-labelledby="archive-heading"
-			class={styles.list}
-		>
-			{archived.map((project) => (
-				<li>
-					<a
-						class={styles.entry}
-						href={project.path}
-					>
-						<span class={styles['entry-title']}>
-							{project.title}
-							<span class="sr-only">,&nbsp;</span>
-						</span>
-						<span class={styles.meta}>{project.context}</span>
-						<span class={styles['entry-year']}>
-							<span class="sr-only">,&nbsp;</span>
-							{year(project.date)}
-						</span>
-					</a>
-				</li>
-			))}
-		</ul>
+		{groups.map(({ kind, label, lang, intro, projects }, groupIndex) => (
+			<section
+				aria-labelledby={`${kind}-heading`}
+				class={styles.group}
+				id={kind}
+			>
+				<h2
+					class={styles['group-heading']}
+					id={`${kind}-heading`}
+					lang={lang}
+				>
+					{label}
+				</h2>
+				<p class={styles['group-intro']}>{intro}</p>
+				<ul class={styles.list}>
+					{projects.map((project) => (
+						<li>
+							<a
+								class={styles.row}
+								href={project.path}
+							>
+								<Picture
+									alt=""
+									class={styles.thumb}
+									formats={['avif', 'webp']}
+									loading={
+										groupIndex === 0 ? 'eager' : 'lazy'
+									}
+									sizes="(width >= 48em) 240px, 96px"
+									src={project.image}
+									widths={[192, 288, 480, 720]}
+								/>
+								<span class={styles.title}>
+									{project.title}
+									<span class="sr-only">,&nbsp;</span>
+								</span>
+								<span class={styles.meta}>
+									{project.context}
+								</span>
+								<span class={styles.year}>
+									<span class="sr-only">,&nbsp;</span>
+									{year(project.date)}
+								</span>
+								<Icon
+									aria-hidden="true"
+									class={styles.arrow}
+									name="lucide:arrow-up-right"
+								/>
+							</a>
+						</li>
+					))}
+				</ul>
+				{kind === 'personal' && (
+					<>
+						<h3
+							class={styles['archive-heading']}
+							id="archive-heading"
+						>
+							{t.projects.archiveHeading}
+						</h3>
+						<ul
+							aria-labelledby="archive-heading"
+							class={styles.list}
+						>
+							{archived.map((project) => (
+								<li>
+									<a
+										class={styles.entry}
+										href={project.path}
+									>
+										<span class={styles['entry-title']}>
+											{project.title}
+											<span class="sr-only">,&nbsp;</span>
+										</span>
+										<span class={styles.meta}>
+											{project.context}
+										</span>
+										<span class={styles['entry-year']}>
+											<span class="sr-only">,&nbsp;</span>
+											{year(project.date)}
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</>
+				)}
+			</section>
+		))}
 	</section>
 </Layout>

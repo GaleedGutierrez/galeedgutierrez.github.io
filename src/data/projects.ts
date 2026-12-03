@@ -1,9 +1,10 @@
 import {
 	type FreelanceProject,
 	freelanceProjects,
+	type OpenSourceProject,
+	openSourceProjects,
 	type PersonalProject,
 	personalProjects,
-	type ProjectResults,
 	type Screenshot,
 	type Technology,
 } from '@galeedgutierrez/shared-assets';
@@ -11,17 +12,26 @@ import {
 import { SITE_URL } from '@/data/site';
 import { toSafeUrl } from '@/utils/safeUrl';
 
-type ProjectKind = 'personal' | 'freelance';
+/** Client work, an open-source contribution, or a course or degree project. */
+export type ProjectKind = 'freelance' | 'open-source' | 'personal';
 
-/** The parts of a freelance project told as a case on its page. */
+/** The parts of a project told as a case on its page. */
 interface ProjectCase {
+	/** What Galeed contributed, for open-source work. */
+	contributions: string[];
 	challenges: string[];
 	solutions: string[];
+	results: string[];
 	lessons: string[];
-	results?: ProjectResults;
 }
 
-/** One project, personal or freelance, in the shape every page reads. */
+/** A merged pull request, linked from an open-source project's page. */
+interface PullRequestLink {
+	number: number;
+	url: string;
+}
+
+/** One project, of any kind, in the shape every page reads. */
 export interface ProjectEntry {
 	id: number;
 	kind: ProjectKind;
@@ -33,14 +43,17 @@ export interface ProjectEntry {
 	technologies: Technology[];
 	screenshot: Screenshot;
 	date: Date;
-	/** Where the work came from: a course, a degree or a client's industry. */
+	/**
+	 * Where the work came from: a course, a degree, a client's industry or a
+	 * repository.
+	 */
 	context: string;
 	/** The role Galeed had, for freelance work. */
 	role?: string;
 	liveUrl?: string;
 	repositoryUrl?: string;
+	pullRequests?: PullRequestLink[];
 	case?: ProjectCase;
-	isHighlighted: boolean;
 }
 
 /**
@@ -95,7 +108,6 @@ const toPersonalEntry = (project: PersonalProject): ProjectEntry => {
 		context: `${project.course.name} · ${project.course.platform}`,
 		liveUrl: toSafeUrl(project.url),
 		repositoryUrl: toSafeUrl(project.repository),
-		isHighlighted: false,
 	};
 };
 
@@ -117,12 +129,53 @@ const toFreelanceEntry = (project: FreelanceProject): ProjectEntry => {
 		role: project.scope.myRole,
 		liveUrl: isPublic ? toSafeUrl(project.demoUrl) : undefined,
 		case: {
+			contributions: [],
 			challenges: project.challenges,
 			solutions: project.solutions,
+			results: project.results
+				? [
+						...project.results.metrics,
+						...project.results.businessImpact,
+						...project.results.technicalAchievements,
+					]
+				: [],
 			lessons: project.lessons,
-			results: project.results,
 		},
-		isHighlighted: project.isHighlighted,
+	};
+};
+
+const toOpenSourceEntry = (project: OpenSourceProject): ProjectEntry => {
+	const slug = slugify(project.title);
+	// Only merged work: the page says the maintainers accepted it.
+	const merged = project.contributions.filter(
+		(contribution) => contribution.status === 'merged',
+	);
+	const pullRequests = merged
+		.map(({ number, url }) => ({ number, url: toSafeUrl(url) }))
+		.filter((link): link is PullRequestLink => link.url !== undefined);
+
+	return {
+		id: project.id,
+		kind: 'open-source',
+		slug,
+		path: `/blog/open-source-projects/${String(project.id)}/${slug}/`,
+		title: project.title,
+		description:
+			merged.map(({ summary }) => summary).join(' ') ||
+			project.description,
+		technologies: project.technologies,
+		screenshot: project.screenshot,
+		date: merged[0]?.mergeDate ?? project.startDate,
+		context: `${project.repository.owner}/${project.repository.name}`,
+		repositoryUrl: toSafeUrl(project.repository.url),
+		pullRequests,
+		case: {
+			contributions: merged.map(({ description }) => description),
+			challenges: project.challenges,
+			solutions: project.solutions,
+			results: project.impact,
+			lessons: project.lessons,
+		},
 	};
 };
 
@@ -133,44 +186,48 @@ const byNewest = (a: ProjectEntry, b: ProjectEntry): number =>
 export const getProjects = (): ProjectEntry[] =>
 	[
 		...freelanceProjects.map((project) => toFreelanceEntry(project)),
+		...openSourceProjects.map((project) => toOpenSourceEntry(project)),
 		...personalProjects.map((project) => toPersonalEntry(project)),
 	].toSorted(byNewest);
 
-/** The hand-picked projects, in the order they are shown, as `kind:id`. */
-const SELECTION = [
-	'freelance:0',
-	'personal:29',
-	'personal:28',
-	'personal:27',
-	'personal:26',
-	'personal:24',
-];
+/**
+ * Every project of one kind, newest first.
+ * @param kind - The kind of project.
+ * @returns The projects of that kind.
+ */
+export const getProjectsByKind = (kind: ProjectKind): ProjectEntry[] =>
+	getProjects().filter((project) => project.kind === kind);
 
-const selectionKey = ({ kind, id }: ProjectEntry): string =>
-	`${kind}:${String(id)}`;
+/** The course and degree projects shown first, in order, by id. */
+const LAB_SELECTION = [29, 28, 27, 26, 24];
 
-/** The hand-picked projects, in their order. */
-export const getSelectedProjects = (): ProjectEntry[] => {
-	const projects = getProjects();
+/** The hand-picked course and degree projects, in their order. */
+export const getSelectedLabProjects = (): ProjectEntry[] => {
+	const lab = getProjectsByKind('personal');
 
-	return SELECTION.flatMap((key) =>
-		projects.filter((project) => selectionKey(project) === key),
+	return LAB_SELECTION.flatMap((id) =>
+		lab.filter((project) => project.id === id),
 	);
 };
 
-/** Every project the selection leaves out, newest first. */
-export const getArchivedProjects = (): ProjectEntry[] =>
-	getProjects().filter(
-		(project) => !SELECTION.includes(selectionKey(project)),
+/** The course and degree projects the selection leaves out, newest first. */
+export const getArchivedLabProjects = (): ProjectEntry[] =>
+	getProjectsByKind('personal').filter(
+		(project) => !LAB_SELECTION.includes(project.id),
 	);
 
 /** How many projects the home page shows. */
 export const FEATURED_COUNT = 4;
 
 /**
- * The projects the home page shows: the first of the selection.
+ * The projects the home page shows: the newest freelance and open-source work,
+ * then the selected course and degree projects.
  * @param count - How many projects to return.
  * @returns The featured projects.
  */
 export const getFeaturedProjects = (count: number): ProjectEntry[] =>
-	getSelectedProjects().slice(0, count);
+	[
+		...getProjectsByKind('freelance').slice(0, 1),
+		...getProjectsByKind('open-source').slice(0, 1),
+		...getSelectedLabProjects(),
+	].slice(0, count);

@@ -46,7 +46,7 @@ test('a project row separates its title, meta line and year', async ({
 	// trailing comma.
 	await expect(
 		page.getByRole('link', {
-			name: /^YouTube Downloader\s?,\sFreelance · [^,]+(?:,\s2024)?$/,
+			name: /^YouTube Downloader\s?,\sMúsica y entretenimiento(?:,\s2024| ,\s2024)?$/,
 		}),
 	).toBeVisible();
 });

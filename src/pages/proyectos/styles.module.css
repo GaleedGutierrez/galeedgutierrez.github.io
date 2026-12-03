@@ -15,6 +15,26 @@
 	@mixin statement;
 }
 
+/* One block per kind of project, each with its heading and a line on what
+   it holds. */
+.group {
+	display: grid;
+	gap: var(--space-s);
+	margin-block-start: var(--space-xl);
+}
+
+.group-heading {
+	@mixin display var(--f-display-lg);
+}
+
+.group-intro {
+	max-inline-size: 48ch;
+	margin-block-end: var(--space-s);
+	color: var(--color-fg-muted);
+
+	@mixin body var(--f-body-lg);
+}
+
 .list {
 	border-block-start: var(--rule) solid var(--color-rule-strong);
 }
@@ -94,7 +114,7 @@
 
 /* The archive: course work kept for the record, in plain text rows. */
 .archive-heading {
-	margin-block-start: var(--space-xl);
+	margin-block-start: var(--space-l);
 
 	@mixin display var(--f-display-md);
 }

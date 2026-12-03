@@ -14,7 +14,6 @@ const project = {
 	technologies: [{ name: 'React' }, { name: 'TypeScript' }],
 	date: new Date('2025-03-01T03:00:00.000Z'),
 	context: 'Curso · Platzi',
-	isHighlighted: false,
 } as unknown as ProjectEntry;
 
 /**

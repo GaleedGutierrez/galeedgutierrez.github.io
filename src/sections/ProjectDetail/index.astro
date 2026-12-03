@@ -19,26 +19,24 @@ interface Props {
 const { project, next } = Astro.props;
 const t = getDictionary(Astro.currentLocale);
 const { default: screenshot } = await project.screenshot;
-const kind = project.kind === 'freelance' ? t.work.freelance : t.work.personal;
+const kind = t.kinds[project.kind];
 const date = formatMonthYear(project.date, t.meta.lang);
-const results = project.case?.results;
 const caseSections = [
+	{
+		heading: t.project.contributions,
+		items: project.case?.contributions ?? [],
+	},
 	{ heading: t.project.challenges, items: project.case?.challenges ?? [] },
 	{ heading: t.project.solutions, items: project.case?.solutions ?? [] },
-	{
-		heading: t.project.results,
-		items: results
-			? [
-					...results.metrics,
-					...results.businessImpact,
-					...results.technicalAchievements,
-				]
-			: [],
-	},
+	{ heading: t.project.results, items: project.case?.results ?? [] },
 	{ heading: t.project.lessons, items: project.case?.lessons ?? [] },
 ].filter((section) => section.items.length > 0);
 const links = [
 	{ href: project.liveUrl, label: t.project.liveSite },
+	...(project.pullRequests ?? []).map(({ number, url }) => ({
+		href: url,
+		label: `${t.project.pullRequest} #${String(number)}`,
+	})),
 	{ href: project.repositoryUrl, label: t.project.repository },
 ].filter(
 	(link): link is { href: string; label: string } => link.href !== undefined,
@@ -53,7 +51,7 @@ const { src: imageUrl } = await getImage({
 <Layout
 	description={project.description}
 	schema={[buildProjectSchema({ project, imageUrl })]}
-	title={`${project.title} · ${kind} · Galeed Gutierrez`}
+	title={`${project.title} · ${kind.label} · Galeed Gutierrez`}
 >
 	<article
 		aria-labelledby="project-title"
@@ -76,7 +74,12 @@ const { src: imageUrl } = await getImage({
 			>
 				{project.title}
 			</h1>
-			<p class={styles.kind}>{kind}</p>
+			<p
+				class={styles.kind}
+				lang={kind.lang}
+			>
+				{kind.label}
+			</p>
 			<p class={styles.description}>
 				{splitEmoji(project.description).map((part, index) =>
 					index % 2 === 1 ? (

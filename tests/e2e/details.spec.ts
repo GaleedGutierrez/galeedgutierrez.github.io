@@ -48,21 +48,58 @@ test('a freelance case ends with a way to get in touch', async ({ page }) => {
 	).toHaveAttribute('href', '/#contacto');
 });
 
-test('the projects index shows the selection first and the rest in the archive', async ({
+test('the projects index splits freelance, open source and the laboratory', async ({
 	page,
 }) => {
 	await page.goto('/proyectos/');
 
-	const lists = page.locator('main ul');
-	const archive = page.getByRole('heading', { level: 2, name: 'Archivo' });
+	const headings = page.locator('main h2');
+
+	await expect(headings).toHaveText([
+		'Freelance',
+		'Open source',
+		'Laboratorio',
+	]);
+	await expect(headings.nth(1)).toHaveAttribute('lang', 'en');
+	await expect(page.locator('#freelance li')).toHaveCount(1);
+	await expect(page.locator('#open-source li')).toHaveCount(1);
+
+	const archive = page.getByRole('heading', { level: 3, name: 'Archivo' });
 
 	await expect(archive).toBeVisible();
-	await expect(lists.first().getByRole('link')).toHaveCount(6);
-	await expect(lists.first().getByRole('link').first()).toContainText(
-		'YouTube Downloader',
+	await expect(
+		page.getByRole('list', { name: 'Archivo' }).getByRole('link'),
+	).toHaveCount(25);
+	await expect(
+		page.getByRole('list', { name: 'Archivo' }).locator('img'),
+	).toHaveCount(0);
+});
+
+test('every home tile names its kind of project', async ({ page }) => {
+	await page.goto('/');
+
+	await expect(page.locator('#proyectos a')).toContainText([
+		'Freelance',
+		'Open source',
+		'Laboratorio',
+		'Laboratorio',
+		'Ver todos los proyectos',
+	]);
+});
+
+test('the open-source page links to its merged pull request', async ({
+	page,
+}) => {
+	await page.goto(
+		'/blog/open-source-projects/0/web-oficial-de-la-velada-del-ano/',
 	);
-	await expect(lists.nth(1).getByRole('link')).toHaveCount(25);
-	await expect(lists.nth(1).locator('img')).toHaveCount(0);
+
+	await expect(
+		page.getByRole('link', { name: /^Ver PR #1004/ }),
+	).toHaveAttribute(
+		'href',
+		'https://github.com/midudev/la-velada-web-oficial/pull/1004',
+	);
 });
 
 test('contact says how long a reply takes', async ({ page }) => {
