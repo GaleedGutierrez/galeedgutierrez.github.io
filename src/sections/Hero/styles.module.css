@@ -20,6 +20,12 @@
 		@supports (animation-timeline: view()) and (animation-range: entry) {
 			block-size: 260svh;
 			view-timeline: --hero block;
+
+			/* The header scrolls away before the panel opens, so the panel
+			   runs to the top instead of leaving a band where it was. */
+			@media (width >= 48em) {
+				--split-start: 0%;
+			}
 		}
 	}
 }

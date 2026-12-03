@@ -78,3 +78,33 @@ for (const width of [768, 1024, 1440, 1920, 2560] as const) {
 		expect(split).toBeLessThan(eedStart);
 	});
 }
+
+test('the open panel reaches the top once the header has scrolled away', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+
+	// The last frame of the sticky stage: the panel is fully open.
+	const portrait = page.locator('[inert] img');
+
+	await portrait.evaluate(async (image) => {
+		const bottom =
+			image.closest('section')?.getBoundingClientRect().bottom ?? 0;
+
+		window.scrollTo({
+			top: bottom - window.innerHeight - 1,
+			behavior: 'instant',
+		});
+
+		// Scroll-driven animations update on the next frames.
+		await new Promise(requestAnimationFrame);
+		await new Promise(requestAnimationFrame);
+	});
+
+	const top = await portrait.evaluate(
+		(image) => image.getBoundingClientRect().top,
+	);
+
+	expect(top).toBeLessThanOrEqual(1);
+});
