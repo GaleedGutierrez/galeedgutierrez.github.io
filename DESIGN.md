@@ -27,7 +27,7 @@ typography:
       "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
     fontSize: "clamp(4.5rem, 1.4167rem + 13.7037vw, 13.75rem)"
     fontWeight: 900
-    lineHeight: 0.88
+    lineHeight: 1
     letterSpacing: "-0.01em"
     fontVariation: "'wdth' 75"
   display-lg:
@@ -35,7 +35,7 @@ typography:
       "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
     fontSize: "clamp(3.5rem, 1.8333rem + 7.4074vw, 8.5rem)"
     fontWeight: 900
-    lineHeight: 0.88
+    lineHeight: 1
     letterSpacing: "-0.01em"
     fontVariation: "'wdth' 75"
   display-md:
@@ -43,7 +43,7 @@ typography:
       "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
     fontSize: "clamp(2.25rem, 1.5rem + 3.3333vw, 4.5rem)"
     fontWeight: 900
-    lineHeight: 0.88
+    lineHeight: 1
     letterSpacing: "-0.01em"
     fontVariation: "'wdth' 75"
   display-sm:
@@ -51,7 +51,7 @@ typography:
       "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
     fontSize: "clamp(1.75rem, 1.4167rem + 1.4815vw, 2.75rem)"
     fontWeight: 900
-    lineHeight: 0.88
+    lineHeight: 1
     letterSpacing: "-0.01em"
     fontVariation: "'wdth' 75"
   statement:
@@ -153,7 +153,7 @@ theme is paper on ink, with the same contrast floors in both.
 **Key Characteristics:**
 
 - Committed monochrome, ink and paper; color only from project screenshots.
-- Hubot Sans at width 75 and weight 900, uppercase, leading under 1, for every
+- Hubot Sans at width 75 and weight 900, uppercase, leading of 1, for every
   heading; Mona Sans for statements and body.
 - Hairline rules (1px) as the only dividers; square crops; no shadows.
 - Inversion as the one surface change: the hero ink panel and the services band.
@@ -213,15 +213,15 @@ hand at two volumes.
 - **Display Hero** (900, width 75, fills the content box, 0.8): the name
   "GALEED" only, sized so it spans the gutters exactly; reused at the same size
   for the 404 code.
-- **Display XL** (900, width 75, 72 to 220px, 0.88): the ghost work heading, the
+- **Display XL** (900, width 75, 72 to 220px, 1): the ghost work heading, the
   services heading, the contact close, the projects index heading and project
   page titles.
-- **Display LG** (900, width 75, 56 to 136px, 0.88): the about heading, service
+- **Display LG** (900, width 75, 56 to 136px, 1): the about heading, service
   titles, case headings, technology names, the next-project link.
-- **Display MD** (900, width 75, 36 to 72px, 0.88): project tile titles, the
-  "all projects" link, the email address in the contact block (mixed case).
-- **Display SM** (900, width 75, 28 to 44px, 0.88): subheads on project pages
-  and rows of the projects index.
+- **Display MD** (900, width 75, 36 to 72px, 1): project tile titles, the "all
+  projects" link, the email address in the contact block (mixed case).
+- **Display SM** (900, width 75, 28 to 44px, 1): subheads on project pages and
+  rows of the projects index.
 - **Statement** (500, 26 to 48px, 1.12, -0.02em): hero and about statements,
   page intros, case list items. Balanced wrap, 28 to 32ch.
 - **Body LG** (400, 18 to 24px, 1.55): navigation, paragraphs, service
@@ -233,10 +233,11 @@ hand at two volumes.
 ### Named Rules
 
 **The Compressed Shout Rule.** Every heading uses the display mixin: Hubot Sans,
-width 75, weight 900, uppercase, leading 0.88 or tighter, balanced wrap.
-Overrides go in as mixin parameters (size, case, leading, wrap), never as
-declarations after the call. The email address is the one mixed-case display
-line.
+width 75, weight 900, uppercase, leading 1, balanced wrap. Accents rise 0.91em
+and the tilde of Ñ 0.94em, so only a line that never wraps (the hero name, 0.8)
+goes tighter. Overrides go in as mixin parameters (size, case, leading, wrap),
+never as declarations after the call. The email address is the one mixed-case
+display line.
 
 **The OS Text Size Rule.** The root font size is never set; every size is a
 fluid clamp in rem between 360px and 1440px viewports, so the page follows the
