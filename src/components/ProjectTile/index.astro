@@ -33,7 +33,10 @@ const kind = project.kind === 'freelance' ? t.work.freelance : t.work.personal;
 		widths={[480, 800, 1200]}
 	/>
 	<span class={styles.title}>
-		<span>{project.title}</span>
+		<span>
+			{project.title}
+			<span class="sr-only">,&nbsp;</span>
+		</span>
 		<Icon
 			aria-hidden="true"
 			class={styles.arrow}

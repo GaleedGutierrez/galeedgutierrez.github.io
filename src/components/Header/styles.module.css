@@ -34,7 +34,7 @@
 	transition: text-decoration-color var(--duration-fast) var(--ease-out-expo);
 
 	&:hover,
-	&[aria-current="page"] {
+	&[aria-current] {
 		text-decoration-color: currentcolor;
 	}
 

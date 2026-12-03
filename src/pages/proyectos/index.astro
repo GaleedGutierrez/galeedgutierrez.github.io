@@ -60,14 +60,20 @@ const year = (date: Date): string => String(date.getFullYear());
 							src={project.image}
 							widths={[192, 288, 480, 720]}
 						/>
-						<span class={styles.title}>{project.title}</span>
+						<span class={styles.title}>
+							{project.title}
+							<span class="sr-only">,&nbsp;</span>
+						</span>
 						<span class={styles.meta}>
 							{project.kind === 'freelance'
 								? t.work.freelance
 								: t.work.personal}
 							· {project.context}
 						</span>
-						<span class={styles.year}>{year(project.date)}</span>
+						<span class={styles.year}>
+							<span class="sr-only">,&nbsp;</span>
+							{year(project.date)}
+						</span>
 						<Icon
 							aria-hidden="true"
 							class={styles.arrow}
