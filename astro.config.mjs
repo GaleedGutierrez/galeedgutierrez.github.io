@@ -73,6 +73,14 @@ export default defineConfig({
 					standard: [/^data-theme/, 'aria-current'],
 				},
 			},
+			subsetFonts: {
+				// Hubot Sans only ever renders condensed, black for headings
+				// and semibold for the badge: dropping the rest of its width
+				// and weight axes cuts the file by about two thirds.
+				pinnedAxes: {
+					'hubot-sans': { wdth: 75, wght: { min: 600, max: 900 } },
+				},
+			},
 			cspHeaders: {
 				sources: {
 					// Cloudflare Web Analytics: the edge injects its beacon into
