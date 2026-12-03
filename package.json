@@ -112,5 +112,19 @@
 	},
 	"browserslist": [
 		"baseline widely available with downstream"
-	]
+	],
+	"overrides": {
+		"@typescript-eslint/typescript-estree": {
+			"minimatch": "^11.0.10"
+		},
+		"eslint-plugin-jsx-a11y-x": {
+			"minimatch": "^11.0.10"
+		},
+		"micromark-extension-math": {
+			"katex": "^0.18.2"
+		},
+		"textlint": {
+			"glob": "^14.0.7"
+		}
+	}
 }
