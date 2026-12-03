@@ -33,7 +33,9 @@ test('a project tile separates its title from its meta line', async ({
 	await page.goto('/');
 
 	await expect(
-		page.getByRole('link', { name: /^YouTube Downloader\s?,\sFreelance/ }),
+		page.getByRole('link', {
+			name: /^YouTube Downloader\s?,\sMúsica y entretenimiento$/,
+		}),
 	).toBeVisible();
 });
 
