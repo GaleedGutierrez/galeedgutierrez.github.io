@@ -68,6 +68,12 @@ export const GET: APIRoute = () => {
 			.filter(({ kind }) => kind === 'freelance')
 			.map((project) => projectItem(project)),
 		'',
+		`## ${t.llms.openSource}`,
+		'',
+		...projects
+			.filter(({ kind }) => kind === 'open-source')
+			.map((project) => projectItem(project)),
+		'',
 		`## ${t.llms.personal}`,
 		'',
 		...projects

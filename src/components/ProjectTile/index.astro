@@ -16,7 +16,7 @@ interface Props {
 const { project, eager = false } = Astro.props;
 const t = getDictionary(Astro.currentLocale);
 const { default: screenshot } = await project.screenshot;
-const kind = project.kind === 'freelance' ? t.work.freelance : t.work.personal;
+const kind = t.kinds[project.kind];
 ---
 
 <a
@@ -43,7 +43,13 @@ const kind = project.kind === 'freelance' ? t.work.freelance : t.work.personal;
 			name="lucide:arrow-up-right"
 		/>
 	</span>
-	<span class={styles.meta}>
-		{kind} · {project.context}
+	<!-- After the title in the link's name; shown above the screenshot. -->
+	<span
+		class={styles.kind}
+		lang={kind.lang}
+	>
+		{kind.label}
+		<span class="sr-only">,&nbsp;</span>
 	</span>
+	<span class={styles.meta}>{project.context}</span>
 </a>

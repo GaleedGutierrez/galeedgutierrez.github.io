@@ -51,8 +51,25 @@ export const es = {
 	work: {
 		heading: 'Proyectos',
 		seeAll: 'Ver todos los proyectos',
-		freelance: 'Freelance',
-		personal: 'Proyecto personal',
+	},
+	// One entry per ProjectKind: the label on tiles and pages, and the section
+	// of /proyectos. `lang` marks a label read in another language.
+	kinds: {
+		freelance: {
+			label: 'Freelance',
+			lang: undefined,
+			intro: 'Trabajo para clientes, contado como caso: qué necesitaban, qué construí y qué aprendí.',
+		},
+		'open-source': {
+			label: 'Open source',
+			lang: 'en',
+			intro: 'Aportes a proyectos de otras personas, revisados y aceptados por quienes los mantienen.',
+		},
+		personal: {
+			label: 'Laboratorio',
+			lang: undefined,
+			intro: 'Lo que construí para aprender, en cursos de Platzi, Alura y Codely y en la facultad.',
+		},
 	},
 	stack: {
 		label: 'Tecnologías con las que trabajo',
@@ -92,7 +109,7 @@ export const es = {
 	},
 	projects: {
 		heading: 'Proyectos',
-		intro: 'Primero, una selección de trabajo freelance, de la facultad y de cursos. Debajo, el archivo con el resto, del más reciente al más antiguo.',
+		intro: 'Lo que hice para clientes, lo que aporté a proyectos abiertos y lo que construí para aprender.',
 		archiveHeading: 'Archivo',
 		viewProject: 'Ver proyecto',
 	},
@@ -105,6 +122,8 @@ export const es = {
 		role: 'Rol',
 		date: 'Fecha',
 		technologies: 'Tecnologías',
+		pullRequest: 'Ver PR',
+		contributions: 'Aporte',
 		challenges: 'Desafíos',
 		solutions: 'Soluciones',
 		results: 'Resultados',
@@ -119,7 +138,8 @@ export const es = {
 		portfolio: 'Portfolio',
 		email: 'Email',
 		freelance: 'Trabajo freelance',
-		personal: 'Proyectos personales',
+		openSource: 'Open source',
+		personal: 'Laboratorio: proyectos de cursos y de la facultad',
 		platzi: 'Certificados de Platzi',
 	},
 	notFound: {

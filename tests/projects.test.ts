@@ -1,14 +1,16 @@
 import {
 	freelanceProjects,
+	openSourceProjects,
 	personalProjects,
 } from '@galeedgutierrez/shared-assets';
 import { describe, expect, it } from 'vitest';
 
 import {
-	getArchivedProjects,
+	getArchivedLabProjects,
 	getFeaturedProjects,
 	getProjects,
-	getSelectedProjects,
+	getProjectsByKind,
+	getSelectedLabProjects,
 	pathFromUrl,
 	slugify,
 } from '@/data/projects';
@@ -56,7 +58,9 @@ describe('getProjects', () => {
 
 	it('includes every personal and freelance project', () => {
 		expect(projects).toHaveLength(
-			personalProjects.length + freelanceProjects.length,
+			personalProjects.length +
+				freelanceProjects.length +
+				openSourceProjects.length,
 		);
 	});
 
@@ -90,6 +94,32 @@ describe('getProjects', () => {
 		}
 	});
 
+	it('routes open-source projects under /blog/open-source-projects/', () => {
+		const openSource = projects.filter(
+			(project) => project.kind === 'open-source',
+		);
+
+		expect(openSource.length).toBeGreaterThan(0);
+
+		for (const project of openSource) {
+			expect(project.path).toBe(
+				`/blog/open-source-projects/${String(project.id)}/${project.slug}/`,
+			);
+		}
+	});
+
+	it('links an open-source project to its merged pull requests', () => {
+		const [velada] = getProjectsByKind('open-source');
+
+		expect(velada?.pullRequests).toStrictEqual([
+			{
+				number: 1004,
+				url: 'https://github.com/midudev/la-velada-web-oficial/pull/1004',
+			},
+		]);
+		expect(velada?.context).toBe('midudev/la-velada-web-oficial');
+	});
+
 	it('puts every project page under /blog/', () => {
 		for (const project of projects) {
 			expect(project.path.startsWith('/blog/')).toBe(true);
@@ -106,12 +136,20 @@ describe('getProjects', () => {
 const key = ({ kind, id }: { kind: string; id: number }): string =>
 	`${kind}:${String(id)}`;
 
-describe('getSelectedProjects', () => {
-	it('returns the hand-picked projects in their order', () => {
+describe('getProjectsByKind', () => {
+	it('splits every project into exactly one kind', () => {
+		const kinds = ['freelance', 'open-source', 'personal'] as const;
+		const split = kinds.flatMap((kind) => getProjectsByKind(kind));
+
+		expect(split).toHaveLength(getProjects().length);
+	});
+});
+
+describe('getSelectedLabProjects', () => {
+	it('returns the hand-picked course and degree projects in their order', () => {
 		expect(
-			getSelectedProjects().map((project) => key(project)),
+			getSelectedLabProjects().map((project) => key(project)),
 		).toStrictEqual([
-			'freelance:0',
 			'personal:29',
 			'personal:28',
 			'personal:27',
@@ -121,27 +159,30 @@ describe('getSelectedProjects', () => {
 	});
 });
 
-describe('getArchivedProjects', () => {
-	const archived = getArchivedProjects();
-
-	it('holds every project the selection leaves out, newest first', () => {
+describe('getArchivedLabProjects', () => {
+	it('holds every course and degree project the selection leaves out, newest first', () => {
 		const selected = new Set(
-			getSelectedProjects().map((project) => key(project)),
+			getSelectedLabProjects().map((project) => key(project)),
 		);
-		const rest = getProjects().filter(
+		const rest = getProjectsByKind('personal').filter(
 			(project) => !selected.has(key(project)),
 		);
 
-		expect(archived.map((project) => key(project))).toStrictEqual(
-			rest.map((project) => key(project)),
-		);
+		expect(
+			getArchivedLabProjects().map((project) => key(project)),
+		).toStrictEqual(rest.map((project) => key(project)));
 	});
 });
 
 describe('getFeaturedProjects', () => {
-	it('returns the first projects of the selection', () => {
-		expect(getFeaturedProjects(4)).toStrictEqual(
-			getSelectedProjects().slice(0, 4),
-		);
+	it('shows one project of each kind before the course and degree projects', () => {
+		expect(
+			getFeaturedProjects(4).map((project) => key(project)),
+		).toStrictEqual([
+			'freelance:0',
+			'open-source:0',
+			'personal:29',
+			'personal:28',
+		]);
 	});
 });
