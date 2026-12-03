@@ -135,10 +135,10 @@ const collisions = async (page: Page): Promise<string[]> =>
 			canvas.fontStretch =
 				style.fontStretch === '75%' ? 'condensed' : 'normal';
 
-			const belows = lines.slice(1);
+			const nextLines = lines.slice(1);
 
 			for (const [index, above] of lines.entries()) {
-				const below = belows.at(index);
+				const below = nextLines.at(index);
 
 				if (!below) {
 					continue;
