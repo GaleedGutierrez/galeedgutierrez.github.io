@@ -47,3 +47,28 @@ test('a freelance case ends with a way to get in touch', async ({ page }) => {
 			.getByRole('link', { name: 'Hablemos de tu proyecto' }),
 	).toHaveAttribute('href', '/#contacto');
 });
+
+test('the projects index shows the selection first and the rest in the archive', async ({
+	page,
+}) => {
+	await page.goto('/proyectos/');
+
+	const lists = page.locator('main ul');
+	const archive = page.getByRole('heading', { level: 2, name: 'Archivo' });
+
+	await expect(archive).toBeVisible();
+	await expect(lists.first().getByRole('link')).toHaveCount(6);
+	await expect(lists.first().getByRole('link').first()).toContainText(
+		'YouTube Downloader',
+	);
+	await expect(lists.nth(1).getByRole('link')).toHaveCount(25);
+	await expect(lists.nth(1).locator('img')).toHaveCount(0);
+});
+
+test('contact says how long a reply takes', async ({ page }) => {
+	await page.goto('/');
+
+	await expect(page.locator('#contacto')).toContainText(
+		'Respondo en menos de 48 horas hábiles',
+	);
+});

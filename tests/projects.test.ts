@@ -5,8 +5,10 @@ import {
 import { describe, expect, it } from 'vitest';
 
 import {
+	getArchivedProjects,
 	getFeaturedProjects,
 	getProjects,
+	getSelectedProjects,
 	pathFromUrl,
 	slugify,
 } from '@/data/projects';
@@ -101,11 +103,45 @@ describe('getProjects', () => {
 	});
 });
 
-describe('getFeaturedProjects', () => {
-	it('returns the requested number of projects, freelance work first', () => {
-		const featured = getFeaturedProjects(4);
+const key = ({ kind, id }: { kind: string; id: number }): string =>
+	`${kind}:${String(id)}`;
 
-		expect(featured).toHaveLength(4);
-		expect(featured[0]?.kind).toBe('freelance');
+describe('getSelectedProjects', () => {
+	it('returns the hand-picked projects in their order', () => {
+		expect(
+			getSelectedProjects().map((project) => key(project)),
+		).toStrictEqual([
+			'freelance:0',
+			'personal:29',
+			'personal:28',
+			'personal:27',
+			'personal:26',
+			'personal:24',
+		]);
+	});
+});
+
+describe('getArchivedProjects', () => {
+	const archived = getArchivedProjects();
+
+	it('holds every project the selection leaves out, newest first', () => {
+		const selected = new Set(
+			getSelectedProjects().map((project) => key(project)),
+		);
+		const rest = getProjects().filter(
+			(project) => !selected.has(key(project)),
+		);
+
+		expect(archived.map((project) => key(project))).toStrictEqual(
+			rest.map((project) => key(project)),
+		);
+	});
+});
+
+describe('getFeaturedProjects', () => {
+	it('returns the first projects of the selection', () => {
+		expect(getFeaturedProjects(4)).toStrictEqual(
+			getSelectedProjects().slice(0, 4),
+		);
 	});
 });

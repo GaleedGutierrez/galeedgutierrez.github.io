@@ -19,20 +19,22 @@ const names = Object.values(technologies).map((technology) => technology.name);
 	>
 		{t.stack.label}
 	</h2>
-	<div class={styles.track}>
-		<ul class={styles.row}>
-			{names.map((name) => (
-				<li class={styles.name}>{name}</li>
-			))}
-		</ul>
-		<!-- A second copy so the row never runs out while it slides. -->
-		<ul
-			aria-hidden="true"
-			class:list={[styles.row, styles.copy]}
-		>
-			{names.map((name) => (
-				<li class={styles.name}>{name}</li>
-			))}
-		</ul>
+	<div class={styles.window}>
+		<div class={styles.track}>
+			<ul class={styles.row}>
+				{names.map((name) => (
+					<li class={styles.name}>{name}</li>
+				))}
+			</ul>
+			<!-- A second copy so the row never runs out while it slides. -->
+			<ul
+				aria-hidden="true"
+				class:list={[styles.row, styles.copy]}
+			>
+				{names.map((name) => (
+					<li class={styles.name}>{name}</li>
+				))}
+			</ul>
+		</div>
 	</div>
 </section>

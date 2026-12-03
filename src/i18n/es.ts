@@ -84,7 +84,7 @@ export const es = {
 	},
 	contact: {
 		heading: 'Hablemos de tu proyecto',
-		lead: 'Escríbeme con lo que necesitas construir o con tu búsqueda de frontend. Respondo desde Jujuy, Argentina (UTC−3).',
+		lead: 'Escríbeme con lo que necesitas construir o con tu búsqueda de frontend. Respondo en menos de 48 horas hábiles, desde Jujuy, Argentina (UTC−3).',
 	},
 	footer: {
 		credit: 'Diseño y desarrollo de Galeed Gutierrez.',
@@ -92,7 +92,8 @@ export const es = {
 	},
 	projects: {
 		heading: 'Proyectos',
-		intro: 'Trabajo freelance y proyectos de cursos y de la facultad, del más reciente al más antiguo.',
+		intro: 'Primero, una selección de trabajo freelance, de la facultad y de cursos. Debajo, el archivo con el resto, del más reciente al más antiguo.',
+		archiveHeading: 'Archivo',
 		viewProject: 'Ver proyecto',
 	},
 	project: {

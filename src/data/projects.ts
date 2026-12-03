@@ -136,21 +136,41 @@ export const getProjects = (): ProjectEntry[] =>
 		...personalProjects.map((project) => toPersonalEntry(project)),
 	].toSorted(byNewest);
 
+/** The hand-picked projects, in the order they are shown, as `kind:id`. */
+const SELECTION = [
+	'freelance:0',
+	'personal:29',
+	'personal:28',
+	'personal:27',
+	'personal:26',
+	'personal:24',
+];
+
+const selectionKey = ({ kind, id }: ProjectEntry): string =>
+	`${kind}:${String(id)}`;
+
+/** The hand-picked projects, in their order. */
+export const getSelectedProjects = (): ProjectEntry[] => {
+	const projects = getProjects();
+
+	return SELECTION.flatMap((key) =>
+		projects.filter((project) => selectionKey(project) === key),
+	);
+};
+
+/** Every project the selection leaves out, newest first. */
+export const getArchivedProjects = (): ProjectEntry[] =>
+	getProjects().filter(
+		(project) => !SELECTION.includes(selectionKey(project)),
+	);
+
 /** How many projects the home page shows. */
 export const FEATURED_COUNT = 4;
 
 /**
- * The projects the home page shows: freelance work first, then the newest
- * personal projects.
+ * The projects the home page shows: the first of the selection.
  * @param count - How many projects to return.
  * @returns The featured projects.
  */
-export function getFeaturedProjects(count: number): ProjectEntry[] {
-	const projects = getProjects();
-	const freelance = projects.filter(
-		(project) => project.kind === 'freelance',
-	);
-	const personal = projects.filter((project) => project.kind === 'personal');
-
-	return [...freelance, ...personal].slice(0, count);
-}
+export const getFeaturedProjects = (count: number): ProjectEntry[] =>
+	getSelectedProjects().slice(0, count);

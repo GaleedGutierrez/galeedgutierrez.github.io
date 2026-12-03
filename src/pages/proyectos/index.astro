@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 
-import { getProjects } from '@/data/projects';
+import { getArchivedProjects, getSelectedProjects } from '@/data/projects';
 import { PERSON_ID, SITE_URL } from '@/data/site';
 import { getDictionary } from '@/i18n';
 import Layout from '@/layouts/Layout/index.astro';
@@ -10,13 +10,14 @@ import Layout from '@/layouts/Layout/index.astro';
 import styles from './styles.module.css';
 
 const t = getDictionary(Astro.currentLocale);
-const projects = await Promise.all(
-	getProjects().map(async (project) => {
+const selected = await Promise.all(
+	getSelectedProjects().map(async (project) => {
 		const { default: image } = await project.screenshot;
 
 		return { ...project, image };
 	}),
 );
+const archived = getArchivedProjects();
 const year = (date: Date): string => String(date.getFullYear());
 ---
 
@@ -45,7 +46,7 @@ const year = (date: Date): string => String(date.getFullYear());
 		</h1>
 		<p class={styles.intro}>{t.projects.intro}</p>
 		<ul class={styles.list}>
-			{projects.map((project, index) => (
+			{selected.map((project, index) => (
 				<li>
 					<a
 						class={styles.row}
@@ -79,6 +80,35 @@ const year = (date: Date): string => String(date.getFullYear());
 							class={styles.arrow}
 							name="lucide:arrow-up-right"
 						/>
+					</a>
+				</li>
+			))}
+		</ul>
+		<h2
+			class={styles['archive-heading']}
+			id="archive-heading"
+		>
+			{t.projects.archiveHeading}
+		</h2>
+		<ul
+			aria-labelledby="archive-heading"
+			class={styles.list}
+		>
+			{archived.map((project) => (
+				<li>
+					<a
+						class={styles.entry}
+						href={project.path}
+					>
+						<span class={styles['entry-title']}>
+							{project.title}
+							<span class="sr-only">,&nbsp;</span>
+						</span>
+						<span class={styles.meta}>{project.context}</span>
+						<span class={styles['entry-year']}>
+							<span class="sr-only">,&nbsp;</span>
+							{year(project.date)}
+						</span>
 					</a>
 				</li>
 			))}
