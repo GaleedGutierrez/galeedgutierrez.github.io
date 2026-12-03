@@ -29,8 +29,10 @@
 		grid-template-columns: auto minmax(0, 1fr);
 	}
 
+	/* Fixed tracks, so every service starts its description at the same
+	   line. */
 	@media (width >= 64em) {
-		grid-template-columns: auto 6fr 5fr;
+		grid-template-columns: auto minmax(0, 6fr) minmax(0, 5fr);
 	}
 }
 
@@ -54,7 +56,19 @@
 }
 
 .title {
-	@mixin display var(--f-display-lg);
+	--service-title-size: var(--f-display-lg);
+
+	@mixin display var(--service-title-size);
+
+	/* 7.2% of the content width fits the longest word, ACCESIBILIDAD
+	   (5.7em), in the 6fr track at every desktop width, a step below the
+	   section heading. */
+	@media (width >= 64em) {
+		--service-title-size: min(
+			var(--f-display-lg),
+			calc((100vi - 2 * var(--gutter)) * 0.072)
+		);
+	}
 }
 
 .description {
