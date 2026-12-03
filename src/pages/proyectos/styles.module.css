@@ -39,12 +39,18 @@
 	border-block-start: var(--rule) solid var(--color-rule-strong);
 }
 
+/* On phones the text sits in the middle of the two auto rows, with the
+   free space split above and below: the thumbnail and the text share a
+   center whichever is taller. */
 .row {
 	display: grid;
-	grid-template-columns: calc(96 * var(--rem-scale)) 1fr;
+	grid-template-rows: 1fr auto auto 1fr;
+	grid-template-columns: calc(96 * var(--rem-scale)) minmax(0, 1fr);
 	grid-template-areas:
+		"thumb ."
 		"thumb title"
-		"thumb meta";
+		"thumb meta"
+		"thumb .";
 	column-gap: var(--space-m);
 	align-items: center;
 	padding-block: var(--space-s);
@@ -52,6 +58,7 @@
 	text-decoration: none;
 
 	@media (width >= 64em) {
+		grid-template-rows: none;
 		grid-template-columns:
 			calc(240 * var(--rem-scale)) minmax(0, 5fr) minmax(0, 4fr)
 			auto auto;
@@ -59,8 +66,12 @@
 	}
 }
 
-.thumb {
+/* The <picture> is the grid item; the image fills it. */
+.frame {
 	grid-area: thumb;
+}
+
+.thumb {
 	object-fit: cover;
 	object-position: 50% 0;
 	block-size: auto;

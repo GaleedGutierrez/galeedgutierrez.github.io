@@ -99,6 +99,7 @@ const year = (date: Date): string => String(date.getFullYear());
 									loading={
 										groupIndex === 0 ? 'eager' : 'lazy'
 									}
+									pictureAttributes={{ class: styles.frame }}
 									sizes="(width >= 48em) 240px, 96px"
 									src={project.image}
 									widths={[192, 288, 480, 720]}

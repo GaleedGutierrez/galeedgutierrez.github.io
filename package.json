@@ -59,7 +59,7 @@
 		"@commitlint/cli": "^21.2.4",
 		"@commitlint/prompt-cli": "^21.3.0",
 		"@galeedgutierrez/eslint-config": "^0.1.0",
-		"@galeedgutierrez/frontend-config": "^0.1.1",
+		"@galeedgutierrez/frontend-config": "^0.2.0",
 		"@galeedgutierrez/tsconfig": "^0.1.0",
 		"@iconify-json/lucide": "^1.2.58",
 		"@iconify-json/simple-icons": "^1.2.103",
