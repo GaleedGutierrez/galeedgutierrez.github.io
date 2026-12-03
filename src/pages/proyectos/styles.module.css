@@ -39,20 +39,19 @@
 	border-block-start: var(--rule) solid var(--color-rule-strong);
 }
 
-/* On phones the text sits in the middle of the two auto rows, with the
-   free space split above and below: the thumbnail and the text share a
-   center whichever is taller. */
+/* The text starts level with the top of the thumbnail. On phones the last
+   row takes whatever height the thumbnail has left; from 64em the columns
+   share the title's first baseline, and the arrow sits on it. */
 .row {
 	display: grid;
-	grid-template-rows: 1fr auto auto 1fr;
+	grid-template-rows: auto auto 1fr;
 	grid-template-columns: calc(96 * var(--rem-scale)) minmax(0, 1fr);
 	grid-template-areas:
-		"thumb ."
 		"thumb title"
 		"thumb meta"
 		"thumb .";
 	column-gap: var(--space-m);
-	align-items: center;
+	align-items: start;
 	padding-block: var(--space-s);
 	border-block-end: var(--rule) solid var(--color-rule);
 	text-decoration: none;
@@ -63,12 +62,14 @@
 			calc(240 * var(--rem-scale)) minmax(0, 5fr) minmax(0, 4fr)
 			auto auto;
 		grid-template-areas: "thumb title meta year arrow";
+		align-items: baseline;
 	}
 }
 
 /* The <picture> is the grid item; the image fills it. */
 .frame {
 	grid-area: thumb;
+	align-self: start;
 }
 
 .thumb {

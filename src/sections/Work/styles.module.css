@@ -61,7 +61,7 @@
 	text-decoration-thickness: calc(3 * var(--rem-scale));
 	text-underline-offset: 0.12em;
 
-	@mixin display var(--f-display-md);
+	@mixin display var(--f-display-md), uppercase, var(--lh-display-link);
 }
 
 .arrow {
