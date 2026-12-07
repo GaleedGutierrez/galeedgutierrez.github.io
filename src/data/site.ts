@@ -16,7 +16,7 @@ export const person = {
 		'Desarrollador frontend en Jujuy, Argentina. React, Astro y TypeScript.',
 	region: 'Jujuy',
 	country: 'Argentina',
-	email: 'galeedeveloper@gmail.com',
+	email: 'galeedgutierrez@hotmail.com',
 	xHandle: '@gutierrezgaleed',
 	socialLinks: {
 		github: 'https://github.com/galeedgutierrez',
