@@ -70,7 +70,7 @@ told as a case (problem, solution, results, lessons) instead of a thumbnail.
 
 - Name spelled "Galeed Gutierrez" (alternates: Galeed, Galeed Gutiérrez).
 - Role: frontend developer, based in Jujuy, Argentina.
-- Public contact email: `galeedeveloper@gmail.com`.
+- Public contact email: `galeedgutierrez@hotmail.com`.
 - Visual reference chosen by the owner: the Canada portfolio template
   (canada-template.modulify.website), as inspiration only. The site is an
   original design and must not copy its layout, assets, copy or animations.
