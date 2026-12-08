@@ -182,8 +182,9 @@ palette.
 ### Named Rules
 
 **The Screenshot-Only Color Rule.** No hue enters the interface. Accents, tints
-and gradients do not exist; project screenshots carry all the color, and the
-index list keeps them grayscale until hover or focus.
+and gradients do not exist; project screenshots carry all the color. The work
+wall shows them in color, and in motion they come up from grey as each tile
+rises into view; the index list keeps them grayscale until hover or focus.
 
 **The Two Floors Rule.** Secondary text clears 7:1 and ghost display type clears
 4.5:1 in both themes. A new grey is a new application of the existing scale that
@@ -253,11 +254,15 @@ and close with `xl`.
 - **The work wall:** two independent columns from 48em (first half of the
   projects left, so source order stays chronological), the right one dropped by
   `2xl` into a staggered wall, each with its own `xl` gap, riding over a sticky
-  ghost heading. One column on phones, where the heading would be covered.
+  ghost heading. One column on phones, where the heading would be covered, so
+  there it does not stick.
 - **Measure:** body copy stops at 62ch; statements stop at 28 to 32ch; service
   descriptions at 40ch.
-- **Header:** 80px tall, avatar left, nav and theme toggle right. Below 48em
-  only the projects link stays; the anchors move to the footer.
+- **Header:** 80px tall on the page ground, avatar left, nav and theme toggle
+  right, sticky: it slides up while the page scrolls down and comes back on the
+  way up, at the very top and while it holds focus (CSS scroll-state queries, a
+  small script where they are missing). Sticky elements below it start clear of
+  it. Below 48em only the projects link stays; the anchors move to the footer.
 - **Hero:** the hero stage is one viewport tall and sticky inside a 260svh track
   while the panel opens; without scroll-driven animation it is a single static
   viewport with the split already open.
@@ -314,9 +319,10 @@ marks are round, and they are fully round. No intermediate radius exists.
 
 - Square-cornered 16:9 screenshot, then the title in Display MD with a drawn
   diagonal arrow, then a muted metadata line. The tile is opaque (page ground),
-  so the ghost heading behind the work shows only between tiles. Hover scales
-  the image to 1.02 over 640ms and nudges the arrow up and right; both only
-  without reduced motion.
+  so the ghost heading behind the work shows only between tiles. The screenshot
+  rests in color and, in motion, comes up from grey as the tile rises into view.
+  Hover scales the image to 1.02 over 640ms and nudges the arrow up and right;
+  both only without reduced motion.
 
 ### Project Row (index)
 
@@ -329,7 +335,9 @@ marks are round, and they are fully round. No intermediate radius exists.
 
 - Definition columns topped by a full-ink hairline, muted term, Body LG value.
   Education rows are ruled with the soft rule and use tabular numerals for
-  dates.
+  dates. From 48em the title and the school share a row in fixed 3fr / 2fr
+  shares, the school and years set to the row's end, so a long school name wraps
+  in its own column.
 
 ### Hero Ink Panel (signature)
 
@@ -339,8 +347,10 @@ marks are round, and they are fully round. No intermediate radius exists.
   phones), where the name inverts where the panel covers it; then it keeps going
   like a curtain until it covers the whole hero, and its copy of the name thins
   from 900 to 300. About rises on the same ink and fades to paper over half a
-  screen once the hero has left, so there is no edge between them. The static
-  and reduced-motion state is the open split, with About on paper.
+  screen once the hero has left, so there is no edge between them; its text and
+  greys switch to the paper set in one step halfway, so they never cross the
+  background's mid-grey. The static and reduced-motion state is the open split,
+  with About on paper.
 
 ### Services Band (signature)
 

@@ -10,16 +10,20 @@
 	display: grid;
 }
 
-/* The heading sits behind the work at poster scale and stays while the
-   tiles scroll over it. */
+/* The heading sits behind the work at poster scale and, from tablet up,
+   stays while the tiles scroll over it. On phones one tile fills the width,
+   so a sticking heading would only show as a sliver between tiles. */
 .ghost {
-	position: sticky;
-	inset-block-start: 30svh;
 	z-index: var(--z-base);
 	color: var(--color-fg-ghost);
 	text-align: center;
 
 	@mixin display var(--f-display-xl);
+
+	@media (width >= 48em) {
+		position: sticky;
+		inset-block-start: 30svh;
+	}
 }
 
 .grid {

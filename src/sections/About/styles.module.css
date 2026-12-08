@@ -9,13 +9,19 @@
 	}
 
 	/* In motion the hero ends under the ink panel, so About rises on the ink
-	   and only fades to paper once the hero has left (its top at the top of
-	   the screen), over half a screen of scroll: no edge between the two. */
+	   and only fades to paper once the hero has left: one screen after its
+	   top enters (cover 100svh, whatever About's own height), over half a
+	   screen. The text and its greys switch in one step halfway, where both
+	   inks still clear the mid-grey, instead of crossing it. */
 	@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) and (animation-range: entry) {
-			animation: about-ink linear both;
-			animation-timeline: view();
-			animation-range: contain 0% contain 50svh;
+			animation:
+				about-ink linear both,
+				about-ink-text steps(1) both;
+			animation-timeline: view(), view();
+			animation-range:
+				cover 100svh cover 150svh,
+				cover 100svh cover 125svh;
 		}
 	}
 }
@@ -25,9 +31,10 @@
 
 	@mixin display var(--f-display-lg);
 
+	/* Clear of the sticky header, which comes back on the way up. */
 	@media (width >= 64em) {
 		position: sticky;
-		inset-block-start: var(--space-l);
+		inset-block-start: calc(var(--header-block-size) + var(--space-s));
 	}
 }
 
@@ -66,8 +73,10 @@
 	padding-block: var(--space-s);
 	border-block-end: var(--rule) solid var(--color-rule);
 
+	/* Fixed shares, so a long school name wraps inside its own column and
+	   still ends at the row's end instead of pushing the title aside. */
 	@media (width >= 48em) {
-		grid-template-columns: 1fr auto;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 		column-gap: var(--space-m);
 		align-items: baseline;
 	}
@@ -80,6 +89,10 @@
 .meta {
 	color: var(--color-fg-muted);
 	font-variant-numeric: tabular-nums;
+
+	@media (width >= 48em) {
+		text-align: end;
+	}
 }
 
 .years {
@@ -89,6 +102,14 @@
 @keyframes about-ink {
 	from {
 		background-color: var(--color-inverse-bg);
+	}
+}
+
+@keyframes about-ink-text {
+	from {
+		--color-fg-muted: var(--color-inverse-muted);
+		--color-rule: var(--color-inverse-dim);
+
 		color: var(--color-inverse-fg);
 	}
 }

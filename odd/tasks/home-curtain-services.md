@@ -8,12 +8,14 @@ Branch: `feature/home-curtain-services` (from `origin/main`, own worktree). Deli
 - S1 Curtain: "En la web de referencia tenemos como pasa todo de un blanco a negro tipo cortina". The ink panel keeps opening past the split until it covers the whole hero; the name in the panel thins out once it is covered. Hand-off chosen by the user: "Fundido a papel (Recommended)": About starts on ink and fades to paper on scroll. Static and reduced-motion state stays the open split.
 - S2 Badge: "el ciruclo que gira no me interesa (me parece que mete ruido)". Remove the rotating badge and its component, strings and docs.
 - S3 Services: "La sección de "servicos" veo que cada icono empuja al siguiente y eso esta bueno." Wide screens with scroll-driven motion: an icon column that moves against the scroll, each icon pushing the next, with each icon level with its service. Otherwise the icon stays in its row.
+- S5 Audit follow-through: "continua con todo y si tenes algo para que yo apruebe, evelualo con uno de los jueses o algun agente". The remaining critique items: work wall in color (grey only as a scroll entrance), a sticky header that hides on scroll down and returns on scroll up, the education row break, the mobile ghost heading sliver. Decisions for approval go through a judge agent.
 - S4 Email: "tambien el correo tiene un font-weight fino y cuando se hace hover se ensancha." The contact address rests at a light weight and grows heavier on hover and focus.
 
 ## Tasks
 
 | ID | Specs | Route | Status | Evidence |
 | --- | --- | --- | --- | --- |
+| T2 | S5 | inline + jd-judge-a (decisions) | done | RED: 5 of `homePolish.spec.ts` failing on T1; GREEN: 22 passed (desktop + mobile); `npm run verify` exit 0 (119 unit); full e2e 136 passed |
 | T1 | S1-S4 | inline | done | RED: 5 new e2e failing on main; GREEN: `homeMotion.spec.ts` 16 passed (desktop + mobile); `npm run verify` exit 0 (119 unit, typecheck 0 errors); full e2e 124 passed |
 
 ## Log
@@ -26,3 +28,7 @@ Branch: `feature/home-curtain-services` (from `origin/main`, own worktree). Deli
 - L6: the build subsets Hubot Sans to `wght` 600-900 (`astro.config.mjs`), so a light weight needs the pinned range widened.
 - L7: the main checkout has uncommitted copy work on `fix/site-copy-voseo` (voseo, badge text); this feature runs in its own worktree so it does not touch it. The remaining audit items (work wall color, sticky header, layout defects) are not in this feature yet.
 - L8: visual check at 1440 (light, dark) and 390: the first About fade (entry range) left an ink-to-grey edge under the hero; moved to `contain 0%` to `contain 50svh` so About fades only after the hero has left. Hubot subset grows from 22 KB to 33 KB with the 300-900 weight range.
+- L9 (2026-12-08): "continua con todo y si tenes algo para que yo apruebe, evelualo con uno de los jueses o algun agente"
+- L10: judge verdict on T1: approve the 300-900 font range (+11 KB), the Final-Frame exception, the services push math and the email weight; change the About fade (text crossed the background's mid-grey at about 1:1, and `contain 0%` depended on About's height). Fixed: background over `cover 100svh` to `cover 150svh`, text and greys in `steps(1)` halfway. Minor note kept open: `70svh`, `260svh` and `50svh` are literals, not tokens.
+- L11: the sticky header covered the sticky About heading's accent on the way up; the heading now sticks at header height plus `s`. The sticky-heading test was written after the fix, so it has no observed RED.
+- L12: not in this branch: the voseo and badge copy live on `fix/site-copy-voseo` (uncommitted in the main checkout); the paler ghost heading, light display tier and services ordinals from the critique were not requested.

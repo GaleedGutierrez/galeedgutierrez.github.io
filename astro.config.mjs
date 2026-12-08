@@ -68,9 +68,10 @@ export default defineConfig({
 		// integration's output.
 		optimize({
 			purgeCss: {
-				// Set at runtime by src/scripts/theme.ts and the nav.
+				// Set at runtime by src/scripts/theme.ts, src/scripts/header.ts
+				// and the nav.
 				safelist: {
-					standard: [/^data-theme/, 'aria-current'],
+					standard: [/^data-theme/, /^data-hidden/, 'aria-current'],
 				},
 			},
 			subsetFonts: {

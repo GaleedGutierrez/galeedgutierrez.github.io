@@ -16,9 +16,7 @@
 	overflow: hidden;
 	block-size: auto;
 	inline-size: 100%;
-	transition:
-		scale var(--duration-slow) var(--ease-out-expo),
-		filter var(--duration-base) var(--ease-out-expo);
+	transition: scale var(--duration-slow) var(--ease-out-expo);
 
 	/* Tiles share a row from 48em, so they share a ratio. Below, one tile
 	   per row keeps each screenshot whole, at the ratio of its width and
@@ -27,19 +25,17 @@
 		aspect-ratio: 16 / 9;
 	}
 
-	/* Grayscale only where hover can reveal the color; touch keeps it. */
-	@media (hover: hover) {
-		filter: grayscale(1);
-
-		.tile:hover &,
-		.tile:focus-visible & {
-			filter: none;
-		}
-	}
-
+	/* Color is the work's: it rests in color, and in motion it comes up from
+	   grey as the tile rises into view, on every device. */
 	@media (prefers-reduced-motion: no-preference) {
 		.tile:hover & {
 			scale: 1.02;
+		}
+
+		@supports (animation-timeline: view()) and (animation-range: entry) {
+			animation: tile-color linear both;
+			animation-timeline: view();
+			animation-range: entry 20% cover 45%;
 		}
 	}
 }
@@ -73,4 +69,10 @@
 
 .tile:focus-visible {
 	outline-offset: var(--space-xs);
+}
+
+@keyframes tile-color {
+	from {
+		filter: grayscale(1);
+	}
 }
