@@ -2,9 +2,29 @@
 	display: grid;
 	gap: var(--space-l);
 	padding: var(--space-2xl) var(--gutter) var(--space-xl);
+	background-color: var(--color-bg);
 
 	@media (width >= 64em) {
 		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
+
+	/* In motion the hero ends under the ink panel, so About rises on the ink
+	   and is read there, still. The fade to paper waits for the ink margin
+	   after the content: it runs over the half screen before About's end
+	   reaches the bottom edge, so Proyectos comes up on paper with no edge.
+	   The text and its greys switch in one step halfway, where both inks
+	   still clear the mid-grey, instead of crossing it. */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) and (animation-range: entry) {
+			padding-block-end: calc(var(--space-xl) + 50svh);
+			animation:
+				about-ink linear both,
+				about-ink-text steps(1) both;
+			animation-timeline: view(), view();
+			animation-range:
+				exit -50svh exit 0%,
+				exit -50svh exit -25svh;
+		}
 	}
 }
 
@@ -13,9 +33,10 @@
 
 	@mixin display var(--f-display-lg);
 
+	/* Clear of the sticky header, which comes back on the way up. */
 	@media (width >= 64em) {
 		position: sticky;
-		inset-block-start: var(--space-l);
+		inset-block-start: calc(var(--header-block-size) + var(--space-s));
 	}
 }
 
@@ -54,8 +75,10 @@
 	padding-block: var(--space-s);
 	border-block-end: var(--rule) solid var(--color-rule);
 
+	/* Fixed shares, so a long school name wraps inside its own column and
+	   still ends at the row's end instead of pushing the title aside. */
 	@media (width >= 48em) {
-		grid-template-columns: 1fr auto;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 		column-gap: var(--space-m);
 		align-items: baseline;
 	}
@@ -68,8 +91,27 @@
 .meta {
 	color: var(--color-fg-muted);
 	font-variant-numeric: tabular-nums;
+
+	@media (width >= 48em) {
+		text-align: end;
+	}
 }
 
 .years {
 	white-space: nowrap;
+}
+
+@keyframes about-ink {
+	from {
+		background-color: var(--color-inverse-bg);
+	}
+}
+
+@keyframes about-ink-text {
+	from {
+		--color-fg-muted: var(--color-inverse-muted);
+		--color-rule: var(--color-inverse-dim);
+
+		color: var(--color-inverse-fg);
+	}
 }

@@ -34,8 +34,6 @@ export const es = {
 		name: 'Galeed',
 		statement:
 			'Construyo sitios y aplicaciones web que cargan rápido y se pueden usar sin mouse.',
-		badge: 'Disponible para empleo y freelance · Jujuy, Argentina · ',
-		badgeLink: 'Escribime',
 	},
 	about: {
 		heading: 'Sobre mí',

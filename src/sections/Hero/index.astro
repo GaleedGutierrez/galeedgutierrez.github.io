@@ -2,7 +2,6 @@
 import portrait from '@galeedgutierrez/shared-assets/assets/images/me/me-large.webp';
 import { Image } from 'astro:assets';
 
-import Badge from '@/components/Badge/index.astro';
 import { person } from '@/data/site';
 import { getDictionary } from '@/i18n';
 
@@ -35,11 +34,6 @@ const mailto = `mailto:${person.email}`;
 						{person.email}
 					</a>
 				</div>
-				<Badge
-					id="hero-badge"
-					link={{ href: '#contacto', label: t.hero.badgeLink }}
-					text={t.hero.badge}
-				/>
 			</div>
 		</div>
 		<!-- The ink panel: a decorative copy of the layer above, clipped open by
@@ -62,10 +56,6 @@ const mailto = `mailto:${person.email}`;
 					<p class={styles.statement}>{t.hero.statement}</p>
 					<span class={styles.email}>{person.email}</span>
 				</div>
-				<Badge
-					id="hero-badge-copy"
-					text={t.hero.badge}
-				/>
 			</div>
 		</div>
 	</div>

@@ -68,17 +68,19 @@ export default defineConfig({
 		// integration's output.
 		optimize({
 			purgeCss: {
-				// Set at runtime by src/scripts/theme.ts and the nav.
+				// Set at runtime by src/scripts/theme.ts, src/scripts/header.ts
+				// and the nav.
 				safelist: {
-					standard: [/^data-theme/, 'aria-current'],
+					standard: [/^data-theme/, /^data-hidden/, 'aria-current'],
 				},
 			},
 			subsetFonts: {
-				// Hubot Sans only ever renders condensed, black for headings
-				// and semibold for the badge: dropping the rest of its width
-				// and weight axes cuts the file by about two thirds.
+				// Hubot Sans only ever renders condensed, from light (the
+				// contact address, the hero name once the panel covers it) to
+				// black: dropping the rest of its width and weight axes keeps
+				// the file small.
 				pinnedAxes: {
-					'hubot-sans': { wdth: 75, wght: { min: 600, max: 900 } },
+					'hubot-sans': { wdth: 75, wght: { min: 300, max: 900 } },
 				},
 			},
 			cspHeaders: {

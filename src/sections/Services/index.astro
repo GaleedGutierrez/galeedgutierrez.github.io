@@ -30,17 +30,41 @@ const services = t.services.items.map((service, index) => ({
 	>
 		{t.services.heading}
 	</h2>
-	<ul class={styles.list}>
-		{services.map(({ title, description, icon }) => (
-			<li class={styles.item}>
-				<Icon
-					aria-hidden="true"
-					class={styles.icon}
-					name={icon}
-				/>
-				<h3 class={styles.title}>{title}</h3>
-				<p class={styles.description}>{description}</p>
-			</li>
-		))}
-	</ul>
+	<div class={styles.track}>
+		<!-- Wide screens in motion: one large icon per service, in reverse
+			 order, moving against the scroll so each one pushes the next and
+			 meets its service at mid-screen. Otherwise each row keeps its own
+			 icon. -->
+		<div
+			aria-hidden="true"
+			class={styles.column}
+		>
+			{services
+				.map(({ icon }, index) => (
+					<div
+						class={styles.slot}
+						data-icon-for={index}
+					>
+						<Icon
+							class={styles.glyph}
+							name={icon}
+						/>
+					</div>
+				))
+				.toReversed()}
+		</div>
+		<ul class={styles.list}>
+			{services.map(({ title, description, icon }) => (
+				<li class={styles.item}>
+					<Icon
+						aria-hidden="true"
+						class={styles.icon}
+						name={icon}
+					/>
+					<h3 class={styles.title}>{title}</h3>
+					<p class={styles.description}>{description}</p>
+				</li>
+			))}
+		</ul>
+	</div>
 </section>

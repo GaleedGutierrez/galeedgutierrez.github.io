@@ -1,0 +1,182 @@
+import { expect, type Page, test } from '@playwright/test';
+
+/**
+ * Scrolls instantly and waits for scroll-linked styles to catch up.
+ * @param page - The page.
+ * @param top - The scroll offset, in CSS pixels.
+ */
+async function scrollTo(page: Page, top: number): Promise<void> {
+	await page.evaluate(async (y) => {
+		window.scrollTo({ top: y, behavior: 'instant' });
+		await new Promise(requestAnimationFrame);
+		await new Promise(requestAnimationFrame);
+	}, top);
+}
+
+test('the project screenshots are in color once they are on screen', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+
+	const image = page.locator('#proyectos li img').first();
+
+	await scrollTo(
+		page,
+		await image.evaluate((element) => {
+			const box = element.getBoundingClientRect();
+
+			return box.top + scrollY + box.height / 2 - innerHeight / 2;
+		}),
+	);
+
+	// No grey left: `none`, or the animation's end value `grayscale(0)`.
+	expect(
+		await image.evaluate((element) => getComputedStyle(element).filter),
+	).toMatch(/^(?:none|grayscale\(0\))$/v);
+});
+
+for (const width of [1024, 1440] as const) {
+	test(`every study ends its school and years at the row's end at ${width}px`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto('/');
+		await page.evaluate(async () => document.fonts.ready);
+
+		const gaps = await page.locator('#sobre-mi li').evaluateAll((rows) =>
+			rows.map((row) => {
+				const meta = row.lastElementChild;
+				const range = document.createRange();
+
+				range.selectNodeContents(meta ?? row);
+
+				const lines = [...range.getClientRects()];
+				const textEnd = Math.max(...lines.map(({ right }) => right));
+
+				return Math.round(row.getBoundingClientRect().right - textEnd);
+			}),
+		);
+
+		expect(gaps.every((gap) => Math.abs(gap) <= 2)).toBe(true);
+	});
+}
+
+test('the ghost Proyectos heading does not stick on phones', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+
+	expect(
+		await page
+			.locator('#proyectos-heading')
+			.evaluate((heading) => getComputedStyle(heading).position),
+	).toBe('static');
+});
+
+/**
+ * Waits until the page stops scrolling (the anchor jump and wheel scrolls
+ * are smooth), so the next scroll sets the last direction.
+ * @param page - The page.
+ * @returns The settled scroll offset.
+ */
+async function settle(page: Page): Promise<number> {
+	let lastY = -1;
+
+	await expect
+		.poll(async () => {
+			const y = await page.evaluate(() => scrollY);
+			const isSettled = y === lastY;
+
+			lastY = y;
+
+			return isSettled;
+		})
+		.toBe(true);
+
+	return lastY;
+}
+
+test('the header hides while scrolling down and returns on the way up', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/#proyectos');
+
+	const header = page.locator('body > header');
+	const bottom = async (): Promise<number> =>
+		header.evaluate((element) => element.getBoundingClientRect().bottom);
+	const top = async (): Promise<number> =>
+		header.evaluate((element) => element.getBoundingClientRect().top);
+
+	await settle(page);
+	// Over the content, not the header, like a reader's pointer.
+	await page.mouse.move(720, 600);
+	await page.mouse.wheel(0, 600);
+
+	await expect.poll(bottom).toBeLessThanOrEqual(0);
+
+	const lowest = await settle(page);
+
+	// A slow runner can drop a wheel event: scroll up until it registers.
+	await expect(async () => {
+		await page.mouse.wheel(0, -200);
+		await expect
+			.poll(async () => page.evaluate(() => scrollY), { timeout: 1000 })
+			.toBeLessThan(lowest);
+	}).toPass();
+	await expect.poll(top).toBe(0);
+});
+
+test('the sticky About heading stays clear of the header', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+
+	const heading = page.locator('#sobre-mi-heading');
+
+	await scrollTo(
+		page,
+		await heading.evaluate((element) => {
+			const about = element.closest('section')?.getBoundingClientRect();
+
+			return (about?.bottom ?? 0) + scrollY - innerHeight * 1.5;
+		}),
+	);
+
+	const [headerBottom, headingTop] = await Promise.all([
+		page
+			.locator('body > header')
+			.evaluate((element) => element.getBoundingClientRect().bottom),
+		heading.evaluate((element) => element.getBoundingClientRect().top),
+	]);
+
+	expect(headingTop).toBeGreaterThanOrEqual(headerBottom);
+});
+
+test('a clicked header link does not pin the header', async ({
+	page,
+	isMobile,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+	await page
+		.locator('body > header')
+		.getByRole('link', { name: 'Servicios' })
+		.click();
+
+	await expect
+		.poll(async () => page.evaluate(() => scrollY))
+		.toBeGreaterThan(900);
+
+	await page.mouse.move(720, 600);
+	await page.mouse.wheel(0, isMobile ? 400 : 600);
+
+	await expect
+		.poll(async () =>
+			page
+				.locator('body > header')
+				.evaluate((element) => element.getBoundingClientRect().bottom),
+		)
+		.toBeLessThanOrEqual(0);
+});

@@ -15,6 +15,64 @@
 	display: grid;
 }
 
+.column {
+	display: none;
+}
+
+/* Wide screens in motion: a 5fr / 7fr split, the icon column on the left and
+   one service per 70% of the screen on the right. The column is clipped to
+   the track and moves against the scroll at the same speed: with its icons
+   in reverse order, each one reaches mid-screen with its own service. */
+.track {
+	@media (width >= 64em) and (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) and (animation-range: entry) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--space-l);
+			overflow: clip;
+			view-timeline: --services-track block;
+
+			.column {
+				display: grid;
+				grid-auto-rows: 1fr;
+
+				/* The column covers the track, so 100% is the track's height:
+				   at the cover range's ends it sits a track plus a screen
+				   above or below, and it crosses mid-screen as the services
+				   do. */
+				animation: services-push linear both;
+				animation-timeline: --services-track;
+				animation-range: cover 0% cover 100%;
+			}
+
+			.list {
+				grid-auto-rows: 1fr;
+			}
+
+			.item {
+				grid-template-columns: minmax(0, 1fr);
+				align-content: center;
+				min-block-size: 70svh;
+			}
+
+			.icon {
+				display: none;
+			}
+		}
+	}
+}
+
+.slot {
+	display: grid;
+	place-items: center;
+}
+
+.glyph {
+	block-size: utopia.clamp(120, 240);
+	inline-size: utopia.clamp(120, 240);
+	stroke-width: 1;
+}
+
 .item {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -76,5 +134,15 @@
 @keyframes service-lit {
 	from {
 		color: var(--color-inverse-muted);
+	}
+}
+
+@keyframes services-push {
+	from {
+		translate: 0 calc(-1 * (100% + 100svh));
+	}
+
+	to {
+		translate: 0 calc(100% + 100svh);
 	}
 }
