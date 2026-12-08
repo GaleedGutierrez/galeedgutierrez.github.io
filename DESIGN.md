@@ -286,12 +286,12 @@ that needs to stand forward inverts or overlaps; nothing lifts on a shadow.
 ## Shapes
 
 Images and sections are square-cornered: project tiles and index thumbnails show
-the screenshot at its own 16:10, anchored to the top (the rare 16:9 shot loses a
-sliver at the sides). Curvature is reserved for three small, deliberate forms:
-circles (the avatar, the theme toggle, the badge) and the pill outline of
-project links. Dividers are 1px hairlines (`--rule`), soft between list rows and
-full ink under actions and above fact columns. Arrows and service icons are
-drawn SVG strokes (1.25 to 1.5 width) that scale with their text.
+the screenshot at its own 16:9, anchored to the top. Curvature is reserved for
+three small, deliberate forms: circles (the avatar, the theme toggle, the badge)
+and the pill outline of project links. Dividers are 1px hairlines (`--rule`),
+soft between list rows and full ink under actions and above fact columns. Arrows
+and service icons are drawn SVG strokes (1.25 to 1.5 width) that scale with
+their text.
 
 ### Named Rules
 
@@ -320,7 +320,7 @@ marks are round, and they are fully round. No intermediate radius exists.
 
 ### Project Tile
 
-- Square-cornered 16:10 screenshot, then the title in Display MD with a drawn
+- Square-cornered 16:9 screenshot, then the title in Display MD with a drawn
   diagonal arrow, then a muted metadata line. The tile is opaque (page ground),
   so the ghost heading behind the work shows only between tiles. Hover scales
   the image to 1.02 over 640ms and nudges the arrow up and right; both only
@@ -328,8 +328,8 @@ marks are round, and they are fully round. No intermediate radius exists.
 
 ### Project Row (index)
 
-- Grayscale 16:10 thumbnail, Display SM title, muted metadata, tabular year and
-  a drawn arrow, ruled underneath. The text starts level with the top of the
+- Grayscale 16:9 thumbnail, Display SM title, muted metadata, tabular year and a
+  drawn arrow, ruled underneath. The text starts level with the top of the
   thumbnail; side by side, the columns share the title's first baseline. The
   thumbnail regains color on hover or focus.
 
