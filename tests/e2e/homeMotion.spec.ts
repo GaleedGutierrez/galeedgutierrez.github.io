@@ -133,6 +133,17 @@ test('about stays on the ink while it is read, then fades to paper', async ({
 	);
 });
 
+test('about follows a theme switched on the page', async ({ page }) => {
+	await openWide(page);
+	await page.locator('[data-theme-toggle]').first().click();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	await scrollTo(page, await heroEnd(page));
+
+	expect(await painted(page, '#sobre-mi')).toBe(
+		await painted(page, 'var(--color-inverse-bg)'),
+	);
+});
+
 for (const [index, { title }] of es.services.items.entries()) {
 	test(`the ${title} icon meets its service at mid-screen`, async ({
 		page,
