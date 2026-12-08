@@ -46,6 +46,21 @@ test('a freelance case ends with a way to get in touch', async ({ page }) => {
 	).toHaveAttribute('href', '/#contacto');
 });
 
+test('a freelance case quotes its client by name', async ({ page }) => {
+	await page.goto('/blog/freelance-projects/0/youtube-downloader/');
+
+	const testimonial = page.locator('main figure').filter({
+		has: page.locator('blockquote'),
+	});
+
+	await expect(testimonial.locator('blockquote')).toContainText(
+		'ya no tengo miedo de descargar algún virus',
+	);
+	await expect(testimonial.locator('figcaption')).toHaveText(
+		'Enrique, DJ, Enrique Producciones',
+	);
+});
+
 test('the projects index splits freelance, open source and the laboratory', async ({
 	page,
 }) => {

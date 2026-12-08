@@ -126,6 +126,11 @@ export const es = {
 		solutions: 'Soluciones',
 		results: 'Resultados',
 		lessons: 'Aprendizajes',
+		testimonial: 'Testimonio',
+		testimonials: 'Testimonios',
+		// Quotation marks around a client's words, as this language writes them.
+		quoteOpen: '“',
+		quoteClose: '”',
 		next: 'Siguiente proyecto',
 	},
 	// Headings and labels of /llms.txt, the Markdown summary for AI answer

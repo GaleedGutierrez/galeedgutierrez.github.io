@@ -7,6 +7,7 @@ import {
 	personalProjects,
 	type Screenshot,
 	type Technology,
+	type Testimonial,
 } from '@galeedgutierrez/shared-assets';
 
 import { SITE_URL } from '@/data/site';
@@ -54,6 +55,8 @@ export interface ProjectEntry {
 	repositoryUrl?: string;
 	pullRequests?: PullRequestLink[];
 	case?: ProjectCase;
+	/** A client's exact words, quoted with their permission. */
+	testimonials?: Testimonial[];
 }
 
 /**
@@ -141,6 +144,7 @@ const toFreelanceEntry = (project: FreelanceProject): ProjectEntry => {
 				: [],
 			lessons: project.lessons,
 		},
+		testimonials: project.testimonials,
 	};
 };
 

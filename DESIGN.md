@@ -338,6 +338,13 @@ marks are round, and they are fully round. No intermediate radius exists.
   thumbnail; side by side, the columns share the title's first baseline. The
   thumbnail regains color on hover or focus.
 
+### Testimonial
+
+- On a case page, after the lessons and before the offer, in the same grid as
+  the case sections: Display LG heading, then the client's exact words in the
+  statement face between curly quotes, and their name and role under them in
+  muted body text. Only real quotes, published with permission.
+
 ### Facts and Lists
 
 - Definition columns topped by a full-ink hairline, muted term, Body LG value.
