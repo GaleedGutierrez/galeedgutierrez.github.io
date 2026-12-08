@@ -9,19 +9,21 @@
 	}
 
 	/* In motion the hero ends under the ink panel, so About rises on the ink
-	   and only fades to paper once the hero has left: one screen after its
-	   top enters (cover 100svh, whatever About's own height), over half a
-	   screen. The text and its greys switch in one step halfway, where both
-	   inks still clear the mid-grey, instead of crossing it. */
+	   and is read there, still. The fade to paper waits for the ink margin
+	   after the content: it runs over the half screen before About's end
+	   reaches the bottom edge, so Proyectos comes up on paper with no edge.
+	   The text and its greys switch in one step halfway, where both inks
+	   still clear the mid-grey, instead of crossing it. */
 	@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) and (animation-range: entry) {
+			padding-block-end: calc(var(--space-xl) + 50svh);
 			animation:
 				about-ink linear both,
 				about-ink-text steps(1) both;
 			animation-timeline: view(), view();
 			animation-range:
-				cover 100svh cover 150svh,
-				cover 100svh cover 125svh;
+				exit -50svh exit 0%,
+				exit -50svh exit -25svh;
 		}
 	}
 }

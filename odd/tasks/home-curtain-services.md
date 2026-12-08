@@ -9,12 +9,14 @@ Branch: `feature/home-curtain-services` (from `origin/main`, own worktree). Deli
 - S2 Badge: "el ciruclo que gira no me interesa (me parece que mete ruido)". Remove the rotating badge and its component, strings and docs.
 - S3 Services: "La sección de "servicos" veo que cada icono empuja al siguiente y eso esta bueno." Wide screens with scroll-driven motion: an icon column that moves against the scroll, each icon pushing the next, with each icon level with its service. Otherwise the icon stays in its row.
 - S5 Audit follow-through: "continua con todo y si tenes algo para que yo apruebe, evelualo con uno de los jueses o algun agente". The remaining critique items: work wall in color (grey only as a scroll entrance), a sticky header that hides on scroll down and returns on scroll up, the education row break, the mobile ghost heading sliver. Decisions for approval go through a judge agent.
+- S6 Section breathing room: "Me parece que hace falta más espacios para que se puedan apreciar bien las tranciciones entre secciones y nos se pierdan. Por ejemplo en la sección about me, se pierde muy rapido al hacer scroll y no da la oprtunidad de leer."
 - S4 Email: "tambien el correo tiene un font-weight fino y cuando se hace hover se ensancha." The contact address rests at a light weight and grows heavier on hover and focus.
 
 ## Tasks
 
 | ID | Specs | Route | Status | Evidence |
 | --- | --- | --- | --- | --- |
+| T3 | S6 | inline | done | RED: last education row on screen painted 120,120,120 (mid-fade), expected ink 12,12,14; GREEN: homeMotion 16 passed |
 | T2 | S5 | inline + jd-judge-a (decisions) | done | RED: 5 of `homePolish.spec.ts` failing on T1; GREEN: 22 passed (desktop + mobile); `npm run verify` exit 0 (119 unit); full e2e 136 passed |
 | T1 | S1-S4 | inline | done | RED: 5 new e2e failing on main; GREEN: `homeMotion.spec.ts` 16 passed (desktop + mobile); `npm run verify` exit 0 (119 unit, typecheck 0 errors); full e2e 124 passed |
 
@@ -33,3 +35,5 @@ Branch: `feature/home-curtain-services` (from `origin/main`, own worktree). Deli
 - L11: the sticky header covered the sticky About heading's accent on the way up; the heading now sticks at header height plus `s`. The sticky-heading test was written after the fix, so it has no observed RED.
 - L12: not in this branch: the voseo and badge copy live on `fix/site-copy-voseo` (uncommitted in the main checkout); the paler ghost heading, light display tier and services ordinals from the critique were not requested.
 - L13: judge B verdict on 5f3d660: approve tiles in color, the stepped About fade and the layout fixes; change the header: (1) `:focus-within` pinned it after a mouse click, now `:has(:focus-visible)`; (2) focused controls could land under the returning header (WCAG 2.4.11), now `[id], :focus` get `scroll-margin-block-start` (root `scroll-padding` was tried and reverted: it shrinks every `view()` range and broke the services alignment by 36-126px); (3) the fallback now clamps the scroll offset at the bottom too. Evidence: `npm run verify` exit 0, full e2e 138 passed. The clicked-link test was written after the fix, so it has no observed RED.
+- L14 (2026-12-08): "Me parece que hace falta más espacios para que se puedan apreciar bien las tranciciones entre secciones y nos se pierdan. Por ejemplo en la sección about me, se pierde muy rapido al hacer scroll y no da la oprtunidad de leer."
+- L15: cause: the About fade started as About's top reached the screen's top, so the ground changed under the statement while it was read. Fix: About is read on ink; in motion it gets an ink margin of `50svh + xl` and fades over `exit -50svh` to `exit 0%`, before Proyectos shows. A 75svh margin was tried and left almost a screen of empty paper after the fade.

@@ -93,22 +93,38 @@ test('the ink panel covers the whole hero and the name thins out', async ({
 	).toBe('300');
 });
 
-test('about picks up the ink and fades to paper', async ({ page }) => {
+test('about stays on the ink while it is read, then fades to paper', async ({
+	page,
+}) => {
 	await openWide(page);
 
 	const about = page.locator('#sobre-mi');
+	const ink = await painted(page, 'var(--color-inverse-bg)');
 
 	await scrollTo(page, await heroEnd(page));
 
-	expect(await painted(page, '#sobre-mi')).toBe(
-		await painted(page, 'var(--color-inverse-bg)'),
+	expect(await painted(page, '#sobre-mi')).toBe(ink);
+
+	// The last education row just fully on screen: still being read.
+	await scrollTo(
+		page,
+		await about
+			.locator('li')
+			.last()
+			.evaluate(
+				(row) =>
+					row.getBoundingClientRect().bottom + scrollY - innerHeight,
+			),
 	);
 
+	expect(await painted(page, '#sobre-mi')).toBe(ink);
+
+	// Paper by the time Proyectos comes up from the bottom edge.
 	await scrollTo(
 		page,
 		await about.evaluate(
 			(section) =>
-				section.getBoundingClientRect().top + scrollY + innerHeight,
+				section.getBoundingClientRect().bottom + scrollY - innerHeight,
 		),
 	);
 

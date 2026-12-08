@@ -347,11 +347,14 @@ marks are round, and they are fully round. No intermediate radius exists.
   through it reaches the split (the right half on wide screens, the lower 42% on
   phones), where the name inverts where the panel covers it; then it keeps going
   like a curtain until it covers the whole hero, and its copy of the name thins
-  from 900 to 300. About rises on the same ink and fades to paper over half a
-  screen once the hero has left, so there is no edge between them; its text and
-  greys switch to the paper set in one step halfway, so they never cross the
-  background's mid-grey. The static and reduced-motion state is the open split,
-  with About on paper.
+  from 900 to 300. About rises on the same ink, so there is no edge between
+  them, and is read there, still. In motion it ends in an ink margin of half a
+  screen plus `xl`, and the fade to paper runs over the half screen before its
+  end reaches the bottom edge: the change of ground is the passage to the work,
+  not something that happens under the text, and Proyectos comes up on paper.
+  Its text and greys switch to the paper set in one step halfway, so they never
+  cross the background's mid-grey. The static and reduced-motion state is the
+  open split, with About on paper.
 
 ### Services Band (signature)
 
