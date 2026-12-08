@@ -173,6 +173,88 @@ test('the dark theme keeps the inverse surfaces dark', async ({ page }) => {
 	expect(brightest).toBeLessThan(64);
 });
 
+/**
+ * The WCAG relative luminance of a painted sRGB pixel.
+ * @param rgba - The pixel, as `painted` returns it.
+ * @returns The luminance, 0 to 1.
+ */
+function luminance(rgba: string): number {
+	const [red = 0, green = 0, blue = 0] = rgba
+		.split(',')
+		.slice(0, 3)
+		.map((channel) => {
+			const value = Number(channel) / 255;
+
+			return value <= 0.04045
+				? value / 12.92
+				: ((value + 0.055) / 1.055) ** 2.4;
+		});
+
+	return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+/**
+ * WCAG contrast between two painted sRGB pixels.
+ * @param a - One pixel, as `painted` returns it.
+ * @param b - The other.
+ * @returns The ratio, 1 to 21.
+ */
+function contrast(a: string, b: string): number {
+	const [light = 0, dark = 0] = [luminance(a), luminance(b)].toSorted(
+		(x, y) => y - x,
+	);
+
+	return (light + 0.05) / (dark + 0.05);
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+	test(`about's dim text clears 7:1 in its start state, ${colorScheme} theme`, async ({
+		page,
+	}) => {
+		// What Lighthouse audits: the page at the top, with motion on, where
+		// scroll-lit text sits in its start state over About's ink.
+		await page.emulateMedia({ colorScheme });
+		await openWide(page);
+
+		const ground = await painted(page, '#sobre-mi');
+		// Each line's start color, faded by its opacity over About's ground.
+		const starts = await page
+			.locator('#sobre-mi .scroll-lit')
+			.evaluateAll((lines) =>
+				lines.map((line) => {
+					const style = getComputedStyle(line);
+
+					return {
+						color: style.color,
+						opacity: Number(style.opacity),
+					};
+				}),
+			);
+		const ratios = await Promise.all(
+			starts.map(async ({ color, opacity }) => {
+				const pixel = await painted(page, color);
+				const [red = 0, green = 0, blue = 0] = pixel
+					.split(',')
+					.map(Number);
+				const [underRed = 0, underGreen = 0, underBlue = 0] = ground
+					.split(',')
+					.map(Number);
+				const mix = (top: number, bottom: number): number =>
+					Math.round(top * opacity + bottom * (1 - opacity));
+				const seen = [
+					mix(red, underRed),
+					mix(green, underGreen),
+					mix(blue, underBlue),
+				].join(',');
+
+				return contrast(seen, ground);
+			}),
+		);
+
+		expect(Math.min(...ratios)).toBeGreaterThanOrEqual(7);
+	});
+}
+
 for (const [index, { title }] of es.services.items.entries()) {
 	test(`the ${title} icon meets its service at mid-screen`, async ({
 		page,

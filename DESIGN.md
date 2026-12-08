@@ -171,7 +171,7 @@ palette.
   inverse of Press Ink in every role.
 - **Graphite** (`ink-600`, light) and **Ash** (`ink-400`, dark): secondary text
   through `--color-fg-muted`, at least 7:1 on the background in both themes.
-  Metadata, dates, labels and the start state of scroll-lit text.
+  Metadata, dates and labels.
 - **Ghost Grey** (`ink-530`, light) and **Smoke** (`ink-460`, dark): the
   poster-scale heading that sits behind the work wall (`--color-fg-ghost`), at
   least 4.5:1 so it still reads as large text.

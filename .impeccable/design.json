@@ -30,7 +30,7 @@
       { "name": "duration-fast", "value": "160ms", "purpose": "Color and fill changes on links and the theme toggle." },
       { "name": "duration-base", "value": "320ms", "purpose": "Arrow travel on hover; index thumbnail color return." },
       { "name": "duration-slow", "value": "640ms", "purpose": "Project tile image scale on hover." },
-      { "name": "scroll-lit", "value": "view(), animation-range: entry 10% cover 40%", "purpose": "Paragraphs rise from --color-fg-muted to full ink." },
+      { "name": "scroll-lit", "value": "view(), animation-range: entry 10% cover 40%, from opacity 0.72", "purpose": "Paragraphs rise from dim to full ink; opacity, not a muted color, so it holds 7:1 over any ground, About's animated ink included." },
       { "name": "service-lit", "value": "view(), animation-range: entry 40% cover 45%", "purpose": "Service icon and title rise from --color-inverse-muted to full ink." },
       { "name": "hero-split", "value": "named view timeline --hero, contain 4% to contain 75%", "purpose": "Ink panel clips open to the split halfway, then covers the whole hero like a curtain; portrait settles from scale 1.18." },
       { "name": "hero-name-light", "value": "named view timeline --hero, contain 75% to contain 95%", "purpose": "The panel's copy of the name thins from 900 to 300 once the panel covers the hero." },

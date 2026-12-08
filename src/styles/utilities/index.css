@@ -20,7 +20,10 @@
 }
 
 /* Text that comes up from dim to full ink as it crosses the viewport. The
-   static state (no support, reduced motion) is full ink. */
+   static state (no support, reduced motion) is full ink. Dimmed with opacity,
+   not a muted color, so it works over any ground, About's animated ink
+   included (Chromium resolves var() once inside keyframes, so a muted color
+   there missed the ink). 0.72 keeps 7:1 over paper, ink and the raised dark. */
 .scroll-lit {
 	@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) and (animation-range: entry) {
@@ -33,6 +36,6 @@
 
 @keyframes scroll-lit {
 	from {
-		color: var(--color-fg-muted);
+		opacity: 0.72;
 	}
 }
