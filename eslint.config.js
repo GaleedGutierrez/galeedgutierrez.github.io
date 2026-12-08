@@ -5,7 +5,8 @@ export default galeed({
 	// Impeccable's copies for Copilot and Codex: third-party files, installed
 	// as-is (the shared config already skips .agents/ and .claude/).
 	// Then this repo's own: the CodeGraph index, the old site's untracked
-	// leftovers and the ODD feature logbooks.
+	// leftovers, the ODD feature logbooks and the state and bundles that
+	// `wrangler dev` writes.
 	ignores: [
 		'.codex/**',
 		'.github/agents/**',
@@ -15,5 +16,6 @@ export default galeed({
 		'design/**',
 		'sprites/**',
 		'odd/**',
+		'.wrangler/**',
 	],
 });
