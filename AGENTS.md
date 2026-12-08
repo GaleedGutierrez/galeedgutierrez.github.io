@@ -1,8 +1,9 @@
 # Code Review Rules
 
 Galeed Gutierrez's portfolio (galeedgutierrez.com): a static Astro 7 site in
-TypeScript, deployed to Cloudflare Workers as static assets. Product truth lives
-in `PRODUCT.md`.
+TypeScript, deployed to Cloudflare Workers as static assets, plus a Worker that
+proxies the GitHub Pages demos (`src/worker.ts`). Product truth lives in
+`PRODUCT.md`.
 
 ## Stack and sources of truth
 

@@ -1,15 +1,54 @@
-// Static assets only: no Worker script. Workers Builds runs `npm run build`,
-// then `npx wrangler deploy` uploads dist/, with dist/_headers applied.
+// Static assets, plus a Worker (src/worker.ts) for the course and lab demos.
+// Workers Builds runs `npm run build`, then `npx wrangler deploy` uploads dist/,
+// with dist/_headers applied to the assets.
 {
 	// Must match the Worker name in the Cloudflare dashboard.
 	"name": "galeedgutierrez",
+	"main": "./src/worker.ts",
 	"compatibility_date": "2026-12-01",
 	"assets": {
 		"directory": "./dist",
+		"binding": "ASSETS",
 		// Unmatched paths get dist/404.html with a 404 status.
 		"not_found_handling": "404-page",
 		// /proyectos/ serves proyectos/index.html; /proyectos redirects there.
-		"html_handling": "auto-trailing-slash"
+		"html_handling": "auto-trailing-slash",
+		// The demos GitHub Pages serves under galeedgutierrez.github.io/<repo>/:
+		// the Worker passes them through under this domain, as before the move
+		// to Workers. A navigation to a missing path never reaches the Worker,
+		// so each repository is listed. tests/demoProxy.test.ts fails when a
+		// demo in @galeedgutierrez/shared-assets has no route here.
+		"run_worker_first": [
+			"/Brand-Platzi*",
+			"/Curso-CSS-Grid-a-fondo-Codely-2021*",
+			"/Curso-de-Accesibilidad-Web-2019*",
+			"/Curso-de-Animaciones-con-CSS*",
+			"/Curso-de-Consumo-de-API-REST-con-JavaScript*",
+			"/Curso-de-CSS-Grid-Basico*",
+			"/Curso-de-Disenio-para-Programadores*",
+			"/Curso-de-Frontend-Developer-2019*",
+			"/Curso-de-Introduccion-a-Empaquetadores-Web*",
+			"/Curso-de-Layouts-Responsivos-Trabajando-con-layouts-mobile-Alura-G5-2023*",
+			"/Curso-de-Programacion-Orientada-a-Objetos-en-JavaScript*",
+			"/Curso-de-React-js-2023*",
+			"/Curso-de-Responsive-Design-Maquetacion-Mobile-First*",
+			"/Curso-de-Single-Page-Application-con-JavaScript-Vanilla-2021*",
+			"/Curso-Practico-de-Frontend-Developer*",
+			"/Curso-practico-de-HTML-y-CSS*",
+			"/Curso-Practico-de-JavaScript*",
+			"/Curso-Practico-de-Maquetacion-en-CSS*",
+			"/Curso-Practico-de-Maquetacion-y-Animaciones-con-CSS-2021*",
+			"/Curso-Profesional-de-Consumo-de-API-REST-con-JavaScript-2022*",
+			"/Encriptador-de-texto-Alura-Challenges-ONE-2023*",
+			"/laboratorio-mydayapp-js*",
+			"/Movi.es*",
+			"/Platzi-Video*",
+			"/Portafolio-LeonidasEsteban*",
+			"/Proyecto-generador-de-figuras*",
+			"/pv_tp_integrador_grupo13_TS*",
+			"/Taller-Practico-de-JavaScript-Crea-tu-Primer-Videojuego-2022*",
+			"/Villa-Platzi*"
+		]
 	},
 	// Pull request builds run `npx wrangler preview`, which needs this block.
 	// Empty: previews reuse the assets and settings above.
