@@ -13,6 +13,14 @@ async function scrollTo(page: Page, top: number): Promise<void> {
 	}, top);
 }
 
+/**
+ * The lightness of a computed OKLab or OKLCH color, its first channel.
+ * @param color - The computed color.
+ * @returns The lightness, from 0 to 1.
+ */
+const lightness = (color: string): number =>
+	Number(/\(([\d.]+)/v.exec(color)?.[1]);
+
 test('the project screenshots are in color once they are on screen', async ({
 	page,
 }) => {
@@ -180,3 +188,42 @@ test('a clicked header link does not pin the header', async ({
 		)
 		.toBeLessThanOrEqual(0);
 });
+
+for (const section of ['#sobre-mi', '#servicios'] as const) {
+	test(`selected text in ${section} stands out from its ground`, async ({
+		page,
+	}) => {
+		await page.emulateMedia({ colorScheme: 'light' });
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/');
+
+		const text = page.locator(`${section} p`).first();
+
+		await scrollTo(
+			page,
+			await text.evaluate((element) => {
+				const box = element.getBoundingClientRect();
+
+				return box.top + scrollY + box.height / 2 - innerHeight / 2;
+			}),
+		);
+
+		const colors = await text.evaluate((element) => {
+			let node: Element | null = element;
+			let background = 'rgba(0, 0, 0, 0)';
+
+			while (node && background === 'rgba(0, 0, 0, 0)') {
+				background = getComputedStyle(node).backgroundColor;
+				node = node.parentElement;
+			}
+
+			return [
+				background,
+				getComputedStyle(element, '::selection').backgroundColor,
+			];
+		});
+		const [ground, highlight] = colors.map((color) => lightness(color));
+
+		expect(Math.abs(ground - highlight)).toBeGreaterThan(0.2);
+	});
+}

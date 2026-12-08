@@ -115,3 +115,15 @@
 		color: var(--color-inverse-fg);
 	}
 }
+
+/* In motion About is read on ink and ends on paper, and a highlight can't
+   follow the switch: a mid grey shows on both grounds, with --color-bg text
+   at ≥ 4.5:1 on it (the ghost token's contract). */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) and (animation-range: entry) {
+		.about ::selection {
+			background-color: var(--color-fg-ghost);
+			color: var(--color-bg);
+		}
+	}
+}
