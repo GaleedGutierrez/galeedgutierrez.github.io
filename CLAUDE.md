@@ -7,9 +7,10 @@ Guidance for Claude Code in this repository. Code review rules live in
 
 Personal portfolio of Galeed Gutierrez at galeedgutierrez.com: a static Astro +
 TypeScript site deployed to Cloudflare Workers (static assets,
-`wrangler.jsonc`). UI copy is Spanish today and i18n-ready; everything else
-(code, comments, commits, branches, pull requests) is English, with Conventional
-Commits.
+`wrangler.jsonc`). A small Worker (`src/worker.ts`) serves the course and lab
+demos from GitHub Pages under the site's domain. UI copy is Spanish today and
+i18n-ready; everything else (code, comments, commits, branches, pull requests)
+is English, with Conventional Commits.
 
 ## Commands
 
