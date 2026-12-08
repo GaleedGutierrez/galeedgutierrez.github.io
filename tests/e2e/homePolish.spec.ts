@@ -141,3 +141,30 @@ test('the sticky About heading stays clear of the header', async ({ page }) => {
 
 	expect(headingTop).toBeGreaterThanOrEqual(headerBottom);
 });
+
+test('a clicked header link does not pin the header', async ({
+	page,
+	isMobile,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+	await page
+		.locator('body > header')
+		.getByRole('link', { name: 'Servicios' })
+		.click();
+
+	await expect
+		.poll(async () => page.evaluate(() => scrollY))
+		.toBeGreaterThan(900);
+
+	await page.mouse.move(720, 600);
+	await page.mouse.wheel(0, isMobile ? 400 : 600);
+
+	await expect
+		.poll(async () =>
+			page
+				.locator('body > header')
+				.evaluate((element) => element.getBoundingClientRect().bottom),
+		)
+		.toBeLessThanOrEqual(0);
+});

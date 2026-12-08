@@ -37,7 +37,11 @@ a {
 	color: var(--color-bg);
 }
 
-/* Anchor targets land clear of the sticky header. */
-[id] {
+/* Anchor targets and focused controls land clear of the sticky header, which
+   comes back on the way up (WCAG 2.4.11). A margin on the target, not
+   scroll-padding on the root: that would also shrink the range every
+   view() timeline measures. */
+[id],
+:focus {
 	scroll-margin-block-start: var(--header-block-size);
 }

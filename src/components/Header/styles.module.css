@@ -1,5 +1,6 @@
 /* Sticky, but out of the way: it slides up while the page scrolls down and
-   comes back on the way up, at the very top, and while it holds focus. CSS
+   comes back on the way up, at the very top, and while it holds keyboard
+   focus (a clicked link keeps focus, and should not pin it). CSS
    scroll-state queries do it where supported; src/scripts/header.ts sets
    data-hidden elsewhere. */
 .header {
@@ -14,7 +15,7 @@
 	padding-inline: var(--gutter);
 	background-color: var(--color-bg);
 
-	&[data-hidden]:not(:focus-within) {
+	&[data-hidden]:not(:has(:focus-visible)) {
 		translate: 0 -100%;
 	}
 
@@ -24,7 +25,7 @@
 }
 
 @container scroll-state((scrolled: bottom) and (scrollable: top)) {
-	.header:not(:focus-within) {
+	.header:not(:has(:focus-visible)) {
 		translate: 0 -100%;
 	}
 }

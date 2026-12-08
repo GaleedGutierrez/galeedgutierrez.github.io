@@ -260,9 +260,10 @@ and close with `xl`.
   descriptions at 40ch.
 - **Header:** 80px tall on the page ground, avatar left, nav and theme toggle
   right, sticky: it slides up while the page scrolls down and comes back on the
-  way up, at the very top and while it holds focus (CSS scroll-state queries, a
-  small script where they are missing). Sticky elements below it start clear of
-  it. Below 48em only the projects link stays; the anchors move to the footer.
+  way up, at the very top and while it holds keyboard focus (CSS scroll-state
+  queries, a small script where they are missing). Sticky elements below it
+  start clear of it. Below 48em only the projects link stays; the anchors move
+  to the footer.
 - **Hero:** the hero stage is one viewport tall and sticky inside a 260svh track
   while the panel opens; without scroll-driven animation it is a single static
   viewport with the split already open.
