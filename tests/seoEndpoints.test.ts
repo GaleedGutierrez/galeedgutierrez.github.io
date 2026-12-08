@@ -58,6 +58,21 @@ describe('/llms.txt', () => {
 	});
 });
 
+describe('/llms.txt testimonials', () => {
+	it('quotes each client testimonial word for word, with its author', async () => {
+		const text = await textOf(getLlms);
+		const quoted = getProjects().flatMap(
+			({ testimonials }) => testimonials ?? [],
+		);
+
+		expect(quoted.length).toBeGreaterThan(0);
+
+		for (const { author, role, text: words } of quoted) {
+			expect(text).toContain(`(${author}, ${role}): “${words}”`);
+		}
+	});
+});
+
 describe('/site.webmanifest', () => {
 	it('names the site after the Person and opens the home', async () => {
 		const response = await call(getManifest);

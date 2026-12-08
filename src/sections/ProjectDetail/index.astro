@@ -2,6 +2,7 @@
 import { getImage, Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 
+import { toSearchDescription } from '@/data/projectMeta';
 import type { ProjectEntry } from '@/data/projects';
 import { buildProjectSchema } from '@/data/projectSchema';
 import { getDictionary } from '@/i18n';
@@ -54,7 +55,10 @@ const { src: imageUrl } = await getImage({
 ---
 
 <Layout
-	description={project.description}
+	description={toSearchDescription(project, {
+		madeWith: t.project.madeWith,
+		lang: t.meta.lang,
+	})}
 	schema={[buildProjectSchema({ project, imageUrl })]}
 	title={`${project.title} · ${kind.label} · Galeed Gutierrez`}
 >

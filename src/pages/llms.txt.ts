@@ -26,7 +26,13 @@ const projectItem = (project: ProjectEntry): string =>
 			[project.context, project.role, year(project.date)]
 				.filter(Boolean)
 				.join(' · '),
-			project.description,
+			[
+				project.description,
+				...(project.testimonials ?? []).map(
+					({ author, role, text }) =>
+						`${t.project.testimonial} (${author}, ${role}): ${t.project.quoteOpen}${text}${t.project.quoteClose}`,
+				),
+			].join(' '),
 		].join('. '),
 	);
 

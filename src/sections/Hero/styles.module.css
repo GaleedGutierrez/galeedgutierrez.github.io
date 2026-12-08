@@ -178,3 +178,11 @@
 		scale: 1.18;
 	}
 }
+
+/* Selected text on the ink ground: paper on ink would vanish into it.
+   Chromium resolves var() in a highlight against the root, so this takes
+   its own rule instead of a token swapped on the panel. */
+.overlay ::selection {
+	background-color: var(--color-inverse-fg);
+	color: var(--color-inverse-bg);
+}

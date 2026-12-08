@@ -9,7 +9,7 @@ export const es = {
 			'Galeed Gutierrez · Desarrollador frontend en Jujuy, Argentina',
 		homeDescription:
 			'Galeed Gutierrez, desarrollador frontend en Jujuy, Argentina. Construyo sitios y aplicaciones web con Astro, React y TypeScript que cargan rápido y son accesibles.',
-		projectsTitle: 'Proyectos · Galeed Gutierrez',
+		projectsTitle: 'Proyectos de desarrollo frontend · Galeed Gutierrez',
 		projectsDescription:
 			'Trabajo freelance, aportes open source y proyectos de Galeed Gutierrez, desarrollador frontend con React y TypeScript.',
 		notFoundTitle: 'Página no encontrada · Galeed Gutierrez',
@@ -127,6 +127,8 @@ export const es = {
 		results: 'Resultados',
 		lessons: 'Aprendizajes',
 		testimonial: 'Testimonio',
+		// Joins a lab project's stack to its course in the meta description.
+		madeWith: 'con',
 		testimonials: 'Testimonios',
 		// Quotation marks around a client's words, as this language writes them.
 		quoteOpen: '“',

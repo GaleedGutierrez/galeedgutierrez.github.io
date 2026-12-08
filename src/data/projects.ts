@@ -49,6 +49,8 @@ export interface ProjectEntry {
 	 * repository.
 	 */
 	context: string;
+	/** The course or degree a lab project came from. */
+	course?: { name: string; platform: string };
 	/** The role Galeed had, for freelance work. */
 	role?: string;
 	liveUrl?: string;
@@ -109,6 +111,10 @@ const toPersonalEntry = (project: PersonalProject): ProjectEntry => {
 		screenshot: project.screenshot,
 		date: project.date,
 		context: `${project.course.name} · ${project.course.platform}`,
+		course: {
+			name: project.course.name,
+			platform: project.course.platform,
+		},
 		liveUrl: toSafeUrl(project.url),
 		repositoryUrl: toSafeUrl(project.repository),
 	};
