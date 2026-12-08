@@ -75,24 +75,13 @@ test('the ghost Proyectos heading does not stick on phones', async ({
 	).toBe('static');
 });
 
-test('the header hides while scrolling down and returns on the way up', async ({
-	page,
-}) => {
-	await page.setViewportSize({ width: 1440, height: 900 });
-	await page.goto('/#proyectos');
-
-	const header = page.locator('body > header');
-	const bottom = async (): Promise<number> =>
-		header.evaluate((element) => element.getBoundingClientRect().bottom);
-	const start = await page.evaluate(() => scrollY);
-
-	// Over the content, not the header, like a reader's pointer.
-	await page.mouse.move(720, 600);
-	await page.mouse.wheel(0, 600);
-
-	await expect.poll(bottom).toBeLessThanOrEqual(0);
-
-	// Let the smooth scroll settle, so the next wheel is the last direction.
+/**
+ * Waits until the page stops scrolling (the anchor jump and wheel scrolls
+ * are smooth), so the next scroll sets the last direction.
+ * @param page - The page.
+ * @returns The settled scroll offset.
+ */
+async function settle(page: Page): Promise<number> {
 	let lastY = -1;
 
 	await expect
@@ -105,16 +94,39 @@ test('the header hides while scrolling down and returns on the way up', async ({
 			return isSettled;
 		})
 		.toBe(true);
-	await page.mouse.wheel(0, -200);
 
-	await expect
-		.poll(async () => page.evaluate(() => scrollY))
-		.toBeGreaterThan(start);
-	await expect
-		.poll(async () =>
-			header.evaluate((element) => element.getBoundingClientRect().top),
-		)
-		.toBe(0);
+	return lastY;
+}
+
+test('the header hides while scrolling down and returns on the way up', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/#proyectos');
+
+	const header = page.locator('body > header');
+	const bottom = async (): Promise<number> =>
+		header.evaluate((element) => element.getBoundingClientRect().bottom);
+	const top = async (): Promise<number> =>
+		header.evaluate((element) => element.getBoundingClientRect().top);
+
+	await settle(page);
+	// Over the content, not the header, like a reader's pointer.
+	await page.mouse.move(720, 600);
+	await page.mouse.wheel(0, 600);
+
+	await expect.poll(bottom).toBeLessThanOrEqual(0);
+
+	const lowest = await settle(page);
+
+	// A slow runner can drop a wheel event: scroll up until it registers.
+	await expect(async () => {
+		await page.mouse.wheel(0, -200);
+		await expect
+			.poll(async () => page.evaluate(() => scrollY), { timeout: 1000 })
+			.toBeLessThan(lowest);
+	}).toPass();
+	await expect.poll(top).toBe(0);
 });
 
 test('the sticky About heading stays clear of the header', async ({ page }) => {
