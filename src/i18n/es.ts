@@ -8,10 +8,10 @@ export const es = {
 		homeTitle:
 			'Galeed Gutierrez · Desarrollador frontend en Jujuy, Argentina',
 		homeDescription:
-			'Galeed Gutierrez, desarrollador frontend en Jujuy, Argentina. Construyo sitios y aplicaciones web con Astro, React y TypeScript que cargan rápido y se usan sin mouse.',
+			'Galeed Gutierrez, desarrollador frontend en Jujuy, Argentina. Construyo sitios y aplicaciones web con Astro, React y TypeScript que cargan rápido y son accesibles.',
 		projectsTitle: 'Proyectos · Galeed Gutierrez',
 		projectsDescription:
-			'Trabajo freelance y proyectos de Galeed Gutierrez, del más reciente al más antiguo, cada uno con su página.',
+			'Trabajo freelance, aportes open source y proyectos de Galeed Gutierrez, desarrollador frontend con React y TypeScript.',
 		notFoundTitle: 'Página no encontrada · Galeed Gutierrez',
 	},
 	a11y: {
@@ -93,13 +93,13 @@ export const es = {
 			{
 				title: 'Performance y accesibilidad',
 				description:
-					'Reviso tu sitio actual, te entrego la lista de problemas de velocidad, accesibilidad (WCAG) y SEO técnico, y los corrijo.',
+					'Reviso tu sitio actual, te entrego la lista de problemas de velocidad, accesibilidad (WCAG) y SEO técnico, y los corrijo, como hice con la carga de fuentes en la web de La Velada del Año, un cambio que aceptó midudev.',
 			},
 		],
 	},
 	contact: {
-		heading: 'Hablemos de tu proyecto',
-		lead: 'Escríbeme con lo que necesitas construir o con tu búsqueda de frontend. Respondo en menos de 48 horas hábiles, desde Jujuy, Argentina (UTC−3).',
+		heading: 'Hablemos',
+		lead: 'Escribime con lo que necesitás construir o con tu búsqueda de frontend. Respondo en menos de 48 horas hábiles, desde Jujuy, Argentina (UTC−3).',
 	},
 	footer: {
 		credit: 'Diseño y desarrollo de Galeed Gutierrez.',

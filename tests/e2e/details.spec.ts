@@ -42,9 +42,7 @@ test('a freelance case ends with a way to get in touch', async ({ page }) => {
 	await page.goto('/blog/freelance-projects/0/youtube-downloader/');
 
 	await expect(
-		page
-			.locator('main')
-			.getByRole('link', { name: 'Hablemos de tu proyecto' }),
+		page.locator('main').getByRole('link', { name: 'Hablemos' }),
 	).toHaveAttribute('href', '/#contacto');
 });
 
