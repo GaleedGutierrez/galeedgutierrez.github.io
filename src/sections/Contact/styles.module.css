@@ -27,10 +27,20 @@
 	text-decoration: none;
 }
 
+/* Light at rest; the link thickens toward the hand on hover and focus. */
 .address {
 	overflow-wrap: anywhere;
 
-	@mixin display var(--f-display-md), none;
+	.email:is(:hover, :focus-visible) & {
+		font-weight: var(--fw-semibold);
+	}
+
+	@mixin display var(--f-display-md), none, var(--lh-display), balance,
+		var(--fw-light);
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition: font-weight var(--duration-base) var(--ease-out-expo);
+	}
 }
 
 .arrow {

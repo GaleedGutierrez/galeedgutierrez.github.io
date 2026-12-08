@@ -93,7 +93,19 @@
 		@supports (animation-timeline: view()) and (animation-range: entry) {
 			animation: hero-split linear both;
 			animation-timeline: --hero;
-			animation-range: contain 4% contain 70%;
+			animation-range: contain 4% contain 75%;
+		}
+	}
+}
+
+/* Once the panel covers the hero, its copy of the name thins out. Only in
+   motion: in the static split it has to match the name it continues. */
+.overlay .name {
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) and (animation-range: entry) {
+			animation: hero-name-light linear both;
+			animation-timeline: --hero;
+			animation-range: contain 75% contain 95%;
 		}
 	}
 }
@@ -138,9 +150,26 @@
 	visibility: hidden;
 }
 
+/* The one keyframe set that runs past the static frame: the panel opens to
+   the split halfway through, then keeps going until it covers the hero, a
+   curtain that About picks up and fades to paper. */
 @keyframes hero-split {
-	from {
+	0% {
 		clip-path: inset(var(--split-start) 0 0 100%);
+	}
+
+	50% {
+		clip-path: inset(var(--split-start) 0 0 var(--split-inline));
+	}
+
+	100% {
+		clip-path: inset(0);
+	}
+}
+
+@keyframes hero-name-light {
+	to {
+		font-weight: var(--fw-light);
 	}
 }
 

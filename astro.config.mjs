@@ -74,11 +74,12 @@ export default defineConfig({
 				},
 			},
 			subsetFonts: {
-				// Hubot Sans only ever renders condensed, black for headings
-				// and semibold for the badge: dropping the rest of its width
-				// and weight axes cuts the file by about two thirds.
+				// Hubot Sans only ever renders condensed, from light (the
+				// contact address, the hero name once the panel covers it) to
+				// black: dropping the rest of its width and weight axes keeps
+				// the file small.
 				pinnedAxes: {
-					'hubot-sans': { wdth: 75, wght: { min: 600, max: 900 } },
+					'hubot-sans': { wdth: 75, wght: { min: 300, max: 900 } },
 				},
 			},
 			cspHeaders: {

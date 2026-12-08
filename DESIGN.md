@@ -73,13 +73,6 @@ typography:
     fontSize: "clamp(1rem, 0.9583rem + 0.1852vw, 1.125rem)"
     fontWeight: 400
     lineHeight: 1.55
-  label-badge:
-    fontFamily:
-      "Hubot Sans Variable, Arial Narrow, Roboto Condensed, sans-serif"
-    fontSize: "17px"
-    fontWeight: 600
-    letterSpacing: "0.04em"
-    fontVariation: "'wdth' 75"
 rounded:
   none: "0"
   pill: "999px"
@@ -121,11 +114,6 @@ components:
     padding:
       "clamp(6rem, 3.8333rem + 9.6296vw, 12.5rem) clamp(1rem, 0.6667rem +
       1.4815vw, 2rem)"
-  badge:
-    textColor: "{colors.ink}"
-    typography: "{typography.label-badge}"
-    rounded: "{rounded.circle}"
-    size: "clamp(7.5rem, 5.8333rem + 7.4074vw, 12.5rem)"
 ---
 
 # Design System: Galeed Gutierrez
@@ -135,10 +123,11 @@ components:
 **Creative North Star: "The Poster Wall"** The site is set like a wall of
 printed posters rather than an app. The name, the work and the services are
 compressed display type at architectural scale, in ink on paper, and the scroll
-performs the reveal: an ink panel with the portrait slides over the hero,
-paragraphs come up from grey to full ink, the technology band slides, the badge
-turns. Nothing moves on its own, and every animation ends on the composition a
-reader without motion already sees.
+performs the reveal: an ink panel with the portrait draws over the hero like a
+curtain and hands its ink to the next section, paragraphs come up from grey to
+full ink, the technology band slides, the service icons push one another past.
+Nothing moves on its own, and every animation but the curtain ends on the
+composition a reader without motion already sees.
 
 Density is low and the scale contrast is extreme: one-word headings reach 220px
 while body copy stays at reading size inside a 62ch measure. Structure comes
@@ -154,10 +143,12 @@ theme is paper on ink, with the same contrast floors in both.
 
 - Committed monochrome, ink and paper; color only from project screenshots.
 - Hubot Sans at width 75 and weight 900, uppercase, leading of 1, for every
-  heading; Mona Sans for statements and body.
+  heading; weight 300 only for the contact address and the curtain's name; Mona
+  Sans for statements and body.
 - Hairline rules (1px) as the only dividers; square crops; no shadows.
 - Inversion as the one surface change: the hero ink panel and the services band.
-- Scroll-linked motion only, with the static state as the final frame.
+- Scroll-linked motion only, with the static state as the final frame (the hero
+  curtain is the one exception).
 
 ## Colors
 
@@ -216,11 +207,12 @@ hand at two volumes.
 - **Display XL** (900, width 75, 72 to 220px, 1): the ghost work heading, the
   services heading, the contact close, the projects index heading and project
   page titles.
-- **Display LG** (900, width 75, 56 to 136px, 1): the about heading, service
-  titles, case headings, technology names, the next-project link.
-- **Display MD** (900, width 75, 36 to 72px, 1): project tile titles, the "all
-  projects" link (leading 1.25, for its underline), the email address in the
-  contact block (mixed case).
+- **Display LG** (900, width 75, 56 to 136px, 1): the about heading, case
+  headings, technology names, the next-project link.
+- **Display MD** (900, width 75, 36 to 72px, 1): service titles, project tile
+  titles, the "all projects" link (leading 1.25, for its underline), the email
+  address in the contact block (mixed case, at weight 300 that rises to 600 on
+  hover and focus).
 - **Display SM** (900, width 75, 28 to 44px, 1): subheads on project pages and
   rows of the projects index.
 - **Statement** (500, 26 to 48px, 1.12, -0.02em): hero and about statements,
@@ -228,18 +220,18 @@ hand at two volumes.
 - **Body LG** (400, 18 to 24px, 1.55): navigation, paragraphs, service
   descriptions, fact values. Pretty wrap, 62ch measure.
 - **Body** (400, 16 to 18px, 1.55): base text, metadata, footer.
-- **Badge Label** (600, width 75, uppercase, 0.04em): the circular text of the
-  badge only.
 
 ### Named Rules
 
 **The Compressed Shout Rule.** Every heading uses the display mixin: Hubot Sans,
-width 75, weight 900, uppercase, leading 1, balanced wrap. Accents rise 0.91em
-and the tilde of Ñ 0.94em, so only a line that never wraps (the hero name, 0.8)
-goes tighter, and an underlined display link (1.25) looser: its rule drops 0.2em
-below the baseline and keeps 0.1em of air above the next line. Overrides go in
-as mixin parameters (size, case, leading, wrap), never as declarations after the
-call. The email address is the one mixed-case display line.
+width 75, weight 900, uppercase, leading 1, balanced wrap; a lighter weight
+(300) only for the contact address and the curtain's copy of the name. Accents
+rise 0.91em and the tilde of Ñ 0.94em, so only a line that never wraps (the hero
+name, 0.8) goes tighter, and an underlined display link (1.25) looser: its rule
+drops 0.2em below the baseline and keeps 0.1em of air above the next line.
+Overrides go in as mixin parameters (size, case, leading, wrap, weight), never
+as declarations after the call. The email address is the one mixed-case display
+line.
 
 **The OS Text Size Rule.** The root font size is never set; every size is a
 fluid clamp in rem between 360px and 1440px viewports, so the page follows the
@@ -287,11 +279,10 @@ that needs to stand forward inverts or overlaps; nothing lifts on a shadow.
 
 Images and sections are square-cornered: project tiles and index thumbnails show
 the screenshot at its own 16:9, anchored to the top. Curvature is reserved for
-three small, deliberate forms: circles (the avatar, the theme toggle, the badge)
-and the pill outline of project links. Dividers are 1px hairlines (`--rule`),
-soft between list rows and full ink under actions and above fact columns. Arrows
-and service icons are drawn SVG strokes (1.25 to 1.5 width) that scale with
-their text.
+two small, deliberate forms: circles (the avatar, the theme toggle) and the pill
+outline of project links. Dividers are 1px hairlines (`--rule`), soft between
+list rows and full ink under actions and above fact columns. Arrows and service
+icons are drawn SVG strokes (1.25 to 1.5 width) that scale with their text.
 
 ### Named Rules
 
@@ -307,9 +298,10 @@ marks are round, and they are fully round. No intermediate radius exists.
   to paper over 160ms on the expo ease-out.
 - **Theme toggle:** a 48px circle with a full-ink hairline and a drawn sun/moon
   icon; same ink fill on hover. Hidden until the head script has set the theme.
-- **Email line** (contact): the address in Display MD on a full-width row ruled
-  underneath in full ink, with a large drawn arrow that steps up and right on
-  hover.
+- **Email line** (contact): the address in Display MD at weight 300 on a
+  full-width row ruled underneath in full ink, with a large drawn arrow. On
+  hover and focus the address thickens to 600 over 320ms while the arrow steps
+  up and right.
 - **Focus:** a 2px ink outline offset 3px everywhere; tiles offset by `xs`.
 
 ### Navigation
@@ -342,27 +334,30 @@ marks are round, and they are fully round. No intermediate radius exists.
 ### Hero Ink Panel (signature)
 
 - A decorative, inert copy of the hero layer in the inverse colors with the
-  grayscale portrait, clipped open by the scroll from the right edge to the
-  right half (wide screens) or the lower 42% (phones). The name inverts where
-  the panel covers it. The static and reduced-motion state is the open split.
+  grayscale portrait, clipped open by the scroll from the right edge. Halfway
+  through it reaches the split (the right half on wide screens, the lower 42% on
+  phones), where the name inverts where the panel covers it; then it keeps going
+  like a curtain until it covers the whole hero, and its copy of the name thins
+  from 900 to 300. About rises on the same ink and fades to paper over half a
+  screen once the hero has left, so there is no edge between them. The static
+  and reduced-motion state is the open split, with About on paper.
 
 ### Services Band (signature)
 
 - A full-width inverse band. Each service is a ruled row with a drawn icon, a
-  Display LG title and a Body LG description; the icon and title come up from
+  Display MD title and a Body LG description; the icon and title come up from
   inverse-muted to full ink as the row reaches mid-screen.
+- Wide screens with scroll-driven motion: a 5fr / 7fr split. Each service takes
+  70% of the screen on the right; on the left a column of large icons (120 to
+  240px, 1 stroke) moves against the scroll at the same speed, in reverse order,
+  so each icon pushes the previous one out and reaches mid-screen with its own
+  service. Otherwise each row keeps its own small icon.
 
 ### Technology Band
 
 - Technology names in Display LG separated by middle dots between two full-ink
   rules. Static: the names wrap. With scroll-driven animation: one line that
   slides half its length while the band crosses the viewport.
-
-### Badge
-
-- A 120 to 200px circle of uppercase text ("Disponible para proyectos freelance
-  · Jujuy, Argentina ·") linking to the contact section. It turns two full
-  rotations across the whole page scroll, never on its own.
 
 ### Motion Grammar
 
@@ -378,6 +373,8 @@ marks are round, and they are fully round. No intermediate radius exists.
 **The Final-Frame Rule.** The page without animation is the finished
 composition. An animation may only start from a muted, clipped or offset state
 and resolve to the static one; nothing autoplays and nothing loops on a clock.
+The hero curtain is the one exception: it passes through the static split and
+goes on to cover the hero, because About picks up its ink.
 
 ## Do's and Don'ts
 

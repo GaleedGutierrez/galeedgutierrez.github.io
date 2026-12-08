@@ -1,0 +1,169 @@
+import { expect, type Page, test } from '@playwright/test';
+
+import { es } from '../../src/i18n/es';
+
+/**
+ * Scrolls instantly and waits for the scroll-driven animations to catch up.
+ * @param page - The page.
+ * @param top - The scroll offset, in CSS pixels.
+ */
+async function scrollTo(page: Page, top: number): Promise<void> {
+	await page.evaluate(async (y) => {
+		window.scrollTo({ top: y, behavior: 'instant' });
+		await new Promise(requestAnimationFrame);
+		await new Promise(requestAnimationFrame);
+	}, top);
+}
+
+/**
+ * The scroll offset of the hero stage's last pinned frame.
+ * @param page - The page.
+ * @returns The offset, in CSS pixels.
+ */
+async function heroEnd(page: Page): Promise<number> {
+	return page.locator('#hero-name').evaluate((name) => {
+		const hero = name.closest('section');
+		const bottom = (hero?.getBoundingClientRect().bottom ?? 0) + scrollY;
+
+		return bottom - innerHeight - 1;
+	});
+}
+
+/**
+ * A background as one painted sRGB pixel, so colors that compute in different
+ * spaces (an animated oklab against a token's oklch) compare equal.
+ * @param page - The page.
+ * @param source - A selector whose background to read, or a CSS color.
+ * @returns The pixel's RGBA channels, comma-separated.
+ */
+async function painted(page: Page, source: string): Promise<string> {
+	return page.evaluate((value) => {
+		const probe = document.createElement('div');
+
+		probe.style.backgroundColor = value.startsWith('#')
+			? getComputedStyle(document.querySelector(value) ?? probe)
+					.backgroundColor
+			: value;
+		document.body.append(probe);
+
+		const canvas = document.createElement('canvas').getContext('2d');
+
+		if (canvas !== null) {
+			canvas.fillStyle = getComputedStyle(probe).backgroundColor;
+			canvas.fillRect(0, 0, 1, 1);
+		}
+
+		probe.remove();
+
+		return canvas?.getImageData(0, 0, 1, 1).data.join(',') ?? '';
+	}, source);
+}
+
+/**
+ * Opens the home at a wide viewport, where the whole choreography runs.
+ * @param page - The page.
+ */
+async function openWide(page: Page): Promise<void> {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+	await page.evaluate(async () => document.fonts.ready);
+}
+
+test('the ink panel covers the whole hero and the name thins out', async ({
+	page,
+}) => {
+	await openWide(page);
+	await scrollTo(page, await heroEnd(page));
+
+	const panel = page.locator('section:has(#hero-name) [inert]');
+	// Every inset is zero, however the browser spells it.
+	const insets = await panel.evaluate((element) =>
+		getComputedStyle(element)
+			.clipPath.matchAll(/[\d.]+/gv)
+			.map(Number)
+			.toArray(),
+	);
+
+	expect(insets.every((inset) => inset === 0)).toBe(true);
+	expect(
+		await panel
+			.locator('p')
+			.first()
+			.evaluate((name) => getComputedStyle(name).fontWeight),
+	).toBe('300');
+});
+
+test('about picks up the ink and fades to paper', async ({ page }) => {
+	await openWide(page);
+
+	const about = page.locator('#sobre-mi');
+
+	await scrollTo(page, await heroEnd(page));
+
+	expect(await painted(page, '#sobre-mi')).toBe(
+		await painted(page, 'var(--color-inverse-bg)'),
+	);
+
+	await scrollTo(
+		page,
+		await about.evaluate(
+			(section) =>
+				section.getBoundingClientRect().top + scrollY + innerHeight,
+		),
+	);
+
+	expect(await painted(page, '#sobre-mi')).toBe(
+		await painted(page, 'var(--color-bg)'),
+	);
+});
+
+for (const [index, { title }] of es.services.items.entries()) {
+	test(`the ${title} icon meets its service at mid-screen`, async ({
+		page,
+	}) => {
+		await openWide(page);
+
+		const row = page.locator('#servicios li').nth(index);
+
+		await scrollTo(
+			page,
+			await row.evaluate((element) => {
+				const box = element.getBoundingClientRect();
+
+				return box.top + scrollY + box.height / 2 - innerHeight / 2;
+			}),
+		);
+
+		const offset = await page
+			.locator(`#servicios [data-icon-for="${String(index)}"]`)
+			.evaluate((icon) => {
+				const box = icon.getBoundingClientRect();
+
+				return box.top + box.height / 2 - innerHeight / 2;
+			});
+
+		expect(Math.abs(offset)).toBeLessThan(24);
+	});
+}
+
+test('the hero has no rotating badge', async ({ page }) => {
+	await page.goto('/');
+
+	await expect(page.locator('section:has(#hero-name) textPath')).toHaveCount(
+		0,
+	);
+});
+
+test('the contact address thickens on hover', async ({ page }) => {
+	await openWide(page);
+
+	const address = page.locator('#contacto a[href^="mailto:"] > span');
+	const weight = async (): Promise<string> =>
+		address.evaluate((element) => getComputedStyle(element).fontWeight);
+
+	expect(await weight()).toBe('300');
+
+	await address.hover();
+
+	await expect.poll(weight).toBe('600');
+});

@@ -2,9 +2,21 @@
 	display: grid;
 	gap: var(--space-l);
 	padding: var(--space-2xl) var(--gutter) var(--space-xl);
+	background-color: var(--color-bg);
 
 	@media (width >= 64em) {
 		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
+
+	/* In motion the hero ends under the ink panel, so About rises on the ink
+	   and only fades to paper once the hero has left (its top at the top of
+	   the screen), over half a screen of scroll: no edge between the two. */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) and (animation-range: entry) {
+			animation: about-ink linear both;
+			animation-timeline: view();
+			animation-range: contain 0% contain 50svh;
+		}
 	}
 }
 
@@ -72,4 +84,11 @@
 
 .years {
 	white-space: nowrap;
+}
+
+@keyframes about-ink {
+	from {
+		background-color: var(--color-inverse-bg);
+		color: var(--color-inverse-fg);
+	}
 }
