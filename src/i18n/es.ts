@@ -32,15 +32,15 @@ export const es = {
 	},
 	hero: {
 		name: 'Galeed',
-		statement:
-			'Construyo sitios y aplicaciones web que cargan rápido y se pueden usar sin mouse.',
+		statement: 'Hago webs que se pueden leer sin entrecerrar los ojos.',
 	},
 	about: {
 		heading: 'Sobre mí',
-		lead: 'Soy Galeed Gutierrez, desarrollador frontend en Jujuy, Argentina.',
+		lead: 'Soy Galeed Gutierrez, frontend developer.',
 		body: [
-			'Empiezo cada proyecto con HTML semántico, CSS y TypeScript, y sumo React o Astro cuando la interfaz lo necesita.',
-			'Me importa que lo que entrego cargue rápido y se pueda usar con teclado y lector de pantalla. Construí este sitio desde cero con ese criterio, y cada cambio pasa por pruebas automáticas de accesibilidad y rendimiento antes de publicarse.',
+			'Empecé de chico, apretando F12 sin querer. Curioseando en el inspector cambié un texto de Wikipedia y puse mi nombre. Me sentí un hacker hasta que recargué la página y volvió todo a la normalidad. Me quedé con las ganas de entender cómo funcionaba eso por detrás.',
+			'Tengo astigmatismo y miopía, y aun con lentes hay webs que me cuesta leer: letras chicas, poco contraste, páginas que no te dejan hacer zoom. A mi viejo le pasa lo mismo. Por eso lo primero que reviso en cualquier proyecto es que se pueda leer, agrandar y usar con teclado.',
+			'Trabajo con TypeScript, React y Astro. Este sitio lo hice desde cero, y cada cambio pasa por pruebas automáticas de accesibilidad y rendimiento antes de publicarse.',
 		],
 		studiesHeading: 'Formación',
 		inProgress: 'En curso',
@@ -56,17 +56,17 @@ export const es = {
 		freelance: {
 			label: 'Freelance',
 			lang: undefined,
-			intro: 'Trabajo para clientes, contado como caso: qué necesitaban, qué construí y qué aprendí.',
+			intro: 'Proyectos para clientes. En cada uno cuento qué necesitaban y cómo lo resolví.',
 		},
 		'open-source': {
 			label: 'Open source',
 			lang: 'en',
-			intro: 'Aportes a proyectos de otras personas, revisados y aceptados por quienes los mantienen.',
+			intro: 'Mejoras que propuse a proyectos open source. En cada una cuento qué necesitaba el proyecto y cómo lo resolví.',
 		},
 		personal: {
 			label: 'Laboratorio',
 			lang: undefined,
-			intro: 'Lo que construí para aprender, en cursos de Platzi, Alura y Codely y en la facultad.',
+			intro: 'Lo que construí para aprender en cursos y en la facultad.',
 		},
 	},
 	stack: {
@@ -78,28 +78,28 @@ export const es = {
 			{
 				title: 'Sitios y landing pages',
 				description:
-					'Sitios de contenido y páginas de producto en Astro, o en HTML y CSS cuando no hace falta más. Cargan rápido también con datos móviles.',
+					'Sitios de contenido y páginas de producto pensados para que abran rápido también con datos móviles.',
 			},
 			{
 				title: 'Aplicaciones web',
 				description:
-					'Paneles, formularios y herramientas en React y TypeScript. Si hace falta un servidor, lo sumo con Node y Express, como en el YouTube Downloader que construí para un cliente.',
+					'Paneles, formularios y herramientas. Para un DJ armé una app que guarda el historial de descargas y le pone nombre a cada archivo sola.',
 			},
 			{
 				title: 'Diseño a código',
 				description:
-					'Paso tu diseño de Figma a código que respeta cada espaciado y tipografía, del celular al escritorio.',
+					'Me pasás el Figma y lo llevo a código, incluidos los tamaños de pantalla que el diseño no muestra.',
 			},
 			{
 				title: 'Performance y accesibilidad',
 				description:
-					'Reviso tu sitio actual, te entrego la lista de problemas de velocidad, accesibilidad (WCAG) y SEO técnico, y los corrijo, como hice con la carga de fuentes en la web de La Velada del Año, un cambio que aceptó midudev.',
+					'Reviso tu sitio y te paso la lista de lo que lo hace lento, difícil de leer o difícil de encontrar en Google. Después lo corrijo. Mi primer aporte open source fue en la web de La Velada del Año: arreglé el salto de fuentes al cargar la página y midudev lo aceptó.',
 			},
 		],
 	},
 	contact: {
 		heading: 'Hablemos',
-		lead: 'Escribime con lo que necesitás construir o con tu búsqueda de frontend. Respondo en menos de 48 horas hábiles, desde Jujuy, Argentina (UTC−3).',
+		lead: 'Si tenés algo para construir, contame qué es. Si buscás frontend para tu equipo, también. Respondo en menos de 48 horas hábiles.',
 	},
 	footer: {
 		credit: 'Diseño y desarrollo de Galeed Gutierrez.',
@@ -107,7 +107,7 @@ export const es = {
 	},
 	projects: {
 		heading: 'Proyectos',
-		intro: 'Lo que hice para clientes, lo que aporté a proyectos abiertos y lo que construí para aprender.',
+		intro: 'Todo lo que hice, desde trabajos para clientes hasta ejercicios que me ayudaron a formarme.',
 		archiveHeading: 'Archivo',
 		viewProject: 'Ver proyecto',
 	},
