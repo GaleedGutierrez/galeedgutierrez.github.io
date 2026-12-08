@@ -217,12 +217,14 @@ for (const section of ['#sobre-mi', '#servicios'] as const) {
 				node = node.parentElement;
 			}
 
-			return [
+			return {
 				background,
-				getComputedStyle(element, '::selection').backgroundColor,
-			];
+				selection: getComputedStyle(element, '::selection')
+					.backgroundColor,
+			};
 		});
-		const [ground, highlight] = colors.map((color) => lightness(color));
+		const ground = lightness(colors.background);
+		const highlight = lightness(colors.selection);
 
 		expect(Math.abs(ground - highlight)).toBeGreaterThan(0.2);
 	});
