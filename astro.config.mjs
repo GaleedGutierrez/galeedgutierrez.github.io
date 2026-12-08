@@ -2,7 +2,6 @@
 import partytown from '@astrojs/partytown';
 import sitemap from '@astrojs/sitemap';
 import { optimize } from '@galeedgutierrez/frontend-config/astro';
-import { getLastModified } from '@galeedgutierrez/frontend-config/git';
 import { defineConfig } from 'astro/config';
 import icon from 'astro-icon';
 import Sonda from 'sonda/astro';
@@ -51,8 +50,8 @@ export default defineConfig({
 		},
 	},
 	integrations: [
-		// Last content commit, not the build time.
-		sitemap({ lastmod: getLastModified() }),
+		// No lastmod: one date for every page tells search engines nothing.
+		sitemap(),
 		icon(),
 		// Bundle report, only with ENABLE_SOURCEMAP=true (it reads the maps).
 		process.env.ENABLE_SOURCEMAP === 'true' &&
