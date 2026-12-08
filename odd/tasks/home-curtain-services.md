@@ -11,12 +11,14 @@ Branch: `feature/home-curtain-services` (from `origin/main`, own worktree). Deli
 - S5 Audit follow-through: "continua con todo y si tenes algo para que yo apruebe, evelualo con uno de los jueses o algun agente". The remaining critique items: work wall in color (grey only as a scroll entrance), a sticky header that hides on scroll down and returns on scroll up, the education row break, the mobile ghost heading sliver. Decisions for approval go through a judge agent.
 - S6 Section breathing room: "Me parece que hace falta más espacios para que se puedan apreciar bien las tranciciones entre secciones y nos se pierdan. Por ejemplo en la sección about me, se pierde muy rapido al hacer scroll y no da la oprtunidad de leer."
 - S7 Dark mode: "Bien, ahora veo que en modo oscuro no se cambia de color en ninguna parte"
+- S8 Night dark mode: "Tene en cuenta que modo oscuro, más allá de ser colores invertidos, es para que sea calido a la vista durante la noche. veo que tenemos mucho blanco y contradice un poco el modo oscuro." Chosen option: "Sin blanco (Recommended)": in dark mode the curtain, About's start and the services band use a raised dark grey instead of paper.
 - S4 Email: "tambien el correo tiene un font-weight fino y cuando se hace hover se ensancha." The contact address rests at a light weight and grows heavier on hover and focus.
 
 ## Tasks
 
 | ID | Specs | Route | Status | Evidence |
 | --- | --- | --- | --- | --- |
+| T5 | S8 | inline | done | RED: dark theme surfaces painted up to 244 (paper), expected < 64; GREEN: homeMotion 20 passed; heroPortrait needed the night photo darkened (1.10:1 → 5.05:1) |
 | T4 | S7 | inline | done | RED: after the toggle, About at the hero end painted 12,12,14 (light-theme ink), expected the dark inverse 244,244,241; GREEN: homeMotion 18 passed; verify exit 0; full e2e 140 passed |
 | T3 | S6 | inline | done | RED: last education row on screen painted 120,120,120 (mid-fade), expected ink 12,12,14; GREEN: homeMotion 16 passed |
 | T2 | S5 | inline + jd-judge-a (decisions) | done | RED: 5 of `homePolish.spec.ts` failing on T1; GREEN: 22 passed (desktop + mobile); `npm run verify` exit 0 (119 unit); full e2e 136 passed |
@@ -41,3 +43,5 @@ Branch: `feature/home-curtain-services` (from `origin/main`, own worktree). Deli
 - L15: cause: the About fade started as About's top reached the screen's top, so the ground changed under the statement while it was read. Fix: About is read on ink; in motion it gets an ink margin of `50svh + xl` and fades over `exit -50svh` to `exit 0%`, before Proyectos shows. A 75svh margin was tried and left almost a screen of empty paper after the fade.
 - L16 (2026-12-08): "Bien, ahora veo que en modo oscuro no se cambia de color en ninguna parte"
 - L17: cause: with the theme switched on the page, Chromium kept the light-dark() values resolved when About's keyframes started, so in dark mode About stayed ink on an ink page and the fade went ink to ink. A reload fixed it, and the static inverse panels (hero, services) were not affected. Fix: register the four `--color-inverse-*` tokens with `@property` as `<color>`, so they compute to resolved colors and the running animation follows the theme. With the OS theme (no toggle), dark mode already mirrored the light one: paper curtain, About fades from paper to ink.
+- L18 (2026-12-08): "Tene en cuenta que modo oscuro, más allá de ser colores invertidos, es para que sea calido a la vista durante la noche. veo que tenemos mucho blanco y contradice un poco el modo oscuro. creo que deberíamos girar a que todo empice y sea oscuro y luego con el escroll que se vuelva blanco (ya que se supone que ya no se va a ver)."
+- L19: asked one question (sin blanco / blanco solo al salir / espejo); answer: "Sin blanco (Recommended)". Dark inverse tokens: bg `ink-800`, fg `paper`, muted `paper-300` (about 8.7:1 on ink-800), dim `ink-600`. The curtain portrait had a light filter for ink text on paper; at night it is now `grayscale(1) brightness(0.42) contrast(1.15)`, so paper text clears 4.5:1 over its lightest pixel.

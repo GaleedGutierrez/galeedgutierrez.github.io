@@ -23,7 +23,7 @@ const contrast = (a: number, b: number): number =>
 /**
  * Runs a gray value through a computed `filter`'s contrast and brightness
  * steps, in order, clamping like the browser does.
- * @param filter - The computed filter, e.g. `grayscale(1) contrast(0.4)`.
+ * @param filter - The computed filter, e.g. `grayscale(1) brightness(0.42)`.
  * @param gray - The input gray, 0–1.
  * @returns The output gray, 0–1.
  */

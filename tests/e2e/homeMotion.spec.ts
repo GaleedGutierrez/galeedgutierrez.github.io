@@ -144,6 +144,35 @@ test('about follows a theme switched on the page', async ({ page }) => {
 	);
 });
 
+test('the dark theme keeps the inverse surfaces dark', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'dark' });
+	await openWide(page);
+	await scrollTo(page, await heroEnd(page));
+
+	// No paper at night: the curtain, About's start and the services band
+	// stay a raised dark, every channel well under mid-grey.
+	const surfaces = await Promise.all(
+		['section:has(#hero-name) [inert]', '#sobre-mi', '#servicios'].map(
+			async (selector) =>
+				page
+					.locator(selector)
+					.first()
+					.evaluate(
+						(element) => getComputedStyle(element).backgroundColor,
+					),
+		),
+	);
+	const channels = await Promise.all(
+		surfaces.map(async (color) => painted(page, color)),
+	);
+
+	const brightest = Math.max(
+		...channels.flatMap((rgba) => rgba.split(',').slice(0, 3).map(Number)),
+	);
+
+	expect(brightest).toBeLessThan(64);
+});
+
 for (const [index, { title }] of es.services.items.entries()) {
 	test(`the ${title} icon meets its service at mid-screen`, async ({
 		page,

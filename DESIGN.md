@@ -135,9 +135,11 @@ from hairline rules, square image crops and whole-band inversion, never from
 cards, shadows or tinted surfaces. Color belongs to the work alone: project
 screenshots are the only chromatic pixels on the page.
 
-The two themes are exact inverses. Every color is a `light-dark()` application
-over one ink and paper scale, so the light theme is ink on paper and the dark
-theme is paper on ink, with the same contrast floors in both.
+The page grounds are inverses. Every color is a `light-dark()` application over
+one ink and paper scale, so the light theme is ink on paper and the dark theme
+is paper on ink, with the same contrast floors in both. The inverse surfaces are
+the exception: the dark theme is for night reading, so where the light theme
+inverts to ink, it lifts to a raised dark instead of flashing paper.
 
 **Key Characteristics:**
 
@@ -146,7 +148,8 @@ theme is paper on ink, with the same contrast floors in both.
   heading; weight 300 only for the contact address and the curtain's name; Mona
   Sans for statements and body.
 - Hairline rules (1px) as the only dividers; square crops; no shadows.
-- Inversion as the one surface change: the hero ink panel and the services band.
+- Inversion as the one surface change: the hero ink panel and the services band
+  (a raised dark in the dark theme, never paper).
 - Scroll-linked motion only, with the static state as the final frame (the hero
   curtain is the one exception).
 
@@ -175,9 +178,12 @@ palette.
 - **Fog Rule** (`paper-200`, light) and **Soot Rule** (`ink-800`, dark): soft
   hairlines between list rows and above the footer (`--color-rule`).
 - **Inverse set**: `--color-inverse-bg`, `--color-inverse-fg`,
-  `--color-inverse-muted` and `--color-inverse-dim` mirror the base roles for
-  the ink panel and the services band; `ink-800` / `paper-300` draw the rules
-  inside the band.
+  `--color-inverse-muted` and `--color-inverse-dim` for the hero curtain,
+  About's start and the services band. Light theme: paper on ink, Ash muted,
+  Soot rules. Dark theme: paper on Soot (`ink-800`), never on paper, with Pale
+  Rule (`paper-300`) for muted text (7:1) and Graphite rules. The four are
+  registered as `<color>` so a theme switched on the page reaches running scroll
+  animations.
 
 ### Named Rules
 

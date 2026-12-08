@@ -51,11 +51,14 @@
 	--color-rule: light-dark(var(--paper-200), var(--ink-800));
 	--color-rule-strong: var(--color-fg);
 
-	/* The inverse panel: the hero's portrait panel, the services band. */
-	--color-inverse-bg: light-dark(var(--ink), var(--paper));
-	--color-inverse-fg: light-dark(var(--paper), var(--ink));
-	--color-inverse-muted: light-dark(var(--ink-400), var(--ink-600));
-	--color-inverse-dim: light-dark(var(--ink-800), var(--paper-300));
+	/* The inverse panel: the hero's curtain, About's start, the services band.
+	   Ink in the light theme; in the dark theme a raised dark instead of
+	   paper, so the night page never flashes white. Muted text keeps 7:1 on
+	   both grounds. */
+	--color-inverse-bg: light-dark(var(--ink), var(--ink-800));
+	--color-inverse-fg: var(--paper);
+	--color-inverse-muted: light-dark(var(--ink-400), var(--paper-300));
+	--color-inverse-dim: light-dark(var(--ink-800), var(--ink-600));
 
 	color-scheme: light dark;
 }
