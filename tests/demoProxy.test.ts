@@ -96,6 +96,27 @@ describe('demo proxy', () => {
 		expect(response.headers.get('location')).toBe(`${SITE}/Brand/`);
 	});
 
+	it('leaves a redirect to a look-alike host untouched', async () => {
+		const elsewhere = `${PAGES}.example.com/Brand/`;
+
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(
+				answer(undefined, {
+					status: 301,
+					headers: { location: elsewhere },
+				}),
+			),
+		);
+
+		const response = await worker.fetch(
+			new Request(`${SITE}/Brand`),
+			bindings,
+		);
+
+		expect(response.headers.get('location')).toBe(elsewhere);
+	});
+
 	it('answers 405 to any method but GET and HEAD', async () => {
 		const upstream = vi.fn(answer('demo', { status: 200 }));
 

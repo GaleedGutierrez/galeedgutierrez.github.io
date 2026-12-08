@@ -48,11 +48,17 @@ export default {
 		const response = new Response(upstream.body, upstream);
 		const location = response.headers.get('location');
 
-		if (location?.startsWith(PAGES_ORIGIN)) {
-			response.headers.set(
-				'location',
-				url.origin + location.slice(PAGES_ORIGIN.length),
-			);
+		// Compares parsed origins, not strings: a prefix check would also
+		// rewrite a host such as galeedgutierrez.github.io.example.com.
+		if (location) {
+			const target = new URL(location, PAGES_ORIGIN);
+
+			if (target.origin === PAGES_ORIGIN) {
+				response.headers.set(
+					'location',
+					url.origin + target.pathname + target.search + target.hash,
+				);
+			}
 		}
 
 		return response;
