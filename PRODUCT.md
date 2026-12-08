@@ -80,7 +80,9 @@ told as a case (problem, solution, results, lessons) instead of a thumbnail.
 - `@galeedgutierrez/shared-assets`: personal, freelance and open-source projects
   with screenshots; education; certificates with diplomas; the technology
   catalog with icons; photos in `assets/images/me`; favicons.
-- No testimonials, client quotes, metrics or press exist. Do not invent them.
+- One client testimonial: Enrique (DJ, Enrique Producciones) on the YouTube
+  Downloader case, quoted word for word with his permission. No other
+  testimonials, client quotes, metrics or press exist. Do not invent them.
 
 ## Product Principles
 

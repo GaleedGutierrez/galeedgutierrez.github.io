@@ -137,6 +137,28 @@
 	}
 }
 
+/* The client's words, set like the case's statements, with the name under
+   them in the muted body face. */
+.testimonials {
+	display: grid;
+	gap: var(--space-l);
+}
+
+.testimonial {
+	display: grid;
+	gap: var(--space-s);
+}
+
+.quote {
+	@mixin statement;
+}
+
+.cite {
+	color: var(--color-fg-muted);
+
+	@mixin body;
+}
+
 /* A freelance case ends on the offer before the next project. */
 .contact {
 	display: flex;

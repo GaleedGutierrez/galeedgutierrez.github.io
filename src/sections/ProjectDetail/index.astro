@@ -35,6 +35,7 @@ const caseSections = [
 	{ heading: t.project.results, items: project.case?.results ?? [] },
 	{ heading: t.project.lessons, items: project.case?.lessons ?? [] },
 ].filter((section) => section.items.length > 0);
+const testimonials = project.testimonials ?? [];
 const links = [
 	{ href: project.liveUrl, label: t.project.liveSite },
 	...(project.pullRequests ?? []).map(({ number, url }) => ({
@@ -163,6 +164,29 @@ const { src: imageUrl } = await getImage({
 				</ul>
 			</section>
 		))}
+		{testimonials.length > 0 && (
+			<section class={styles.case}>
+				<h2 class={styles['case-heading']}>
+					{testimonials.length > 1
+						? t.project.testimonials
+						: t.project.testimonial}
+				</h2>
+				<div class={styles.testimonials}>
+					{testimonials.map(({ author, role, text }) => (
+						<figure class={styles.testimonial}>
+							<blockquote>
+								<p class:list={[styles.quote, 'scroll-lit']}>
+									{`${t.project.quoteOpen}${text}${t.project.quoteClose}`}
+								</p>
+							</blockquote>
+							<figcaption class={styles.cite}>
+								{author}, {role}
+							</figcaption>
+						</figure>
+					))}
+				</div>
+			</section>
+		)}
 		{project.kind === 'freelance' && (
 			<a
 				class={styles.contact}

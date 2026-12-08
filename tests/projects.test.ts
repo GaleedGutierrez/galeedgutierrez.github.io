@@ -94,6 +94,22 @@ describe('getProjects', () => {
 		}
 	});
 
+	it("carries a freelance client's testimonials, word for word", () => {
+		for (const source of freelanceProjects) {
+			const entry = projects.find(
+				(project) =>
+					project.kind === 'freelance' && project.id === source.id,
+			);
+
+			expect(entry).toBeDefined();
+			expect(entry?.testimonials).toStrictEqual(source.testimonials);
+		}
+
+		expect(
+			projects.some((project) => (project.testimonials ?? []).length > 0),
+		).toBe(true);
+	});
+
 	it('routes open-source projects under /blog/open-source-projects/', () => {
 		const openSource = projects.filter(
 			(project) => project.kind === 'open-source',
