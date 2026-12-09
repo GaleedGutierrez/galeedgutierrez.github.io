@@ -421,6 +421,40 @@ test.describe('with a mouse', () => {
 		await page.locator('header a').first().hover();
 		await expect(cursor).toHaveAttribute('data-active');
 	});
+
+	test('over a project the ring grows and shows an arrow', async ({
+		page,
+	}) => {
+		await openWide(page);
+
+		const cursor = page.locator('[data-cursor]');
+		const arrow = cursor.locator('svg');
+		const look = async (): Promise<string> =>
+			arrow.evaluate((element) => getComputedStyle(element).opacity);
+		const tile = page.locator('#proyectos a').first();
+
+		await tile.scrollIntoViewIfNeeded();
+		await page.mouse.move(10, 10);
+		await expect(cursor).not.toHaveAttribute('data-arrow');
+		expect(await look()).toBe('0');
+
+		await tile.hover();
+		await expect(cursor).toHaveAttribute('data-arrow');
+		await expect.poll(look).toBe('1');
+
+		// Larger than over a plain link.
+		const ring = Number(
+			await cursor
+				.locator('[data-cursor-ring]')
+				.evaluate((element) => getComputedStyle(element).scale),
+		);
+
+		expect(ring).toBeGreaterThan(1.6);
+
+		await page.locator('header a').first().hover();
+		await expect(cursor).not.toHaveAttribute('data-arrow');
+		await expect.poll(look).toBe('0');
+	});
 });
 
 test.describe('on a touch screen', () => {

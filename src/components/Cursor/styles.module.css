@@ -40,19 +40,54 @@
 	block-size: 0.5rem;
 	inline-size: 0.5rem;
 	background-color: var(--color-cursor-dot);
+	transition: opacity var(--duration-fast) var(--ease-out-expo);
+
+	/* The arrow takes the middle over a project. */
+	.cursor[data-arrow] & {
+		opacity: 0;
+	}
 }
 
 .ring {
 	inset-block-start: -1.375rem;
 	inset-inline-start: -1.375rem;
+	display: grid;
+	place-items: center;
 	block-size: 2.75rem;
 	inline-size: 2.75rem;
 	border: var(--rule) solid var(--color-cursor);
-	transition: scale var(--duration-fast) ease;
+	transition:
+		scale var(--duration-fast) ease,
+		background-color var(--duration-fast) ease;
 
 	/* Over a link or a control the ring swells, so the target reads as
 	   clickable before the click. */
 	.cursor[data-active] & {
 		scale: 1.6;
+	}
+
+	/* Over a project it grows into a disc that carries an arrow: the tile
+	   opens its project. Paper, so the arrow reads over any screenshot. */
+	.cursor[data-arrow] & {
+		background-color: color-mix(in oklab, var(--color-bg) 85%, transparent);
+		scale: 2.2;
+	}
+}
+
+/* Scaled with the ring, so it ends near 2rem across. */
+.arrow {
+	block-size: 0.9rem;
+	inline-size: 0.9rem;
+	color: var(--color-fg);
+	transition:
+		opacity var(--duration-fast) var(--ease-out-expo),
+		scale var(--duration-fast) var(--ease-out-expo);
+	scale: 0.5;
+	opacity: 0;
+	stroke-width: 1.5;
+
+	.cursor[data-arrow] & {
+		scale: 1;
+		opacity: 1;
 	}
 }
