@@ -219,15 +219,31 @@ for (const width of PHONES) {
 			await page.goto(path);
 			await page.evaluate(async () => document.fonts.ready);
 
-			const small = await page.locator('main a').evaluateAll((links) =>
-				links
-					.filter((link) => {
-						const box = link.getBoundingClientRect();
+			// A link is measured at rest: tipped back mid-entrance, the hero
+			// address is a sliver for a moment.
+			const small = await page
+				.locator('main a')
+				.evaluateAll(async (links) => {
+					await Promise.all(
+						links.flatMap((link) =>
+							link
+								.getAnimations()
+								.filter(
+									({ timeline }) =>
+										timeline === document.timeline,
+								)
+								.map(async ({ finished }) => finished),
+						),
+					);
 
-						return box.width < 24 || box.height < 24;
-					})
-					.map((link) => link.textContent.trim()),
-			);
+					return links
+						.filter((link) => {
+							const box = link.getBoundingClientRect();
+
+							return box.width < 24 || box.height < 24;
+						})
+						.map((link) => link.textContent.trim());
+				});
 
 			expect(small).toStrictEqual([]);
 		});

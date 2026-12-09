@@ -24,6 +24,17 @@ const collisions = async (page: Page): Promise<string[]> =>
 		}
 
 		await document.fonts.ready;
+		// Lines are measured at rest: mid-entrance, the hero copy is tipped
+		// back and its lines crowd together for a moment.
+		await Promise.all(
+			document
+				.getAnimations()
+				.filter(({ timeline }) => timeline === document.timeline)
+				.filter(
+					({ effect }) => effect?.getTiming().iterations !== Infinity,
+				)
+				.map(async ({ finished }) => finished),
+		);
 
 		const canvas = document.createElement('canvas').getContext('2d');
 		const selector = 'h1, h2, h3, p, a, li, dd, dt, span';

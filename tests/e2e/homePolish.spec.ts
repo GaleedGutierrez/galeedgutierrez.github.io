@@ -38,10 +38,13 @@ test('the project screenshots are in color once they are on screen', async ({
 		}),
 	);
 
-	// No grey left: `none`, or the animation's end value `grayscale(0)`.
-	expect(
-		await image.evaluate((element) => getComputedStyle(element).filter),
-	).toMatch(/^(?:none|grayscale\(0\))$/v);
+	// No grey left once the entrance ends: `none`, or the animation's end
+	// value `grayscale(0)`.
+	await expect
+		.poll(async () =>
+			image.evaluate((element) => getComputedStyle(element).filter),
+		)
+		.toMatch(/^(?:none|grayscale\(0\))$/v);
 });
 
 for (const width of [1024, 1440] as const) {

@@ -1,0 +1,31 @@
+---
+import styles from './styles.module.css';
+---
+
+<!-- Decorative: a grey dot that stands in for the system arrow, and a ring that
+	 trails it. Mouse only; touch, reduced motion and forced colors keep the
+	 system cursor. -->
+<div
+	aria-hidden="true"
+	class={styles.cursor}
+	data-cursor
+>
+	<div
+		class={styles.ring}
+		data-cursor-ring
+	></div>
+	<div
+		class={styles.dot}
+		data-cursor-dot
+	></div>
+</div>
+
+<script>
+	import { initCursor } from '@/scripts/cursor';
+
+	const cursor = document.querySelector<HTMLElement>('[data-cursor]');
+
+	if (cursor) {
+		initCursor(cursor);
+	}
+</script>

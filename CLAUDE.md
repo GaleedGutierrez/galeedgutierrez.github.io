@@ -56,10 +56,15 @@ config files only add this repo's ignores.
   `public/og.jpg` (1200×630) and the `icon-*.png` are rendered from the site's
   tokens, fonts and portrait: regenerate them when the name, role, portrait or
   mark change.
-- **Motion**: scroll-driven animations only, inside
+- **Motion**: scroll-driven animations, inside
   `prefers-reduced-motion: no-preference` and
   `@supports (animation-timeline: view())`; the static state is the final
-  composition.
+  composition. Exceptions, all off under reduced motion: the hero plays a short
+  intro on load; project tiles and the contact heading play their entrance once,
+  on first sight (`data-reveal`, `src/scripts/reveal.ts`; the hidden state waits
+  for the script); the stack band runs on its own like a banner, with a pause
+  checkbox (WCAG 2.2.2); and with a mouse a grey dot and a trailing ring replace
+  the system arrow (`src/scripts/cursor.ts`, off in forced colors too).
 - **Analytics** (same setup as galeed.link): GA4 `G-98YK5RC3VZ` runs in
   Partytown and must be assigned to `window.gtag` (Partytown wraps inline
   scripts in a function, so a declared `gtag` stays local). Web Vitals run on

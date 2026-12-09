@@ -19,11 +19,21 @@ const [user, domain] = person.email.split('@', 2);
 	class={styles.contact}
 	id="contacto"
 >
+	<!-- Read whole, shown letter by letter: each letter is lifted on its own. -->
 	<h2
 		class={styles.heading}
+		data-reveal
 		id="contacto-heading"
 	>
-		{t.contact.heading}
+		<span class="sr-only">{t.contact.heading}</span>
+		<span
+			aria-hidden="true"
+			data-stagger
+		>
+			{[...t.contact.heading].map((letter) => (
+				<span class={styles.letter}>{letter}</span>
+			))}
+		</span>
 	</h2>
 	<p class={styles.lead}>{t.contact.lead}</p>
 	<a

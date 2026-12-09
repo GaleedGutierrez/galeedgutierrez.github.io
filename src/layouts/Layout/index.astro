@@ -12,6 +12,7 @@ import { SEO } from 'astro-seo';
 import { Schema } from 'astro-seo-schema';
 import type { Thing } from 'schema-dts';
 
+import Cursor from '@/components/Cursor/index.astro';
 import Footer from '@/components/Footer/index.astro';
 import Header from '@/components/Header/index.astro';
 import { buildEducationSchema } from '@/data/educationSchema';
@@ -255,6 +256,13 @@ const ogImage = {
 			<slot />
 		</main>
 		<Footer />
+		<Cursor />
+		<!-- One-shot entrances: project tiles and the contact heading. -->
+		<script>
+			import { initReveal } from '@/scripts/reveal';
+
+			initReveal();
+		</script>
 		<script
 			defer
 			is:inline

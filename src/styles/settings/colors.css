@@ -34,6 +34,7 @@
 	--ink-530: oklch(53% 0.006 286); /* #6b6b6f */
 	--ink-460: oklch(60% 0.006 286); /* #808084 */
 	--ink-400: oklch(71% 0.006 286); /* #a4a4aa */
+	--ink-460-veil: oklch(60% 0.006 286 / 40%); /* #808084 at 40% */
 	--paper: oklch(96.6% 0.004 106); /* #f4f4f1 */
 	--paper-200: oklch(88% 0.004 106); /* #d9d9d5 */
 	--paper-300: oklch(81% 0.004 106); /* #c5c5c1 */
@@ -50,6 +51,11 @@
 	--color-fg-ghost: light-dark(var(--ink-530), var(--ink-460));
 	--color-rule: light-dark(var(--paper-200), var(--ink-800));
 	--color-rule-strong: var(--color-fg);
+
+	/* The circle that follows the pointer: a mid grey, see-through, so it
+	   reads on paper, on ink and over screenshots alike. */
+	--color-cursor: var(--ink-460-veil);
+	--color-cursor-dot: var(--ink-460);
 
 	/* The inverse panel: the hero's curtain, About's start, the services band.
 	   Ink in the light theme; in the dark theme a raised dark instead of

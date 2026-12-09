@@ -1,0 +1,364 @@
+import { expect, type Page, test } from '@playwright/test';
+
+import { es } from '../../src/i18n/es';
+
+/**
+ * Opens the home at a desktop size, fonts loaded.
+ * @param page - The page.
+ */
+async function openWide(page: Page): Promise<void> {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+	await page.evaluate(async () => document.fonts.ready);
+}
+
+/**
+ * Scrolls so the element's top sits `fromBottom` pixels above the bottom edge
+ * of the viewport, then waits for scroll-driven animations to catch up.
+ * @param page - The page.
+ * @param selector - The element to place.
+ * @param fromBottom - Distance from the viewport's bottom edge, in pixels.
+ */
+async function placeTop(
+	page: Page,
+	selector: string,
+	fromBottom: number,
+): Promise<void> {
+	await page.evaluate(
+		async ([target, offset]) => {
+			const element = document.querySelector(String(target));
+			const top = (element?.getBoundingClientRect().top ?? 0) + scrollY;
+
+			window.scrollTo({
+				top: top - innerHeight + Number(offset),
+				behavior: 'instant',
+			});
+			await new Promise(requestAnimationFrame);
+			await new Promise(requestAnimationFrame);
+		},
+		[selector, fromBottom],
+	);
+}
+
+test('project screenshots uncover once, together, and stay open', async ({
+	page,
+}) => {
+	await openWide(page);
+
+	// The first row: the top tile of each column, side by side from 48em.
+	// Tiles come column by column, two per column.
+	const tiles = page.locator('#proyectos a[data-reveal]');
+	const clips = async (): Promise<string[]> =>
+		tiles
+			.locator('img')
+			.evaluateAll((images) =>
+				images
+					.filter((_, index) => index === 0 || index === 2)
+					.map((image) => getComputedStyle(image).clipPath),
+			);
+
+	await placeTop(page, '#proyectos a[data-reveal]', 0);
+	expect(await clips()).toStrictEqual([
+		'inset(0px 0px 100%)',
+		'inset(0px 0px 100%)',
+	]);
+
+	await placeTop(page, '#proyectos a[data-reveal]', 600);
+	await expect(tiles.nth(0)).toHaveAttribute('data-revealed');
+	await expect(tiles.nth(2)).toHaveAttribute('data-revealed');
+	await expect
+		.poll(clips)
+		.toStrictEqual([
+			expect.stringMatching(/^inset\(0px(?: 0px 0%)?\)$/v),
+			expect.stringMatching(/^inset\(0px(?: 0px 0%)?\)$/v),
+		]);
+
+	// Back above and down again: the same animations, never restarted.
+	const starts = async (): Promise<(number | string | null)[]> =>
+		tiles
+			.nth(0)
+			.locator('img')
+			.evaluate((image) =>
+				image
+					.getAnimations()
+					.map(({ startTime }) =>
+						startTime instanceof CSSNumericValue
+							? startTime.toString()
+							: startTime,
+					),
+			);
+	const before = await starts();
+
+	await placeTop(page, '#proyectos a[data-reveal]', 0);
+	await placeTop(page, '#proyectos a[data-reveal]', 600);
+	expect(before).toHaveLength(2);
+	expect(await starts()).toStrictEqual(before);
+});
+
+test('the hero lifts upright, name first, then its copy in a cascade', async ({
+	page,
+}) => {
+	await openWide(page);
+
+	const animation = async (selector: string): Promise<string[]> =>
+		page
+			.locator(selector)
+			.first()
+			.evaluate((element) => {
+				const style = getComputedStyle(element);
+
+				return [style.animationName, style.animationDelay];
+			});
+
+	expect(await animation('#hero-name')).toStrictEqual([
+		expect.stringMatching(/hero-lift/v),
+		'0s',
+	]);
+	expect(await animation('#hero-name ~ div p')).toStrictEqual([
+		expect.stringMatching(/hero-lift/v),
+		'0.3s',
+	]);
+	expect(await animation('#hero-name ~ div a')).toStrictEqual([
+		expect.stringMatching(/hero-lift/v),
+		'0.45s',
+	]);
+});
+
+test('project titles lift in after their screenshots, one after another', async ({
+	page,
+}) => {
+	await openWide(page);
+
+	const titles = page.locator(
+		'#proyectos a[data-reveal] > span:first-of-type',
+	);
+	const firstRow = async (): Promise<string[][]> =>
+		titles.evaluateAll((elements) =>
+			elements
+				.filter((_, index) => index === 0 || index === 2)
+				.map((element) => {
+					const style = getComputedStyle(element);
+
+					return [style.animationName, style.animationDelay];
+				}),
+		);
+
+	await placeTop(page, '#proyectos a[data-reveal]', 0);
+	await expect(titles.first()).toHaveCSS('opacity', '0');
+
+	await placeTop(page, '#proyectos a[data-reveal]', 600);
+	expect(await firstRow()).toStrictEqual([
+		[expect.stringMatching(/tile-lift/v), '0.3s'],
+		[expect.stringMatching(/tile-lift/v), '0.35s'],
+	]);
+	await expect(titles.first()).toHaveCSS('opacity', '1');
+});
+
+test('the hero rests in place under reduced motion', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+
+	expect(
+		await page
+			.locator('#hero-name')
+			.evaluate((element) => getComputedStyle(element).animationName),
+	).toBe('none');
+});
+
+test('each service title carries its place, unspoken', async ({ page }) => {
+	await page.goto('/');
+
+	const titles = page.locator('#servicios h3');
+
+	await expect(titles).toHaveCount(es.services.items.length);
+
+	// The number has no spoken text: each heading's name is its title alone.
+	await Promise.all(
+		es.services.items.map(async ({ title }) =>
+			expect(
+				page.getByRole('heading', {
+					level: 3,
+					name: title,
+					exact: true,
+				}),
+			).toBeVisible(),
+		),
+	);
+	expect(
+		await titles.evaluateAll((elements) =>
+			elements.map(
+				(element) => getComputedStyle(element, '::before').content,
+			),
+		),
+	).toStrictEqual(
+		es.services.items.map(
+			() => 'counter(service, decimal-leading-zero) / ""',
+		),
+	);
+});
+
+test('the stack band runs on its own and pauses from its checkbox', async ({
+	page,
+}) => {
+	await openWide(page);
+
+	const track = page.locator('#stack-heading ~ div > div').first();
+	const shift = async (): Promise<string> =>
+		track.evaluate((element) => getComputedStyle(element).translate);
+	const pause = page.getByRole('checkbox', { name: es.stack.pause });
+
+	// Scrolled by hand: an always-moving element never settles for Playwright's
+	// actionability checks.
+	await placeTop(page, '#stack-heading', 450);
+
+	const before = await shift();
+
+	await expect.poll(shift).not.toBe(before);
+
+	// The label is the visible button; the box itself is visually hidden.
+	await page.locator('label:has(input[type="checkbox"])').click();
+	await expect(pause).toBeChecked();
+
+	// Two readings 300ms apart, taken in the page: a running band moves
+	// about 27px in that time.
+	const [stopped, later] = await track.evaluate(async (element) => {
+		const first = getComputedStyle(element).translate;
+
+		await new Promise((resolve) => {
+			setTimeout(resolve, 300);
+		});
+
+		return [first, getComputedStyle(element).translate];
+	});
+
+	expect(later).toBe(stopped);
+});
+
+test('the stack band stays still, with no pause, under reduced motion', async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+
+	await expect(
+		page.getByRole('checkbox', { name: es.stack.pause }),
+	).toBeHidden();
+	expect(
+		await page
+			.locator('#stack-heading ~ div > div')
+			.first()
+			.evaluate((element) => getComputedStyle(element).animationName),
+	).toBe('none');
+});
+
+test('the contact heading is lifted letter by letter, once', async ({
+	page,
+}) => {
+	await openWide(page);
+
+	// Read whole, though each letter moves on its own. One span per letter:
+	// the heading is plain ASCII.
+	await expect(
+		page.getByRole('heading', {
+			level: 2,
+			name: es.contact.heading,
+			exact: true,
+		}),
+	).toBeAttached();
+
+	const letters = page.locator('#contacto-heading [data-stagger] > span');
+	const opacities = async (): Promise<string[]> =>
+		letters.evaluateAll((elements) =>
+			elements.map((element) => getComputedStyle(element).opacity),
+		);
+
+	await expect(letters).toHaveCount(es.contact.heading.length);
+	expect(new Set(await opacities())).toStrictEqual(new Set(['0']));
+
+	// Straight to the bottom, as the header's link would jump there.
+	await page.evaluate(() => {
+		window.scrollTo({
+			top: document.documentElement.scrollHeight,
+			behavior: 'instant',
+		});
+	});
+	await expect(page.locator('#contacto-heading')).toHaveAttribute(
+		'data-revealed',
+	);
+	expect(
+		await letters.evaluateAll((elements) =>
+			elements.map((element) => getComputedStyle(element).animationDelay),
+		),
+	).toStrictEqual(
+		Array.from(
+			{ length: es.contact.heading.length },
+			(_, index) => `${(index * 70) / 1000}s`,
+		),
+	);
+	await expect
+		.poll(opacities)
+		.toStrictEqual(
+			Array.from({ length: es.contact.heading.length }, () => '1'),
+		);
+});
+
+test.describe('with a mouse', () => {
+	// Both projects run this with a mouse; the mobile project's touch screen
+	// gets its own test below.
+	test.use({ hasTouch: false, isMobile: false });
+
+	test('a grey dot stands in for the arrow, its ring trails and swells over links', async ({
+		page,
+	}) => {
+		await openWide(page);
+
+		const cursor = page.locator('[data-cursor]');
+		const translate = async (selector: string): Promise<string> =>
+			cursor
+				.locator(selector)
+				.evaluate((element) => getComputedStyle(element).translate);
+		const systemCursor = async (): Promise<string> =>
+			page.evaluate(() => getComputedStyle(document.body).cursor);
+
+		// The arrow hides only while the dot shows. Chromium on Linux may send
+		// a move of its own once the page lays out under the mouse, so the dot
+		// can already be on screen here.
+		const isDotShown = await cursor.evaluate((element) =>
+			Object.hasOwn(element.dataset, 'visible'),
+		);
+
+		expect((await systemCursor()) === 'none').toBe(isDotShown);
+
+		await page.mouse.move(400, 300);
+		await expect(cursor).toHaveAttribute('data-visible');
+		expect(await translate('[data-cursor-dot]')).toBe('400px 300px');
+		await expect.poll(systemCursor).toBe('none');
+
+		await page.mouse.move(600, 400);
+		expect(await translate('[data-cursor-dot]')).toBe('600px 400px');
+		await expect
+			.poll(async () => translate('[data-cursor-ring]'))
+			.toBe('600px 400px');
+
+		await page.locator('header a').first().hover();
+		await expect(cursor).toHaveAttribute('data-active');
+	});
+});
+
+test.describe('on a touch screen', () => {
+	test.use({ hasTouch: true, isMobile: true });
+
+	test('the system cursor stays, with no dot', async ({ page }) => {
+		await page.goto('/');
+
+		await expect(page.locator('[data-cursor]')).toBeHidden();
+	});
+});
+
+test('the dot stays off under reduced motion', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await openWide(page);
+	await page.mouse.move(400, 300);
+
+	await expect(page.locator('[data-cursor]')).toBeHidden();
+});
