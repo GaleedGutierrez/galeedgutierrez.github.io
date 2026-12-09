@@ -178,21 +178,19 @@ test('the header fades into the page instead of ending in a straight edge', asyn
 			};
 		});
 
-	// Solid behind the links. Below, a band of the same ground and a light
-	// blur, both running out to nothing along an eased curve, so there is no
-	// kink where the fade starts or ends.
+	// Solid behind the links. Below, a band of the same ground runs out to
+	// nothing along an eased curve, so there is no kink where the fade starts
+	// or ends.
 	expect(ground).not.toBe('rgba(0, 0, 0, 0)');
-
-	for (const layer of [color, blur]) {
-		expect(layer.top).toBe(height);
-		expect(Number(layer.height?.replace('px', ''))).toBeGreaterThan(0);
-		expect(layer.mask).toMatch(/^linear-gradient\(/v);
-		expect(layer.mask).toMatch(/rgba\(0, 0, 0, 0\)\)$/v);
-		// An eased curve needs more stops than its two ends.
-		expect(layer.mask?.split('(').length).toBeGreaterThan(8);
-	}
-
-	expect(blur.backdrop).toMatch(/^blur\(/v);
+	expect(color.top).toBe(height);
+	expect(Number(color.height?.replace('px', ''))).toBeGreaterThan(0);
+	expect(color.mask).toMatch(/^linear-gradient\(/v);
+	expect(color.mask).toMatch(/rgba\(0, 0, 0, 0\)\)$/v);
+	// An eased curve needs more stops than its two ends.
+	expect(color.mask?.split('(').length).toBeGreaterThan(8);
+	// No blur of what scrolls under: some engines smear it dark at the
+	// screen's top edge as the header slides past it.
+	expect(blur.backdrop).toBe('none');
 });
 
 test('the sticky About heading stays clear of the header', async ({ page }) => {
