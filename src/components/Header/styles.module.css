@@ -4,11 +4,11 @@
    scroll-state queries do it where supported; src/scripts/header.ts sets
    data-hidden elsewhere.
    Its ground is solid behind the links, so they read over any section, and
-   runs out below it in a fade instead of a straight edge: the same ground
-   over a light blur of what scrolls under, both thinning out along an
-   ease-in-out curve. A straight ramp leaves a kink where it starts, which
-   the eye reads as a line. Hidden, it slides up far enough to take the fade
-   along. */
+   runs out below it in a fade instead of a straight edge: the same ground,
+   thinning out along an ease-in-out curve. A straight ramp leaves a kink
+   where it starts, which the eye reads as a line. No backdrop blur: some
+   engines smear it dark at the screen's top edge as the header slides past.
+   Hidden, it slides up far enough to take the fade along. */
 .header {
 	/* Ease-in-out alpha stops (easing gradients, Andreas Larsen). */
 	--header-ramp: linear-gradient(
@@ -41,12 +41,12 @@
 	padding-inline: var(--gutter);
 	background-color: var(--color-bg);
 
-	&::before,
 	&::after {
 		position: absolute;
 		inset-inline: 0;
 		inset-block-start: 100%;
 		block-size: var(--header-fade);
+		background-color: var(--color-bg);
 		content: "";
 		mask-image: var(--header-ramp);
 		pointer-events: none;
@@ -55,16 +55,6 @@
 		@media (forced-colors: active) {
 			display: none;
 		}
-	}
-
-	/* A small radius: the mask cross-fades sharp and blurred, and a larger
-	   one shows a ghost of the sharp text through the blur. */
-	&::before {
-		backdrop-filter: blur(4px);
-	}
-
-	&::after {
-		background-color: var(--color-bg);
 	}
 
 	&[data-hidden]:not(:has(:focus-visible)) {
