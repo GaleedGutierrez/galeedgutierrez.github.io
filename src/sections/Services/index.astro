@@ -78,3 +78,10 @@ const services = t.services.items.map((service, index) => ({
 		</ul>
 	</div>
 </section>
+<script>
+	import { initServiceDrift } from '@/scripts/serviceDrift';
+
+	initServiceDrift([
+		...document.querySelectorAll<HTMLElement>('#servicios li > svg'),
+	]);
+</script>

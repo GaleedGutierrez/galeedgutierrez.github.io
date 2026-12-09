@@ -283,7 +283,7 @@ for (const [index, { title }] of es.services.items.entries()) {
 	});
 }
 
-test('on a phone, each service icon drifts against the scroll in its row', async ({
+test('on a phone, each service icon drifts down with the scroll and stays', async ({
 	page,
 }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
@@ -312,12 +312,18 @@ test('on a phone, each service icon drifts against the scroll in its row', async
 		});
 	};
 
-	// The page moves up, the icon moves down inside its row.
-	expect(await drift(0.2)).toBeGreaterThan((await drift(0.8)) + 10);
+	const before = await drift(1.5);
+	const landed = await drift(0.5);
 
-	// Even with the row at the screen's top edge, it stays clear of the title.
-	await drift(0);
+	// Scrolling down, it travels far enough to see, and lands by the time
+	// its service reaches mid-screen.
+	expect(landed).toBeGreaterThan(before + 60);
+	expect(await drift(0.2)).toBeCloseTo(landed, 0);
 
+	// Scrolling back up, it stays where it landed: no running in reverse.
+	expect(await drift(1.5)).toBeCloseTo(landed, 0);
+
+	// Landed, it keeps clear air above the title.
 	const gap = await row.evaluate((element) => {
 		const icon = element.querySelector('svg')?.getBoundingClientRect();
 		const title = element.querySelector('h3')?.getBoundingClientRect();
@@ -325,8 +331,7 @@ test('on a phone, each service icon drifts against the scroll in its row', async
 		return (title?.top ?? 0) - (icon?.bottom ?? 0);
 	});
 
-	// At most it rests on the title's edge: half a pixel covers rounding.
-	expect(gap).toBeGreaterThanOrEqual(-0.5);
+	expect(gap).toBeGreaterThanOrEqual(24);
 });
 
 test('without motion, the service icons stay put', async ({ page }) => {
