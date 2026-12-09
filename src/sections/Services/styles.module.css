@@ -94,6 +94,10 @@
 }
 
 .item {
+	/* The clear band below each icon on narrower screens: it crosses all of
+	   it but a padding's height, which stays as air above the title. */
+	--service-drift: calc(var(--space-2xl) + var(--space-m));
+
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: var(--space-s) var(--space-l);
@@ -112,6 +116,13 @@
 	   line. */
 	@media (width >= 64em) {
 		grid-template-columns: auto minmax(0, 6fr) minmax(0, 5fr);
+	}
+
+	/* Below the wide layout, in motion, the icon stacks above the title at
+	   every width: its drift band then sits between them, not beside the
+	   title with a gap before the description. */
+	@media (width < 64em) and (prefers-reduced-motion: no-preference) {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
@@ -133,20 +144,17 @@
 	inline-size: utopia.clamp(40, 80);
 	stroke-width: 1.25;
 
-	/* Narrower screens keep each icon in its row, where it drifts against the
-	   scroll, a small echo of the wide screens' column. It travels only
-	   through the row's own room, the padding above and the gap below, so it
-	   never touches the rule or the title. */
+	/* Narrower screens keep each icon in its row, where it moves down as the
+	   page scrolls down, like the wide screens' column, and stays once it
+	   lands (src/scripts/serviceDrift.ts sets --drift, 0 to 1). The row
+	   makes room for it: a clear band below the icon, which it crosses from
+	   the row's top padding to a padding's height above the title. */
 	@media (width < 64em) and (prefers-reduced-motion: no-preference) {
-		@supports (animation-timeline: view()) and (animation-range: entry) {
-			animation:
-				service-lit linear both,
-				service-drift linear both;
-			animation-timeline: view(), view();
-			animation-range:
-				entry 40% cover 45%,
-				cover 0% cover 100%;
-		}
+		--drift: 1;
+
+		margin-block-end: var(--service-drift);
+		translate: 0
+			calc(var(--drift) * (var(--service-drift) - var(--space-m)));
 	}
 }
 
@@ -191,16 +199,6 @@
 @keyframes service-lit {
 	from {
 		color: var(--color-inverse-muted);
-	}
-}
-
-@keyframes service-drift {
-	from {
-		translate: 0 calc(-1 * var(--space-m));
-	}
-
-	to {
-		translate: 0 var(--space-s);
 	}
 }
 
