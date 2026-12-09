@@ -320,8 +320,14 @@ test.describe('with a mouse', () => {
 		const systemCursor = async (): Promise<string> =>
 			page.evaluate(() => getComputedStyle(document.body).cursor);
 
-		await expect(cursor).not.toHaveAttribute('data-visible');
-		expect(await systemCursor()).not.toBe('none');
+		// The arrow hides only while the dot shows. Chromium on Linux may send
+		// a move of its own once the page lays out under the mouse, so the dot
+		// can already be on screen here.
+		const isDotShown = await cursor.evaluate((element) =>
+			Object.hasOwn(element.dataset, 'visible'),
+		);
+
+		expect((await systemCursor()) === 'none').toBe(isDotShown);
 
 		await page.mouse.move(400, 300);
 		await expect(cursor).toHaveAttribute('data-visible');
