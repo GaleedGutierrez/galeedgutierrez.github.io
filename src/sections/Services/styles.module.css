@@ -11,6 +11,25 @@
 	@mixin display var(--f-display-xl);
 }
 
+/* The first time the section comes into view, each letter is lifted up off
+   the baseline, one after another, like the contact heading
+   (src/scripts/reveal.ts). */
+.letter {
+	display: inline-block;
+	transform-origin: 50% 100%;
+
+	@media (prefers-reduced-motion: no-preference) {
+		.heading[data-revealed] & {
+			animation: services-lift var(--duration-reveal) var(--ease-out-expo)
+				calc(var(--i) * 70ms) both;
+		}
+
+		:root[data-reveal-ready] .heading:not([data-revealed]) & {
+			opacity: 0;
+		}
+	}
+}
+
 .list {
 	display: grid;
 	counter-reset: service;
@@ -139,6 +158,17 @@
 
 	@media (width >= 64em) {
 		grid-column: auto;
+	}
+}
+
+@keyframes services-lift {
+	from {
+		transform: var(--lift-from);
+		opacity: 0;
+	}
+
+	to {
+		transform: perspective(40em);
 	}
 }
 
