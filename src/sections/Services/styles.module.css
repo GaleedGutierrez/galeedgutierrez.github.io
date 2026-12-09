@@ -13,6 +13,7 @@
 
 .list {
 	display: grid;
+	counter-reset: service;
 }
 
 .column {
@@ -80,6 +81,7 @@
 	align-items: center;
 	padding-block: var(--space-m);
 	border-block-start: var(--rule) solid var(--color-inverse-dim);
+	counter-increment: service;
 
 	/* Phones stack the icon above the title, so long titles keep the band's
 	   width. */
@@ -117,6 +119,15 @@
    band stays short. ACCESIBILIDAD (5.7em) fits the 6fr track at every
    desktop width. */
 .title {
+	/* The service's place in the list, light and dim beside the title. Screen
+	   readers already count the list items, so it has no spoken text. */
+	&::before {
+		margin-inline-end: 0.35em;
+		color: var(--color-inverse-muted);
+		font-weight: var(--fw-light);
+		content: counter(service, decimal-leading-zero) / "";
+	}
+
 	@mixin display var(--f-display-md);
 }
 

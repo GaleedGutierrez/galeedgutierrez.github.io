@@ -1,5 +1,6 @@
 ---
 import { technologies } from '@galeedgutierrez/shared-assets';
+import { Icon } from 'astro-icon/components';
 
 import { getDictionary } from '@/i18n';
 
@@ -19,6 +20,26 @@ const names = Object.values(technologies).map((technology) => technology.name);
 	>
 		{t.stack.label}
 	</h2>
+	<!-- WCAG 2.2.2: the band moves on its own, so it can be paused. A checkbox
+		 pauses it from CSS, with or without JavaScript. Hidden when motion is
+		 reduced, since the band is still then. -->
+	<label class={styles.toggle}>
+		<input
+			class:list={[styles.pause, 'sr-only']}
+			type="checkbox"
+		/>
+		<span class="sr-only">{t.stack.pause}</span>
+		<Icon
+			aria-hidden="true"
+			class={styles.paused}
+			name="lucide:play"
+		/>
+		<Icon
+			aria-hidden="true"
+			class={styles.playing}
+			name="lucide:pause"
+		/>
+	</label>
 	<div class={styles.window}>
 		<div class={styles.track}>
 			<ul class={styles.row}>

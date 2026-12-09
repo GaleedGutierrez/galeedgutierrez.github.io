@@ -1,15 +1,21 @@
 .stack {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas: "window";
+	gap: var(--space-s);
+	align-items: center;
 	padding-block: var(--space-m);
 	border-block: var(--rule) solid var(--color-rule-strong);
 	margin-inline: var(--gutter);
 }
 
 .window {
+	grid-area: window;
 	overflow: clip;
 }
 
-/* Static: every name, wrapped. With scroll-driven animation: one line that
-   slides as the band crosses the viewport. */
+/* Static: every name, wrapped. In motion: one line that runs on its own like
+   a banner, until the visitor pauses it. */
 .track {
 	display: flex;
 	gap: var(--space-m);
@@ -33,33 +39,90 @@
 	@mixin display var(--f-display-lg);
 }
 
+.toggle {
+	display: none;
+	grid-area: toggle;
+	place-items: center;
+	block-size: 2.75rem;
+	inline-size: 2.75rem;
+	border: var(--rule) solid var(--color-rule-strong);
+	border-radius: 50%;
+	cursor: pointer;
+
+	/* The input is visually hidden, so its focus ring shows on the button it
+	   lives in, matching the site-wide :focus-visible ring. */
+	&:has(:focus-visible) {
+		outline: calc(2 * var(--rem-scale)) solid var(--color-fg);
+		outline-offset: calc(3 * var(--rem-scale));
+	}
+}
+
+.paused,
+.playing {
+	grid-area: 1 / 1;
+	block-size: 1.25rem;
+	inline-size: 1.25rem;
+}
+
+.paused {
+	visibility: hidden;
+}
+
+.toggle:has(:checked) {
+	.paused {
+		visibility: visible;
+	}
+
+	.playing {
+		visibility: hidden;
+	}
+}
+
 @media (prefers-reduced-motion: no-preference) {
-	@supports (animation-timeline: view()) and (animation-range: entry) {
-		/* The names fade out at the edges instead of being cut mid-letter. The
-		   mask reads only alpha, so any opaque color works. */
-		.window {
-			mask-image: linear-gradient(
-				to right,
-				transparent,
-				var(--color-fg) var(--gutter),
-				var(--color-fg) calc(100% - var(--gutter)),
-				transparent
-			);
-		}
+	.stack {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: "window toggle";
+	}
 
-		.track {
-			inline-size: max-content;
-			animation: stack-slide linear both;
-			animation-timeline: view();
-		}
+	/* Pressed, it gives a little under the finger. */
+	.toggle {
+		display: grid;
+		transition: scale var(--duration-fast) var(--ease-out-expo);
 
-		.row {
-			flex-wrap: nowrap;
+		&:active {
+			scale: 0.95;
 		}
+	}
 
-		.copy {
-			display: flex;
-		}
+	/* The names fade out at the edges instead of being cut mid-letter. The
+	   mask reads only alpha, so any opaque color works. */
+	.window {
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			var(--color-fg) var(--gutter),
+			var(--color-fg) calc(100% - var(--gutter)),
+			transparent
+		);
+	}
+
+	/* One copy of the names slides by, then the second takes its place:
+	   about 90px a second at desktop sizes, like the reference banner. */
+	.track {
+		inline-size: max-content;
+		animation: stack-slide 60s linear infinite;
+	}
+
+	.stack:has(:checked) .track {
+		animation-play-state: paused;
+	}
+
+	.row {
+		flex-wrap: nowrap;
+	}
+
+	.copy {
+		display: flex;
 	}
 }
 

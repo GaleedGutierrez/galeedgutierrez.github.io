@@ -71,6 +71,7 @@ export const es = {
 	},
 	stack: {
 		label: 'Tecnologías con las que trabajo',
+		pause: 'Pausar el movimiento de las tecnologías',
 	},
 	services: {
 		heading: 'Servicios',
