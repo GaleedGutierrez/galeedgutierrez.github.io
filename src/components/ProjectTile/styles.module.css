@@ -25,17 +25,27 @@
 		aspect-ratio: 16 / 9;
 	}
 
-	/* Color is the work's: it rests in color, and in motion it comes up from
-	   grey as the tile rises into view, on every device. */
+	/* Color is the work's: it rests in color. In motion, the first time a
+	   tile comes into view its screenshot uncovers from the top down, then
+	   comes up from grey. Tiles that enter together uncover together; once
+	   open, a screenshot stays open (src/scripts/reveal.ts). */
 	@media (prefers-reduced-motion: no-preference) {
-		.tile:hover & {
-			scale: 1.02;
+		.tile[data-revealed] & {
+			animation:
+				tile-reveal var(--duration-reveal) var(--ease-in-out) both,
+				tile-color var(--duration-reveal) linear
+					calc(var(--duration-reveal) / 3) both;
 		}
 
-		@supports (animation-timeline: view()) and (animation-range: entry) {
-			animation: tile-color linear both;
-			animation-timeline: view();
-			animation-range: entry 20% cover 45%;
+		:root[data-reveal-ready] .tile:not([data-revealed]) & {
+			filter: grayscale(1);
+			clip-path: inset(0 0 100% 0);
+		}
+
+		@media (hover: hover) and (pointer: fine) {
+			.tile:hover & {
+				scale: 1.02;
+			}
 		}
 	}
 }
@@ -49,8 +59,23 @@
 	gap: var(--space-m);
 	justify-content: space-between;
 	align-items: flex-start;
+	transform-origin: 50% 100%;
 
 	@mixin display var(--f-display-md);
+
+	/* As its screenshot uncovers, the title stands up off its baseline,
+	   after the tiles that came into view before it in the same glance
+	   (`--order`, src/scripts/reveal.ts). */
+	@media (prefers-reduced-motion: no-preference) {
+		.tile[data-revealed] & {
+			animation: tile-lift var(--duration-lift) var(--ease-out-expo)
+				calc(300ms + var(--order) * 50ms) both;
+		}
+
+		:root[data-reveal-ready] .tile:not([data-revealed]) & {
+			opacity: 0;
+		}
+	}
 }
 
 .arrow {
@@ -69,6 +94,29 @@
 
 .tile:focus-visible {
 	outline-offset: var(--space-xs);
+}
+
+/* A curtain in the tile's own background lifts off the screenshot, top edge
+   first. */
+@keyframes tile-reveal {
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+
+	to {
+		clip-path: inset(0);
+	}
+}
+
+@keyframes tile-lift {
+	from {
+		transform: var(--lift-from);
+		opacity: 0;
+	}
+
+	to {
+		transform: perspective(40em);
+	}
 }
 
 @keyframes tile-color {

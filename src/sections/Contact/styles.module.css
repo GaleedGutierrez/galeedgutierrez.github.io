@@ -10,6 +10,25 @@
 	@mixin display var(--f-display-xl);
 }
 
+/* The first time the section comes into view, each letter is lifted up off
+   the baseline, like a sign stood upright, one after another
+   (src/scripts/reveal.ts). */
+.letter {
+	display: inline-block;
+	transform-origin: 50% 100%;
+
+	@media (prefers-reduced-motion: no-preference) {
+		.heading[data-revealed] & {
+			animation: contact-lift var(--duration-reveal) var(--ease-out-expo)
+				calc(var(--i) * 70ms) both;
+		}
+
+		:root[data-reveal-ready] .heading:not([data-revealed]) & {
+			opacity: 0;
+		}
+	}
+}
+
 .lead {
 	max-inline-size: 28ch;
 
@@ -54,5 +73,16 @@
 		.email:hover & {
 			translate: var(--space-xs) calc(-1 * var(--space-xs));
 		}
+	}
+}
+
+@keyframes contact-lift {
+	from {
+		transform: var(--lift-from);
+		opacity: 0;
+	}
+
+	to {
+		transform: perspective(40em);
 	}
 }

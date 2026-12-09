@@ -53,8 +53,16 @@
 	position: relative;
 	align-self: center;
 	text-align: center;
+	transform-origin: 50% 100%;
 
 	@mixin display var(--f-hero-name), uppercase, var(--lh-hero-name), nowrap;
+
+	/* On load the name is stood upright off its baseline, toward the reader.
+	   The ink panel's copy runs it too, for the static split; with scroll
+	   support the panel is still closed, and its own animation wins. */
+	@media (prefers-reduced-motion: no-preference) {
+		animation: hero-lift var(--duration-lift) var(--ease-out-expo) both;
+	}
 }
 
 .foot {
@@ -72,15 +80,30 @@
 	max-inline-size: min(100%, calc(640 * var(--rem-scale)));
 }
 
+/* Then the statement and the address stand up the same way, one after the
+   other. */
 .statement {
+	transform-origin: 50% 100%;
+
 	@mixin statement;
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: hero-lift var(--duration-lift) var(--ease-out-expo) 300ms
+			both;
+	}
 }
 
 .email {
 	justify-self: start;
 	text-decoration-line: underline;
+	transform-origin: 50% 100%;
 
 	@mixin body var(--f-body-lg);
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: hero-lift var(--duration-lift) var(--ease-out-expo) 450ms
+			both;
+	}
 }
 
 .overlay {
@@ -164,6 +187,17 @@
 
 	100% {
 		clip-path: inset(0);
+	}
+}
+
+@keyframes hero-lift {
+	from {
+		transform: var(--lift-from);
+		opacity: 0;
+	}
+
+	to {
+		transform: perspective(40em);
 	}
 }
 

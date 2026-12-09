@@ -40,6 +40,131 @@ async function placeTop(
 	);
 }
 
+test('project screenshots uncover once, together, and stay open', async ({
+	page,
+}) => {
+	await openWide(page);
+
+	// The first row: the top tile of each column, side by side from 48em.
+	// Tiles come column by column, two per column.
+	const tiles = page.locator('#proyectos a[data-reveal]');
+	const clips = async (): Promise<string[]> =>
+		tiles
+			.locator('img')
+			.evaluateAll((images) =>
+				images
+					.filter((_, index) => index === 0 || index === 2)
+					.map((image) => getComputedStyle(image).clipPath),
+			);
+
+	await placeTop(page, '#proyectos a[data-reveal]', 0);
+	expect(await clips()).toStrictEqual([
+		'inset(0px 0px 100%)',
+		'inset(0px 0px 100%)',
+	]);
+
+	await placeTop(page, '#proyectos a[data-reveal]', 600);
+	await expect(tiles.nth(0)).toHaveAttribute('data-revealed');
+	await expect(tiles.nth(2)).toHaveAttribute('data-revealed');
+	await expect
+		.poll(clips)
+		.toStrictEqual([
+			expect.stringMatching(/^inset\(0px(?: 0px 0%)?\)$/v),
+			expect.stringMatching(/^inset\(0px(?: 0px 0%)?\)$/v),
+		]);
+
+	// Back above and down again: the same animations, never restarted.
+	const starts = async (): Promise<(number | string | null)[]> =>
+		tiles
+			.nth(0)
+			.locator('img')
+			.evaluate((image) =>
+				image
+					.getAnimations()
+					.map(({ startTime }) =>
+						startTime instanceof CSSNumericValue
+							? startTime.toString()
+							: startTime,
+					),
+			);
+	const before = await starts();
+
+	await placeTop(page, '#proyectos a[data-reveal]', 0);
+	await placeTop(page, '#proyectos a[data-reveal]', 600);
+	expect(before).toHaveLength(2);
+	expect(await starts()).toStrictEqual(before);
+});
+
+test('the hero lifts upright, name first, then its copy in a cascade', async ({
+	page,
+}) => {
+	await openWide(page);
+
+	const animation = async (selector: string): Promise<string[]> =>
+		page
+			.locator(selector)
+			.first()
+			.evaluate((element) => {
+				const style = getComputedStyle(element);
+
+				return [style.animationName, style.animationDelay];
+			});
+
+	expect(await animation('#hero-name')).toStrictEqual([
+		expect.stringMatching(/hero-lift/v),
+		'0s',
+	]);
+	expect(await animation('#hero-name ~ div p')).toStrictEqual([
+		expect.stringMatching(/hero-lift/v),
+		'0.3s',
+	]);
+	expect(await animation('#hero-name ~ div a')).toStrictEqual([
+		expect.stringMatching(/hero-lift/v),
+		'0.45s',
+	]);
+});
+
+test('project titles lift in after their screenshots, one after another', async ({
+	page,
+}) => {
+	await openWide(page);
+
+	const titles = page.locator(
+		'#proyectos a[data-reveal] > span:first-of-type',
+	);
+	const firstRow = async (): Promise<string[][]> =>
+		titles.evaluateAll((elements) =>
+			elements
+				.filter((_, index) => index === 0 || index === 2)
+				.map((element) => {
+					const style = getComputedStyle(element);
+
+					return [style.animationName, style.animationDelay];
+				}),
+		);
+
+	await placeTop(page, '#proyectos a[data-reveal]', 0);
+	await expect(titles.first()).toHaveCSS('opacity', '0');
+
+	await placeTop(page, '#proyectos a[data-reveal]', 600);
+	expect(await firstRow()).toStrictEqual([
+		[expect.stringMatching(/tile-lift/v), '0.3s'],
+		[expect.stringMatching(/tile-lift/v), '0.35s'],
+	]);
+	await expect(titles.first()).toHaveCSS('opacity', '1');
+});
+
+test('the hero rests in place under reduced motion', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+
+	expect(
+		await page
+			.locator('#hero-name')
+			.evaluate((element) => getComputedStyle(element).animationName),
+	).toBe('none');
+});
+
 test('each service title carries its place, unspoken', async ({ page }) => {
 	await page.goto('/');
 
@@ -124,4 +249,55 @@ test('the stack band stays still, with no pause, under reduced motion', async ({
 			.first()
 			.evaluate((element) => getComputedStyle(element).animationName),
 	).toBe('none');
+});
+
+test('the contact heading is lifted letter by letter, once', async ({
+	page,
+}) => {
+	await openWide(page);
+
+	// Read whole, though each letter moves on its own. One span per letter:
+	// the heading is plain ASCII.
+	await expect(
+		page.getByRole('heading', {
+			level: 2,
+			name: es.contact.heading,
+			exact: true,
+		}),
+	).toBeAttached();
+
+	const letters = page.locator('#contacto-heading [data-stagger] > span');
+	const opacities = async (): Promise<string[]> =>
+		letters.evaluateAll((elements) =>
+			elements.map((element) => getComputedStyle(element).opacity),
+		);
+
+	await expect(letters).toHaveCount(es.contact.heading.length);
+	expect(new Set(await opacities())).toStrictEqual(new Set(['0']));
+
+	// Straight to the bottom, as the header's link would jump there.
+	await page.evaluate(() => {
+		window.scrollTo({
+			top: document.documentElement.scrollHeight,
+			behavior: 'instant',
+		});
+	});
+	await expect(page.locator('#contacto-heading')).toHaveAttribute(
+		'data-revealed',
+	);
+	expect(
+		await letters.evaluateAll((elements) =>
+			elements.map((element) => getComputedStyle(element).animationDelay),
+		),
+	).toStrictEqual(
+		Array.from(
+			{ length: es.contact.heading.length },
+			(_, index) => `${(index * 70) / 1000}s`,
+		),
+	);
+	await expect
+		.poll(opacities)
+		.toStrictEqual(
+			Array.from({ length: es.contact.heading.length }, () => '1'),
+		);
 });
