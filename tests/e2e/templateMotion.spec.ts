@@ -251,56 +251,53 @@ test('the stack band stays still, with no pause, under reduced motion', async ({
 	).toBe('none');
 });
 
-test('the contact heading is lifted letter by letter, once', async ({
-	page,
-}) => {
-	await openWide(page);
+for (const { section, heading } of [
+	{ section: 'servicios', heading: es.services.heading },
+	{ section: 'contacto', heading: es.contact.heading },
+] as const) {
+	test(`the ${section} heading is lifted letter by letter, once`, async ({
+		page,
+	}) => {
+		await openWide(page);
 
-	// Read whole, though each letter moves on its own. One span per letter:
-	// the heading is plain ASCII.
-	await expect(
-		page.getByRole('heading', {
-			level: 2,
-			name: es.contact.heading,
-			exact: true,
-		}),
-	).toBeAttached();
+		// Read whole, though each letter moves on its own. One span per
+		// letter: the heading is plain ASCII.
+		await expect(
+			page.getByRole('heading', { level: 2, name: heading, exact: true }),
+		).toBeAttached();
 
-	const letters = page.locator('#contacto-heading [data-stagger] > span');
-	const opacities = async (): Promise<string[]> =>
-		letters.evaluateAll((elements) =>
-			elements.map((element) => getComputedStyle(element).opacity),
+		const letters = page.locator(
+			`#${section}-heading [data-stagger] > span`,
 		);
+		const opacities = async (): Promise<string[]> =>
+			letters.evaluateAll((elements) =>
+				elements.map((element) => getComputedStyle(element).opacity),
+			);
 
-	await expect(letters).toHaveCount(es.contact.heading.length);
-	expect(new Set(await opacities())).toStrictEqual(new Set(['0']));
+		await expect(letters).toHaveCount(heading.length);
+		expect(new Set(await opacities())).toStrictEqual(new Set(['0']));
 
-	// Straight to the bottom, as the header's link would jump there.
-	await page.evaluate(() => {
-		window.scrollTo({
-			top: document.documentElement.scrollHeight,
-			behavior: 'instant',
-		});
+		await placeTop(page, `#${section}-heading`, 300);
+		await expect(page.locator(`#${section}-heading`)).toHaveAttribute(
+			'data-revealed',
+		);
+		expect(
+			await letters.evaluateAll((elements) =>
+				elements.map(
+					(element) => getComputedStyle(element).animationDelay,
+				),
+			),
+		).toStrictEqual(
+			Array.from(
+				{ length: heading.length },
+				(_, index) => `${(index * 70) / 1000}s`,
+			),
+		);
+		await expect
+			.poll(opacities)
+			.toStrictEqual(Array.from({ length: heading.length }, () => '1'));
 	});
-	await expect(page.locator('#contacto-heading')).toHaveAttribute(
-		'data-revealed',
-	);
-	expect(
-		await letters.evaluateAll((elements) =>
-			elements.map((element) => getComputedStyle(element).animationDelay),
-		),
-	).toStrictEqual(
-		Array.from(
-			{ length: es.contact.heading.length },
-			(_, index) => `${(index * 70) / 1000}s`,
-		),
-	);
-	await expect
-		.poll(opacities)
-		.toStrictEqual(
-			Array.from({ length: es.contact.heading.length }, () => '1'),
-		);
-});
+}
 
 test('about lifts its heading and lead lines, then fades its paragraphs in', async ({
 	page,
