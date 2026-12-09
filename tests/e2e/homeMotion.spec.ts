@@ -283,6 +283,65 @@ for (const [index, { title }] of es.services.items.entries()) {
 	});
 }
 
+test('on a phone, each service icon drifts against the scroll in its row', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+
+	const row = page.locator('#servicios li').first();
+	// Where the icon sits in its row with the row's middle at a given share
+	// of the screen's height, from the top.
+	const drift = async (share: number): Promise<number> => {
+		await scrollTo(
+			page,
+			await row.evaluate((element, at) => {
+				const box = element.getBoundingClientRect();
+
+				return box.top + scrollY + box.height / 2 - innerHeight * at;
+			}, share),
+		);
+
+		return row.evaluate((element) => {
+			const icon = element.querySelector('svg');
+
+			return (
+				(icon?.getBoundingClientRect().top ?? 0) -
+				element.getBoundingClientRect().top
+			);
+		});
+	};
+
+	// The page moves up, the icon moves down inside its row.
+	expect(await drift(0.2)).toBeGreaterThan((await drift(0.8)) + 10);
+
+	// Even with the row at the screen's top edge, it stays clear of the title.
+	await drift(0);
+
+	const gap = await row.evaluate((element) => {
+		const icon = element.querySelector('svg')?.getBoundingClientRect();
+		const title = element.querySelector('h3')?.getBoundingClientRect();
+
+		return (title?.top ?? 0) - (icon?.bottom ?? 0);
+	});
+
+	// At most it rests on the title's edge: half a pixel covers rounding.
+	expect(gap).toBeGreaterThanOrEqual(-0.5);
+});
+
+test('without motion, the service icons stay put', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+
+	expect(
+		await page
+			.locator('#servicios li svg')
+			.first()
+			.evaluate((icon) => getComputedStyle(icon).translate),
+	).toBe('none');
+});
+
 test('the hero has no rotating badge', async ({ page }) => {
 	await page.goto('/');
 
