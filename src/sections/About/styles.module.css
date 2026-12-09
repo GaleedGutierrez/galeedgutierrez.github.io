@@ -49,10 +49,11 @@
 		}
 	}
 
-	/* Clear of the sticky header, which comes back on the way up. */
+	/* Clear of the sticky header and its fade, which come back on the way
+	   up. */
 	@media (width >= 64em) {
 		position: sticky;
-		inset-block-start: calc(var(--header-block-size) + var(--space-s));
+		inset-block-start: calc(var(--header-block-size) + var(--header-fade));
 	}
 }
 

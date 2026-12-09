@@ -2,8 +2,34 @@
    comes back on the way up, at the very top, and while it holds keyboard
    focus (a clicked link keeps focus, and should not pin it). CSS
    scroll-state queries do it where supported; src/scripts/header.ts sets
-   data-hidden elsewhere. */
+   data-hidden elsewhere.
+   Its ground is solid behind the links, so they read over any section, and
+   runs out below it in a fade instead of a straight edge: the same ground
+   over a light blur of what scrolls under, both thinning out along an
+   ease-in-out curve. A straight ramp leaves a kink where it starts, which
+   the eye reads as a line. Hidden, it slides up far enough to take the fade
+   along. */
 .header {
+	/* Ease-in-out alpha stops (easing gradients, Andreas Larsen). */
+	--header-ramp: linear-gradient(
+		oklch(0% 0 0),
+		oklch(0% 0 0 / 98.7%) 8.1%,
+		oklch(0% 0 0 / 95.1%) 15.5%,
+		oklch(0% 0 0 / 89.6%) 22.5%,
+		oklch(0% 0 0 / 82.5%) 29%,
+		oklch(0% 0 0 / 74.1%) 35.3%,
+		oklch(0% 0 0 / 64.8%) 41.2%,
+		oklch(0% 0 0 / 55%) 47.1%,
+		oklch(0% 0 0 / 45%) 52.9%,
+		oklch(0% 0 0 / 35.2%) 58.8%,
+		oklch(0% 0 0 / 25.9%) 64.7%,
+		oklch(0% 0 0 / 17.5%) 71%,
+		oklch(0% 0 0 / 10.4%) 77.5%,
+		oklch(0% 0 0 / 4.9%) 84.5%,
+		oklch(0% 0 0 / 1.3%) 91.9%,
+		transparent
+	);
+
 	position: sticky;
 	inset-block-start: 0;
 	z-index: var(--z-header);
@@ -15,8 +41,34 @@
 	padding-inline: var(--gutter);
 	background-color: var(--color-bg);
 
+	&::before,
+	&::after {
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 100%;
+		block-size: var(--header-fade);
+		content: "";
+		mask-image: var(--header-ramp);
+		pointer-events: none;
+
+		/* No soft edges in forced colors: the ground ends where it ends. */
+		@media (forced-colors: active) {
+			display: none;
+		}
+	}
+
+	/* A small radius: the mask cross-fades sharp and blurred, and a larger
+	   one shows a ghost of the sharp text through the blur. */
+	&::before {
+		backdrop-filter: blur(4px);
+	}
+
+	&::after {
+		background-color: var(--color-bg);
+	}
+
 	&[data-hidden]:not(:has(:focus-visible)) {
-		translate: 0 -100%;
+		translate: 0 calc(-100% - var(--header-fade));
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -26,7 +78,7 @@
 
 @container scroll-state((scrolled: bottom) and (scrollable: top)) {
 	.header:not(:has(:focus-visible)) {
-		translate: 0 -100%;
+		translate: 0 calc(-100% - var(--header-fade));
 	}
 }
 
