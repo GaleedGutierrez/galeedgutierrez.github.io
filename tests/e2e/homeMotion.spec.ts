@@ -93,6 +93,49 @@ test('the ink panel covers the whole hero and the name thins out', async ({
 	).toBe('300');
 });
 
+test('the name thins out as the ink panel sweeps, not after it', async ({
+	page,
+}) => {
+	await page.goto('/');
+	await page.evaluate(async () => document.fonts.ready);
+	// About halfway through the panel's sweep.
+	await scrollTo(page, (await heroEnd(page)) * 0.4);
+
+	const weightOf = async (selector: string): Promise<number> =>
+		Number(
+			await page
+				.locator(selector)
+				.first()
+				.evaluate((name) => getComputedStyle(name).fontWeight),
+		);
+	const panelWeight = await weightOf('section:has(#hero-name) [inert] p');
+
+	expect(panelWeight).toBeLessThan(await weightOf('#hero-name'));
+	expect(panelWeight).toBeGreaterThan(300);
+});
+
+test('on a phone the ink panel rises from the bottom edge in one sweep', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+	// A fifth of the pinned scroll, before the panel reaches the split.
+	await scrollTo(page, (await heroEnd(page)) * 0.2);
+
+	const [top = 0, right = top, , left = right] = await page
+		.locator('section:has(#hero-name) [inert]')
+		.evaluate((element) =>
+			getComputedStyle(element)
+				.clipPath.matchAll(/[\d.]+/gv)
+				.map(Number)
+				.toArray(),
+		);
+
+	// Full width already, its top edge still below the split (58%).
+	expect(left).toBe(0);
+	expect(top).toBeGreaterThan(58);
+});
+
 test('about stays on the ink while it is read, then fades to paper', async ({
 	page,
 }) => {

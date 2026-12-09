@@ -6,12 +6,18 @@
 	--split-start: var(--header-block-size);
 	--split-inline: calc(50% + var(--f-hero-name) * 0.03);
 
+	/* Where the panel starts, closed: at the right edge on wide screens, so
+	   it sweeps left; at the bottom on phones, so it rises. Either way it
+	   keeps one direction through the split to full cover. */
+	--split-from: inset(var(--split-start) 0 0 100%);
+
 	position: relative;
 	margin-block-start: calc(-1 * var(--header-block-size));
 
 	@media (width < 48em) {
 		--split-start: 58%;
 		--split-inline: 0%;
+		--split-from: inset(100% 0 0);
 	}
 
 	/* Motion: the hero grows tall and its stage sticks while the panel
@@ -121,14 +127,15 @@
 	}
 }
 
-/* Once the panel covers the hero, its copy of the name thins out. Only in
-   motion: in the static split it has to match the name it continues. */
+/* As the panel sweeps across, its copy of the name thins out over the same
+   range, so the weight moves with the curtain. Only in motion: in the static
+   split it has to match the name it continues. */
 .overlay .name {
 	@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) and (animation-range: entry) {
 			animation: hero-name-light linear both;
 			animation-timeline: --hero;
-			animation-range: contain 75% contain 95%;
+			animation-range: contain 4% contain 75%;
 		}
 	}
 }
@@ -178,7 +185,7 @@
    curtain that About picks up and fades to paper. */
 @keyframes hero-split {
 	0% {
-		clip-path: inset(var(--split-start) 0 0 100%);
+		clip-path: var(--split-from);
 	}
 
 	50% {
