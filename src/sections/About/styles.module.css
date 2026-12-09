@@ -28,10 +28,26 @@
 	}
 }
 
+/* The first time each part comes into view it plays its entrance once
+   (src/scripts/reveal.ts): the heading, then each line of the lead, stands
+   up off its baseline, and the paragraphs fade in after them. Parts that
+   come into view together follow each other by `--order`. */
 .heading {
 	align-self: start;
+	transform-origin: 50% 100%;
 
 	@mixin display var(--f-display-lg);
+
+	@media (prefers-reduced-motion: no-preference) {
+		&[data-revealed] {
+			animation: about-lift var(--duration-lift) var(--ease-out-expo)
+				calc(var(--order) * 100ms) both;
+		}
+
+		:root[data-reveal-ready] &:not([data-revealed]) {
+			opacity: 0;
+		}
+	}
 
 	/* Clear of the sticky header, which comes back on the way up. */
 	@media (width >= 64em) {
@@ -49,10 +65,37 @@
 	@mixin statement;
 }
 
+.line {
+	display: block;
+	transform-origin: 50% 100%;
+
+	@media (prefers-reduced-motion: no-preference) {
+		.lead[data-revealed] & {
+			animation: about-lift var(--duration-lift) var(--ease-out-expo)
+				calc((var(--order) + var(--i)) * 100ms) both;
+		}
+
+		:root[data-reveal-ready] .lead:not([data-revealed]) & {
+			opacity: 0;
+		}
+	}
+}
+
 .body {
 	max-inline-size: var(--measure);
 
 	@mixin body var(--f-body-lg);
+
+	@media (prefers-reduced-motion: no-preference) {
+		&[data-revealed] {
+			animation: about-fade var(--duration-reveal) var(--ease-out-expo)
+				calc(var(--order) * 100ms) both;
+		}
+
+		:root[data-reveal-ready] &:not([data-revealed]) {
+			opacity: 0;
+		}
+	}
 }
 
 .studies {
@@ -99,6 +142,23 @@
 
 .years {
 	white-space: nowrap;
+}
+
+@keyframes about-lift {
+	from {
+		transform: var(--lift-from);
+		opacity: 0;
+	}
+
+	to {
+		transform: perspective(40em);
+	}
+}
+
+@keyframes about-fade {
+	from {
+		opacity: 0;
+	}
 }
 
 @keyframes about-ink {

@@ -302,6 +302,84 @@ test('the contact heading is lifted letter by letter, once', async ({
 		);
 });
 
+test('about lifts its heading and lead lines, then fades its paragraphs in', async ({
+	page,
+}) => {
+	// Tall enough for the whole section to come into view at once, so the
+	// full cascade plays in one glance.
+	await page.setViewportSize({ width: 1440, height: 2400 });
+	await page.goto('/');
+	await page.evaluate(async () => document.fonts.ready);
+
+	const parts = page.locator(
+		'#sobre-mi-heading, #sobre-mi [data-stagger] > span, #sobre-mi p:not([data-stagger])',
+	);
+	const read = async (
+		property: 'animationDelay' | 'opacity',
+	): Promise<number[]> =>
+		parts.evaluateAll(
+			(elements, name) =>
+				elements.map((element) => {
+					const style = getComputedStyle(element);
+					const value =
+						name === 'opacity'
+							? style.opacity
+							: style.animationDelay;
+
+					return Number(value.replace('s', ''));
+				}),
+			property,
+		);
+	const count = 1 + es.about.lead.length + es.about.body.length;
+
+	// Read as one sentence, shown in hand-set lines.
+	await expect(page.locator('#sobre-mi [data-stagger]')).toHaveText(
+		es.about.lead.join(' '),
+	);
+	await expect(parts).toHaveCount(count);
+	expect(new Set(await read('opacity'))).toStrictEqual(new Set([0]));
+
+	await placeTop(page, '#sobre-mi-heading', 2200);
+	await expect(
+		page.locator('#sobre-mi [data-reveal]:not([data-revealed])'),
+	).toHaveCount(0);
+
+	// Heading, then each line, then each paragraph: one after another.
+	const delays = await read('animationDelay');
+
+	expect(delays).toStrictEqual(delays.toSorted((a, b) => a - b));
+	expect(new Set(delays).size).toBeGreaterThan(count / 2);
+	await expect
+		.poll(async () => read('opacity'))
+		.toStrictEqual(Array.from({ length: count }, () => 1));
+});
+
+test('about rests in place under reduced motion', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await openWide(page);
+	await placeTop(page, '#sobre-mi-heading', 300);
+
+	expect(
+		await page
+			.locator(
+				'#sobre-mi h2, #sobre-mi p, #sobre-mi [data-stagger] > span',
+			)
+			.evaluateAll((elements) =>
+				elements.map((element) => {
+					const { animationName, opacity } =
+						getComputedStyle(element);
+
+					return `${animationName} ${opacity}`;
+				}),
+			),
+	).toStrictEqual(
+		Array.from(
+			{ length: 1 + 1 + es.about.lead.length + es.about.body.length },
+			() => 'none 1',
+		),
+	);
+});
+
 test.describe('with a mouse', () => {
 	// Both projects run this with a mouse; the mobile project's touch screen
 	// gets its own test below.
