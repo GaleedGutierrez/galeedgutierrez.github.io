@@ -14,10 +14,13 @@ const FRAME = 1000 / 60;
 const REST = 0.1;
 // What the ring grows over: things that act when clicked.
 const INTERACTIVE = 'a, button, label, summary, input, select, textarea';
+// What it grows further over, showing an arrow: links into a project.
+const ARROW = '[data-cursor-arrow]';
 
 /**
  * Turns the mouse pointer into a grey dot with a trailing ring that grows over
- * links and controls (src/components/Cursor). The system arrow hides only
+ * links and controls, and over `[data-cursor-arrow]` links into a disc with
+ * an arrow (src/components/Cursor). The system arrow hides only
  * once the dot is on screen: `data-cursor-on` on the root.
  * @param cursor - The decorative cursor, holding the dot and the ring.
  */
@@ -80,10 +83,16 @@ export function initCursor(cursor: HTMLElement): void {
 				);
 			}
 
+			const target =
+				event.target instanceof Element ? event.target : undefined;
+
 			cursor.toggleAttribute(
 				'data-active',
-				event.target instanceof Element &&
-					event.target.closest(INTERACTIVE) !== null,
+				target?.closest(INTERACTIVE) !== null,
+			);
+			cursor.toggleAttribute(
+				'data-arrow',
+				target?.closest(ARROW) !== null,
 			);
 			frame ||= requestAnimationFrame(step);
 		},

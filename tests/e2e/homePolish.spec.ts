@@ -116,8 +116,18 @@ test('the header hides while scrolling down and returns on the way up', async ({
 	await page.goto('/#proyectos');
 
 	const header = page.locator('body > header');
+	// Its fade below included: hidden, none of it stays on screen.
 	const bottom = async (): Promise<number> =>
-		header.evaluate((element) => element.getBoundingClientRect().bottom);
+		header.evaluate(
+			(element) =>
+				element.getBoundingClientRect().bottom +
+				Number(
+					getComputedStyle(element, '::after').height.replace(
+						'px',
+						'',
+					),
+				),
+		);
 	const top = async (): Promise<number> =>
 		header.evaluate((element) => element.getBoundingClientRect().top);
 
@@ -140,25 +150,96 @@ test('the header hides while scrolling down and returns on the way up', async ({
 	await expect.poll(top).toBe(0);
 });
 
+test('the header fades into the page instead of ending in a straight edge', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/');
+
+	const { ground, height, color, blur } = await page
+		.locator('body > header')
+		.evaluate((element) => {
+			const layer = (pseudo: string): Record<string, string> => {
+				const style = getComputedStyle(element, pseudo);
+
+				return {
+					top: style.top,
+					height: style.height,
+					mask: style.maskImage,
+					backdrop: style.backdropFilter,
+				};
+			};
+
+			return {
+				ground: getComputedStyle(element).backgroundColor,
+				height: `${element.getBoundingClientRect().height}px`,
+				color: layer('::after'),
+				blur: layer('::before'),
+			};
+		});
+
+	// Solid behind the links. Below, a band of the same ground runs out to
+	// nothing along an eased curve, so there is no kink where the fade starts
+	// or ends.
+	expect(ground).not.toBe('rgba(0, 0, 0, 0)');
+	expect(color.top).toBe(height);
+	expect(Number(color.height?.replace('px', ''))).toBeGreaterThan(0);
+	expect(color.mask).toMatch(/^linear-gradient\(/v);
+	expect(color.mask).toMatch(/rgba\(0, 0, 0, 0\)\)$/v);
+	// An eased curve needs more stops than its two ends.
+	expect(color.mask?.split('(').length).toBeGreaterThan(8);
+	// No blur of what scrolls under: some engines smear it dark at the
+	// screen's top edge as the header slides past it.
+	expect(blur.backdrop).toBe('none');
+});
+
 test('the sticky About heading stays clear of the header', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto('/');
 
 	const heading = page.locator('#sobre-mi-heading');
 
-	await scrollTo(
-		page,
-		await heading.evaluate((element) => {
-			const about = element.closest('section')?.getBoundingClientRect();
+	const target = await heading.evaluate((element) => {
+		const about = element.closest('section')?.getBoundingClientRect();
 
-			return (about?.bottom ?? 0) + scrollY - innerHeight * 1.5;
-		}),
-	);
+		return (about?.bottom ?? 0) + scrollY - innerHeight * 1.5;
+	});
 
+	// Past it, then back up: the header comes back over the heading.
+	await scrollTo(page, target + 200);
+	await scrollTo(page, target);
+	await expect
+		.poll(async () =>
+			page
+				.locator('body > header')
+				.evaluate((element) => element.getBoundingClientRect().top),
+		)
+		.toBe(0);
+	// Measured at rest, once its entrance has played.
+	await expect
+		.poll(async () =>
+			heading.evaluate((element) =>
+				element
+					.getAnimations()
+					.every(({ playState }) => playState === 'finished'),
+			),
+		)
+		.toBe(true);
+
+	// Clear of the header's fade too, not only its solid ground.
 	const [headerBottom, headingTop] = await Promise.all([
 		page
 			.locator('body > header')
-			.evaluate((element) => element.getBoundingClientRect().bottom),
+			.evaluate(
+				(element) =>
+					element.getBoundingClientRect().bottom +
+					Number(
+						getComputedStyle(element, '::after').height.replace(
+							'px',
+							'',
+						),
+					),
+			),
 		heading.evaluate((element) => element.getBoundingClientRect().top),
 	]);
 

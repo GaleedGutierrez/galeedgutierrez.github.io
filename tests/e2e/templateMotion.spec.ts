@@ -251,55 +251,130 @@ test('the stack band stays still, with no pause, under reduced motion', async ({
 	).toBe('none');
 });
 
-test('the contact heading is lifted letter by letter, once', async ({
+for (const { section, heading } of [
+	{ section: 'servicios', heading: es.services.heading },
+	{ section: 'contacto', heading: es.contact.heading },
+] as const) {
+	test(`the ${section} heading is lifted letter by letter, once`, async ({
+		page,
+	}) => {
+		await openWide(page);
+
+		// Read whole, though each letter moves on its own. One span per
+		// letter: the heading is plain ASCII.
+		await expect(
+			page.getByRole('heading', { level: 2, name: heading, exact: true }),
+		).toBeAttached();
+
+		const letters = page.locator(
+			`#${section}-heading [data-stagger] > span`,
+		);
+		const opacities = async (): Promise<string[]> =>
+			letters.evaluateAll((elements) =>
+				elements.map((element) => getComputedStyle(element).opacity),
+			);
+
+		await expect(letters).toHaveCount(heading.length);
+		expect(new Set(await opacities())).toStrictEqual(new Set(['0']));
+
+		await placeTop(page, `#${section}-heading`, 300);
+		await expect(page.locator(`#${section}-heading`)).toHaveAttribute(
+			'data-revealed',
+		);
+		expect(
+			await letters.evaluateAll((elements) =>
+				elements.map(
+					(element) => getComputedStyle(element).animationDelay,
+				),
+			),
+		).toStrictEqual(
+			Array.from(
+				{ length: heading.length },
+				(_, index) => `${(index * 70) / 1000}s`,
+			),
+		);
+		await expect
+			.poll(opacities)
+			.toStrictEqual(Array.from({ length: heading.length }, () => '1'));
+	});
+}
+
+test('about lifts its heading and lead lines, then fades its paragraphs in', async ({
 	page,
 }) => {
-	await openWide(page);
+	// Tall enough for the whole section to come into view at once, so the
+	// full cascade plays in one glance.
+	await page.setViewportSize({ width: 1440, height: 2400 });
+	await page.goto('/');
+	await page.evaluate(async () => document.fonts.ready);
 
-	// Read whole, though each letter moves on its own. One span per letter:
-	// the heading is plain ASCII.
-	await expect(
-		page.getByRole('heading', {
-			level: 2,
-			name: es.contact.heading,
-			exact: true,
-		}),
-	).toBeAttached();
-
-	const letters = page.locator('#contacto-heading [data-stagger] > span');
-	const opacities = async (): Promise<string[]> =>
-		letters.evaluateAll((elements) =>
-			elements.map((element) => getComputedStyle(element).opacity),
-		);
-
-	await expect(letters).toHaveCount(es.contact.heading.length);
-	expect(new Set(await opacities())).toStrictEqual(new Set(['0']));
-
-	// Straight to the bottom, as the header's link would jump there.
-	await page.evaluate(() => {
-		window.scrollTo({
-			top: document.documentElement.scrollHeight,
-			behavior: 'instant',
-		});
-	});
-	await expect(page.locator('#contacto-heading')).toHaveAttribute(
-		'data-revealed',
+	const parts = page.locator(
+		'#sobre-mi-heading, #sobre-mi [data-stagger] > span, #sobre-mi p:not([data-stagger])',
 	);
+	const read = async (
+		property: 'animationDelay' | 'opacity',
+	): Promise<number[]> =>
+		parts.evaluateAll(
+			(elements, name) =>
+				elements.map((element) => {
+					const style = getComputedStyle(element);
+					const value =
+						name === 'opacity'
+							? style.opacity
+							: style.animationDelay;
+
+					return Number(value.replace('s', ''));
+				}),
+			property,
+		);
+	const count = 1 + es.about.lead.length + es.about.body.length;
+
+	// Read as one sentence, shown in hand-set lines.
+	await expect(page.locator('#sobre-mi [data-stagger]')).toHaveText(
+		es.about.lead.join(' '),
+	);
+	await expect(parts).toHaveCount(count);
+	expect(new Set(await read('opacity'))).toStrictEqual(new Set([0]));
+
+	await placeTop(page, '#sobre-mi-heading', 2200);
+	await expect(
+		page.locator('#sobre-mi [data-reveal]:not([data-revealed])'),
+	).toHaveCount(0);
+
+	// Heading, then each line, then each paragraph: one after another.
+	const delays = await read('animationDelay');
+
+	expect(delays).toStrictEqual(delays.toSorted((a, b) => a - b));
+	expect(new Set(delays).size).toBeGreaterThan(count / 2);
+	await expect
+		.poll(async () => read('opacity'))
+		.toStrictEqual(Array.from({ length: count }, () => 1));
+});
+
+test('about rests in place under reduced motion', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await openWide(page);
+	await placeTop(page, '#sobre-mi-heading', 300);
+
 	expect(
-		await letters.evaluateAll((elements) =>
-			elements.map((element) => getComputedStyle(element).animationDelay),
-		),
+		await page
+			.locator(
+				'#sobre-mi h2, #sobre-mi p, #sobre-mi [data-stagger] > span',
+			)
+			.evaluateAll((elements) =>
+				elements.map((element) => {
+					const { animationName, opacity } =
+						getComputedStyle(element);
+
+					return `${animationName} ${opacity}`;
+				}),
+			),
 	).toStrictEqual(
 		Array.from(
-			{ length: es.contact.heading.length },
-			(_, index) => `${(index * 70) / 1000}s`,
+			{ length: 1 + 1 + es.about.lead.length + es.about.body.length },
+			() => 'none 1',
 		),
 	);
-	await expect
-		.poll(opacities)
-		.toStrictEqual(
-			Array.from({ length: es.contact.heading.length }, () => '1'),
-		);
 });
 
 test.describe('with a mouse', () => {
@@ -342,6 +417,40 @@ test.describe('with a mouse', () => {
 
 		await page.locator('header a').first().hover();
 		await expect(cursor).toHaveAttribute('data-active');
+	});
+
+	test('over a project the ring grows and shows an arrow', async ({
+		page,
+	}) => {
+		await openWide(page);
+
+		const cursor = page.locator('[data-cursor]');
+		const arrow = cursor.locator('svg');
+		const look = async (): Promise<string> =>
+			arrow.evaluate((element) => getComputedStyle(element).opacity);
+		const tile = page.locator('#proyectos a').first();
+
+		await tile.scrollIntoViewIfNeeded();
+		await page.mouse.move(10, 10);
+		await expect(cursor).not.toHaveAttribute('data-arrow');
+		expect(await look()).toBe('0');
+
+		await tile.hover();
+		await expect(cursor).toHaveAttribute('data-arrow');
+		await expect.poll(look).toBe('1');
+
+		// Larger than over a plain link.
+		const ring = Number(
+			await cursor
+				.locator('[data-cursor-ring]')
+				.evaluate((element) => getComputedStyle(element).scale),
+		);
+
+		expect(ring).toBeGreaterThan(1.6);
+
+		await page.locator('header a').first().hover();
+		await expect(cursor).not.toHaveAttribute('data-arrow');
+		await expect.poll(look).toBe('0');
 	});
 });
 

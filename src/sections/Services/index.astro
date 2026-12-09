@@ -24,11 +24,21 @@ const services = t.services.items.map((service, index) => ({
 	class={styles.services}
 	id="servicios"
 >
+	<!-- Read whole, shown letter by letter: each letter is lifted on its own. -->
 	<h2
 		class={styles.heading}
+		data-reveal
 		id="servicios-heading"
 	>
-		{t.services.heading}
+		<span class="sr-only">{t.services.heading}</span>
+		<span
+			aria-hidden="true"
+			data-stagger
+		>
+			{[...t.services.heading].map((letter) => (
+				<span class={styles.letter}>{letter}</span>
+			))}
+		</span>
 	</h2>
 	<div class={styles.track}>
 		<!-- Wide screens in motion: one large icon per service, in reverse
@@ -68,3 +78,10 @@ const services = t.services.items.map((service, index) => ({
 		</ul>
 	</div>
 </section>
+<script>
+	import { initServiceDrift } from '@/scripts/serviceDrift';
+
+	initServiceDrift([
+		...document.querySelectorAll<HTMLElement>('#servicios li > svg'),
+	]);
+</script>

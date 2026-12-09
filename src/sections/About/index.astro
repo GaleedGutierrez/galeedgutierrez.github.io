@@ -20,14 +20,32 @@ const years = ({ startDate, endDate }: (typeof studies)[number]): string =>
 >
 	<h2
 		class={styles.heading}
+		data-reveal
 		id="sobre-mi-heading"
 	>
 		{t.about.heading}
 	</h2>
 	<div class={styles.content}>
-		<p class:list={[styles.lead, 'scroll-lit']}>{t.about.lead}</p>
+		<!-- One sentence, shown in its hand-set lines; the spaces keep it one
+		     sentence to copy and to read aloud. -->
+		<p
+			class={styles.lead}
+			data-reveal
+			data-stagger
+		>
+			{t.about.lead.map((line) => (
+				<>
+					<span class={styles.line}>{line}</span>{' '}
+				</>
+			))}
+		</p>
 		{t.about.body.map((paragraph) => (
-			<p class:list={[styles.body, 'scroll-lit']}>{paragraph}</p>
+			<p
+				class={styles.body}
+				data-reveal
+			>
+				{paragraph}
+			</p>
 		))}
 		<div class={styles.studies}>
 			<h3 class={styles.subheading}>{t.about.studiesHeading}</h3>

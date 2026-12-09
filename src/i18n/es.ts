@@ -33,10 +33,13 @@ export const es = {
 	hero: {
 		name: 'Galeed',
 		statement: 'Hago webs que se pueden leer sin entrecerrar los ojos.',
+		// What the ink panel says in the statement's place as it sweeps over.
+		role: 'Frontend Developer',
 	},
 	about: {
 		heading: 'Sobre mí',
-		lead: 'Soy Galeed Gutierrez, frontend developer.',
+		// Lines set by hand: each one stands up on its own on first sight.
+		lead: ['Soy Galeed Gutierrez,', 'frontend developer.'],
 		body: [
 			'Empecé de chico, apretando F12 sin querer. Curioseando en el inspector cambié un texto de Wikipedia y puse mi nombre. Me sentí un hacker hasta que recargué la página y volvió todo a la normalidad. Me quedé con las ganas de entender cómo funcionaba eso por detrás.',
 			'Tengo astigmatismo y miopía, y aun con lentes hay webs que me cuesta leer: letras chicas, poco contraste, páginas que no te dejan hacer zoom. A mi viejo le pasa lo mismo. Por eso lo primero que reviso en cualquier proyecto es que se pueda leer, agrandar y usar con teclado.',

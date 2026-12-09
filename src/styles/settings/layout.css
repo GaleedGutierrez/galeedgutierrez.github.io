@@ -11,5 +11,8 @@
 	--measure: 62ch;
 	--rule: calc(1 * var(--rem-scale));
 	--header-block-size: calc(80 * var(--rem-scale));
+
+	/* The band below the header where its ground runs out to the page. */
+	--header-fade: calc(var(--space-l) * 1.5);
 	--avatar-size: calc(48 * var(--rem-scale));
 }

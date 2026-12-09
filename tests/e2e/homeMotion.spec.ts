@@ -93,6 +93,87 @@ test('the ink panel covers the whole hero and the name thins out', async ({
 	).toBe('300');
 });
 
+test('the name thins out as the ink panel sweeps, not after it', async ({
+	page,
+}) => {
+	await page.goto('/');
+	await page.evaluate(async () => document.fonts.ready);
+	// About halfway through the panel's sweep.
+	await scrollTo(page, (await heroEnd(page)) * 0.4);
+
+	const weightOf = async (selector: string): Promise<number> =>
+		Number(
+			await page
+				.locator(selector)
+				.first()
+				.evaluate((name) => getComputedStyle(name).fontWeight),
+		);
+	const panelWeight = await weightOf('section:has(#hero-name) [inert] p');
+
+	expect(panelWeight).toBeLessThan(await weightOf('#hero-name'));
+	expect(panelWeight).toBeGreaterThan(300);
+});
+
+/**
+ * The statement the ink panel shows, as painted.
+ * @param page - The page.
+ * @returns The panel statement's rendered text.
+ */
+async function panelStatement(page: Page): Promise<string> {
+	return page
+		.locator('section:has(#hero-name) [inert] p')
+		.nth(1)
+		.evaluate((element) =>
+			[...element.children]
+				.filter((child) => getComputedStyle(child).display !== 'none')
+				.map((child) => child.textContent)
+				.join(' '),
+		);
+}
+
+test('under the ink panel the statement gives way to the role', async ({
+	page,
+}) => {
+	await page.goto('/');
+
+	expect(await panelStatement(page)).toBe(es.hero.role);
+	// The real statement stays the one read aloud.
+	await expect(page.locator('#hero-name ~ div p')).toHaveText(
+		es.hero.statement,
+	);
+});
+
+test('without motion the split keeps the statement in the panel', async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+
+	expect(await panelStatement(page)).toBe(es.hero.statement);
+});
+
+test('on a phone the ink panel rises from the bottom edge in one sweep', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+	// A fifth of the pinned scroll, before the panel reaches the split.
+	await scrollTo(page, (await heroEnd(page)) * 0.2);
+
+	const [top = 0, right = top, , left = right] = await page
+		.locator('section:has(#hero-name) [inert]')
+		.evaluate((element) =>
+			getComputedStyle(element)
+				.clipPath.matchAll(/[\d.]+/gv)
+				.map(Number)
+				.toArray(),
+		);
+
+	// Full width already, its top edge still below the split (58%).
+	expect(left).toBe(0);
+	expect(top).toBeGreaterThan(58);
+});
+
 test('about stays on the ink while it is read, then fades to paper', async ({
 	page,
 }) => {
@@ -173,88 +254,6 @@ test('the dark theme keeps the inverse surfaces dark', async ({ page }) => {
 	expect(brightest).toBeLessThan(64);
 });
 
-/**
- * The WCAG relative luminance of a painted sRGB pixel.
- * @param rgba - The pixel, as `painted` returns it.
- * @returns The luminance, 0 to 1.
- */
-function luminance(rgba: string): number {
-	const [red = 0, green = 0, blue = 0] = rgba
-		.split(',')
-		.slice(0, 3)
-		.map((channel) => {
-			const value = Number(channel) / 255;
-
-			return value <= 0.04045
-				? value / 12.92
-				: ((value + 0.055) / 1.055) ** 2.4;
-		});
-
-	return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-}
-
-/**
- * WCAG contrast between two painted sRGB pixels.
- * @param a - One pixel, as `painted` returns it.
- * @param b - The other.
- * @returns The ratio, 1 to 21.
- */
-function contrast(a: string, b: string): number {
-	const [light = 0, dark = 0] = [luminance(a), luminance(b)].toSorted(
-		(x, y) => y - x,
-	);
-
-	return (light + 0.05) / (dark + 0.05);
-}
-
-for (const colorScheme of ['light', 'dark'] as const) {
-	test(`about's dim text clears 7:1 in its start state, ${colorScheme} theme`, async ({
-		page,
-	}) => {
-		// What Lighthouse audits: the page at the top, with motion on, where
-		// scroll-lit text sits in its start state over About's ink.
-		await page.emulateMedia({ colorScheme });
-		await openWide(page);
-
-		const ground = await painted(page, '#sobre-mi');
-		// Each line's start color, faded by its opacity over About's ground.
-		const starts = await page
-			.locator('#sobre-mi .scroll-lit')
-			.evaluateAll((lines) =>
-				lines.map((line) => {
-					const style = getComputedStyle(line);
-
-					return {
-						color: style.color,
-						opacity: Number(style.opacity),
-					};
-				}),
-			);
-		const ratios = await Promise.all(
-			starts.map(async ({ color, opacity }) => {
-				const pixel = await painted(page, color);
-				const [red = 0, green = 0, blue = 0] = pixel
-					.split(',')
-					.map(Number);
-				const [underRed = 0, underGreen = 0, underBlue = 0] = ground
-					.split(',')
-					.map(Number);
-				const mix = (top: number, bottom: number): number =>
-					Math.round(top * opacity + bottom * (1 - opacity));
-				const seen = [
-					mix(red, underRed),
-					mix(green, underGreen),
-					mix(blue, underBlue),
-				].join(',');
-
-				return contrast(seen, ground);
-			}),
-		);
-
-		expect(Math.min(...ratios)).toBeGreaterThanOrEqual(7);
-	});
-}
-
 for (const [index, { title }] of es.services.items.entries()) {
 	test(`the ${title} icon meets its service at mid-screen`, async ({
 		page,
@@ -283,6 +282,70 @@ for (const [index, { title }] of es.services.items.entries()) {
 		expect(Math.abs(offset)).toBeLessThan(24);
 	});
 }
+
+test('on a phone, each service icon drifts down with the scroll and stays', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+
+	const row = page.locator('#servicios li').first();
+	// Where the icon sits in its row with the row's middle at a given share
+	// of the screen's height, from the top.
+	const drift = async (share: number): Promise<number> => {
+		await scrollTo(
+			page,
+			await row.evaluate((element, at) => {
+				const box = element.getBoundingClientRect();
+
+				return box.top + scrollY + box.height / 2 - innerHeight * at;
+			}, share),
+		);
+
+		return row.evaluate((element) => {
+			const icon = element.querySelector('svg');
+
+			return (
+				(icon?.getBoundingClientRect().top ?? 0) -
+				element.getBoundingClientRect().top
+			);
+		});
+	};
+
+	const before = await drift(1.5);
+	const landed = await drift(0.5);
+
+	// Scrolling down, it travels far enough to see, and lands by the time
+	// its service reaches mid-screen.
+	expect(landed).toBeGreaterThan(before + 60);
+	expect(await drift(0.2)).toBeCloseTo(landed, 0);
+
+	// Scrolling back up, it stays where it landed: no running in reverse.
+	expect(await drift(1.5)).toBeCloseTo(landed, 0);
+
+	// Landed, it keeps clear air above the title.
+	const gap = await row.evaluate((element) => {
+		const icon = element.querySelector('svg')?.getBoundingClientRect();
+		const title = element.querySelector('h3')?.getBoundingClientRect();
+
+		return (title?.top ?? 0) - (icon?.bottom ?? 0);
+	});
+
+	expect(gap).toBeGreaterThanOrEqual(24);
+});
+
+test('without motion, the service icons stay put', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+
+	expect(
+		await page
+			.locator('#servicios li svg')
+			.first()
+			.evaluate((icon) => getComputedStyle(icon).translate),
+	).toBe('none');
+});
 
 test('the hero has no rotating badge', async ({ page }) => {
 	await page.goto('/');

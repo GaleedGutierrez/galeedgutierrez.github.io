@@ -1,10 +1,12 @@
 ---
+import { Icon } from 'astro-icon/components';
+
 import styles from './styles.module.css';
 ---
 
 <!-- Decorative: a grey dot that stands in for the system arrow, and a ring that
-	 trails it. Mouse only; touch, reduced motion and forced colors keep the
-	 system cursor. -->
+	 trails it, with an arrow for project links. Mouse only; touch, reduced
+	 motion and forced colors keep the system cursor. -->
 <div
 	aria-hidden="true"
 	class={styles.cursor}
@@ -13,7 +15,12 @@ import styles from './styles.module.css';
 	<div
 		class={styles.ring}
 		data-cursor-ring
-	></div>
+	>
+		<Icon
+			class={styles.arrow}
+			name="lucide:arrow-right"
+		/>
+	</div>
 	<div
 		class={styles.dot}
 		data-cursor-dot
