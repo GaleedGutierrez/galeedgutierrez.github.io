@@ -53,7 +53,11 @@ const mailto = `mailto:${person.email}`;
 			<p class={styles.name}>{t.hero.name}</p>
 			<div class={styles.foot}>
 				<div class={styles.copy}>
-					<p class={styles.statement}>{t.hero.statement}</p>
+					<!-- In motion the panel trades the statement for the role. -->
+					<p class={styles.statement}>
+						<span class={styles.still}>{t.hero.statement}</span>
+						<span class={styles.swept}>{t.hero.role}</span>
+					</p>
 					<span class={styles.email}>{person.email}</span>
 				</div>
 			</div>

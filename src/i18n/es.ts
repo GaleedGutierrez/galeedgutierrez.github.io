@@ -33,6 +33,8 @@ export const es = {
 	hero: {
 		name: 'Galeed',
 		statement: 'Hago webs que se pueden leer sin entrecerrar los ojos.',
+		// What the ink panel says in the statement's place as it sweeps over.
+		role: 'Frontend Developer',
 	},
 	about: {
 		heading: 'Sobre mí',

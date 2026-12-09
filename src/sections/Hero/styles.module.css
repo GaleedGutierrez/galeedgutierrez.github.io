@@ -175,6 +175,25 @@
 	}
 }
 
+/* The panel's statement: the same line in the static split, which shows the
+   panel where the statement sits on phones; in motion, where the panel
+   sweeps over it, the role takes its place. */
+.swept {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) and (animation-range: entry) {
+		.still {
+			display: none;
+		}
+
+		.swept {
+			display: inline;
+		}
+	}
+}
+
 /* A focused link in the real layer stays visible above the inert panel. */
 .stage:has(.layer:not(.overlay) :focus-visible) .overlay {
 	visibility: hidden;

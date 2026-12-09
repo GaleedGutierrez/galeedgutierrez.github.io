@@ -114,6 +114,44 @@ test('the name thins out as the ink panel sweeps, not after it', async ({
 	expect(panelWeight).toBeGreaterThan(300);
 });
 
+/**
+ * The statement the ink panel shows, as painted.
+ * @param page - The page.
+ * @returns The panel statement's rendered text.
+ */
+async function panelStatement(page: Page): Promise<string> {
+	return page
+		.locator('section:has(#hero-name) [inert] p')
+		.nth(1)
+		.evaluate((element) =>
+			[...element.children]
+				.filter((child) => getComputedStyle(child).display !== 'none')
+				.map((child) => child.textContent)
+				.join(' '),
+		);
+}
+
+test('under the ink panel the statement gives way to the role', async ({
+	page,
+}) => {
+	await page.goto('/');
+
+	expect(await panelStatement(page)).toBe(es.hero.role);
+	// The real statement stays the one read aloud.
+	await expect(page.locator('#hero-name ~ div p')).toHaveText(
+		es.hero.statement,
+	);
+});
+
+test('without motion the split keeps the statement in the panel', async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+
+	expect(await panelStatement(page)).toBe(es.hero.statement);
+});
+
 test('on a phone the ink panel rises from the bottom edge in one sweep', async ({
 	page,
 }) => {
