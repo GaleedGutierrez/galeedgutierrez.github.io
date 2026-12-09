@@ -301,3 +301,58 @@ test('the contact heading is lifted letter by letter, once', async ({
 			Array.from({ length: es.contact.heading.length }, () => '1'),
 		);
 });
+
+test.describe('with a mouse', () => {
+	// Both projects run this with a mouse; the mobile project's touch screen
+	// gets its own test below.
+	test.use({ hasTouch: false, isMobile: false });
+
+	test('a grey dot stands in for the arrow, its ring trails and swells over links', async ({
+		page,
+	}) => {
+		await openWide(page);
+
+		const cursor = page.locator('[data-cursor]');
+		const translate = async (selector: string): Promise<string> =>
+			cursor
+				.locator(selector)
+				.evaluate((element) => getComputedStyle(element).translate);
+		const systemCursor = async (): Promise<string> =>
+			page.evaluate(() => getComputedStyle(document.body).cursor);
+
+		await expect(cursor).not.toHaveAttribute('data-visible');
+		expect(await systemCursor()).not.toBe('none');
+
+		await page.mouse.move(400, 300);
+		await expect(cursor).toHaveAttribute('data-visible');
+		expect(await translate('[data-cursor-dot]')).toBe('400px 300px');
+		await expect.poll(systemCursor).toBe('none');
+
+		await page.mouse.move(600, 400);
+		expect(await translate('[data-cursor-dot]')).toBe('600px 400px');
+		await expect
+			.poll(async () => translate('[data-cursor-ring]'))
+			.toBe('600px 400px');
+
+		await page.locator('header a').first().hover();
+		await expect(cursor).toHaveAttribute('data-active');
+	});
+});
+
+test.describe('on a touch screen', () => {
+	test.use({ hasTouch: true, isMobile: true });
+
+	test('the system cursor stays, with no dot', async ({ page }) => {
+		await page.goto('/');
+
+		await expect(page.locator('[data-cursor]')).toBeHidden();
+	});
+});
+
+test('the dot stays off under reduced motion', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await openWide(page);
+	await page.mouse.move(400, 300);
+
+	await expect(page.locator('[data-cursor]')).toBeHidden();
+});

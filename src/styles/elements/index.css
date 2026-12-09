@@ -45,3 +45,10 @@ a {
 :focus {
 	scroll-margin-block-start: var(--header-block-size);
 }
+
+/* The cursor dot stands in for the system arrow once it is on screen
+   (src/scripts/cursor.ts), over links and controls too. */
+:root[data-cursor-on],
+:root[data-cursor-on] * {
+	cursor: none;
+}
