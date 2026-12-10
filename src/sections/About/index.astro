@@ -48,8 +48,17 @@ const years = ({ startDate, endDate }: (typeof studies)[number]): string =>
 			</p>
 		))}
 		<div class={styles.studies}>
-			<h3 class={styles.subheading}>{t.about.studiesHeading}</h3>
-			<ul class={styles.list}>
+			<h3
+				class={styles.subheading}
+				data-reveal
+			>
+				{t.about.studiesHeading}
+			</h3>
+			<ul
+				class={styles.list}
+				data-reveal
+				data-stagger
+			>
 				{studies.map((study) => (
 					<li class={styles.study}>
 						<span class={styles.title}>{study.title}</span>

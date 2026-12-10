@@ -105,8 +105,24 @@
 	padding-block-start: var(--space-l);
 }
 
+/* The studies enter like the rest of About, once: the subheading stands up
+   off its baseline, then each row, rule and all, is uncovered from its
+   start, one after another, like the project screenshots. */
 .subheading {
+	transform-origin: 50% 100%;
+
 	@mixin display var(--f-display-sm);
+
+	@media (prefers-reduced-motion: no-preference) {
+		&[data-revealed] {
+			animation: about-lift var(--duration-lift) var(--ease-out-expo)
+				calc(var(--order) * 100ms) both;
+		}
+
+		:root[data-reveal-ready] &:not([data-revealed]) {
+			opacity: 0;
+		}
+	}
 }
 
 .list {
@@ -118,6 +134,17 @@
 	gap: var(--space-2xs);
 	padding-block: var(--space-s);
 	border-block-end: var(--rule) solid var(--color-rule);
+
+	@media (prefers-reduced-motion: no-preference) {
+		.list[data-revealed] & {
+			animation: about-wipe var(--duration-reveal) var(--ease-out-expo)
+				calc((var(--order) + var(--i) + 1) * 100ms) both;
+		}
+
+		:root[data-reveal-ready] .list:not([data-revealed]) & {
+			clip-path: inset(0 100% 0 0);
+		}
+	}
 
 	/* Fixed shares, so a long school name wraps inside its own column and
 	   still ends at the row's end instead of pushing the title aside. */
@@ -153,6 +180,16 @@
 
 	to {
 		transform: perspective(40em);
+	}
+}
+
+@keyframes about-wipe {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+
+	to {
+		clip-path: inset(0);
 	}
 }
 
