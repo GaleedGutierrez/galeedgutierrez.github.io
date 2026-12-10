@@ -309,7 +309,7 @@ test('about lifts its heading and lead lines, then fades its paragraphs in', asy
 	await page.evaluate(async () => document.fonts.ready);
 
 	const parts = page.locator(
-		'#sobre-mi-heading, #sobre-mi [data-stagger] > span, #sobre-mi p:not([data-stagger])',
+		'#sobre-mi-heading, #sobre-mi p[data-stagger] > span, #sobre-mi p:not([data-stagger])',
 	);
 	const read = async (
 		property: 'animationDelay' | 'opacity',
@@ -330,7 +330,7 @@ test('about lifts its heading and lead lines, then fades its paragraphs in', asy
 	const count = 1 + es.about.lead.length + es.about.body.length;
 
 	// Read as one sentence, shown in hand-set lines.
-	await expect(page.locator('#sobre-mi [data-stagger]')).toHaveText(
+	await expect(page.locator('#sobre-mi p[data-stagger]')).toHaveText(
 		es.about.lead.join(' '),
 	);
 	await expect(parts).toHaveCount(count);
@@ -359,7 +359,7 @@ test('about rests in place under reduced motion', async ({ page }) => {
 	expect(
 		await page
 			.locator(
-				'#sobre-mi h2, #sobre-mi p, #sobre-mi [data-stagger] > span',
+				'#sobre-mi h2, #sobre-mi p, #sobre-mi p[data-stagger] > span',
 			)
 			.evaluateAll((elements) =>
 				elements.map((element) => {
@@ -373,6 +373,90 @@ test('about rests in place under reduced motion', async ({ page }) => {
 		Array.from(
 			{ length: 1 + 1 + es.about.lead.length + es.about.body.length },
 			() => 'none 1',
+		),
+	);
+});
+
+test('the studies lift their heading and wipe their rows in, one by one', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 2400 });
+	await page.goto('/');
+
+	const heading = page.getByRole('heading', {
+		level: 3,
+		name: es.about.studiesHeading,
+	});
+	const rows = page.locator('#sobre-mi li');
+	const clips = async (): Promise<string[]> =>
+		rows.evaluateAll((elements) =>
+			elements.map((element) => getComputedStyle(element).clipPath),
+		);
+
+	// Before they come into view: the heading hidden, each row clipped away.
+	expect(
+		await heading.evaluate((element) => getComputedStyle(element).opacity),
+	).toBe('0');
+	expect(await clips()).not.toContain('none');
+
+	await placeTop(page, '#sobre-mi-heading', 2200);
+	await expect(
+		page.locator('#sobre-mi [data-reveal]:not([data-revealed])'),
+	).toHaveCount(0);
+
+	// The heading, then each row, one after another.
+	const delays = await page
+		.locator('#sobre-mi h3, #sobre-mi li')
+		.evaluateAll((elements) =>
+			elements.map((element) =>
+				Number(
+					getComputedStyle(element).animationDelay.replace('s', ''),
+				),
+			),
+		);
+
+	expect(delays).toStrictEqual(delays.toSorted((a, b) => a - b));
+	expect(new Set(delays).size).toBe(delays.length);
+	await expect
+		.poll(async () =>
+			heading.evaluate((element) => getComputedStyle(element).opacity),
+		)
+		.toBe('1');
+	// Landed, every side of every row's clip is back at zero.
+	await expect
+		.poll(async () => {
+			const landed = await clips();
+
+			return landed.every((clip) =>
+				clip
+					.replace('inset(', '')
+					.replace(')', '')
+					.split(' ')
+					.every((side) => ['0', '0px', '0%'].includes(side)),
+			);
+		})
+		.toBe(true);
+});
+
+test('the studies rest in place under reduced motion', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await openWide(page);
+
+	expect(
+		await page
+			.locator('#sobre-mi h3, #sobre-mi li')
+			.evaluateAll((elements) =>
+				elements.map((element) => {
+					const { animationName, clipPath, opacity } =
+						getComputedStyle(element);
+
+					return `${animationName} ${clipPath} ${opacity}`;
+				}),
+			),
+	).toStrictEqual(
+		Array.from(
+			{ length: 1 + (await page.locator('#sobre-mi li').count()) },
+			() => 'none none 1',
 		),
 	);
 });
