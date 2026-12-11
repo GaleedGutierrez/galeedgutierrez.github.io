@@ -77,7 +77,7 @@ const year = (date: Date): string => String(date.getFullYear());
 		>
 			{t.projects.intro}
 		</p>
-		{groups.map(({ kind, label, lang, intro, projects }, groupIndex) => (
+		{groups.map(({ kind, label, lang, intro, projects }) => (
 			<section
 				aria-labelledby={`${kind}-heading`}
 				class={styles.group}
@@ -113,9 +113,7 @@ const year = (date: Date): string => String(date.getFullYear());
 									alt=""
 									class={styles.thumb}
 									formats={['avif', 'webp']}
-									loading={
-										groupIndex === 0 ? 'eager' : 'lazy'
-									}
+									loading={'eager'}
 									pictureAttributes={{ class: styles.frame }}
 									sizes="(width >= 48em) 240px, 96px"
 									src={project.image}

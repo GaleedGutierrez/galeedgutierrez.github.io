@@ -99,6 +99,23 @@ test('the Proyectos heading lands whole before the tiles ride over it', async ({
 	expect(isCovered).toBe(false);
 });
 
+test('curated project screenshots start loading with the index', async ({
+	page,
+}) => {
+	await page.goto('/proyectos/', { waitUntil: 'domcontentloaded' });
+
+	const images = page.locator('main a:has(img) img');
+
+	await expect(images.first()).toBeAttached();
+	expect(
+		await images.evaluateAll((elements) =>
+			elements.map((image) => (image as HTMLImageElement).loading),
+		),
+	).toStrictEqual(
+		Array.from({ length: await images.count() }, () => 'eager'),
+	);
+});
+
 /** Phone widths, the narrowest first. */
 const PHONES = [320, 390] as const;
 
@@ -118,6 +135,8 @@ for (const width of PHONES) {
 		const context = await browser.newContext({
 			baseURL,
 			viewport: { width, height: 800 },
+			// Measure the final typography without 31 entrances competing.
+			reducedMotion: 'reduce',
 		});
 		const split = await Promise.all(
 			paths.map(async (path) => {

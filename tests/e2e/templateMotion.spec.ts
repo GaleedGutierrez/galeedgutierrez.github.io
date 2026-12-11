@@ -2,6 +2,8 @@ import { expect, type Page, test } from '@playwright/test';
 
 import { es } from '../../src/i18n/es';
 
+const PROJECT_PATH = '/blog/freelance-projects/0/youtube-downloader/';
+
 /**
  * Opens the home at a desktop size, fonts loaded.
  * @param page - The page.
@@ -543,6 +545,138 @@ test.describe('the projects index without JavaScript', () => {
 			'1',
 		);
 		await expect(firstRow.locator('img')).toHaveCSS('clip-path', 'none');
+	});
+});
+
+test('the project detail lifts its title, unveils its screenshot and draws the facts', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto(PROJECT_PATH);
+	await page.evaluate(async () => document.fonts.ready);
+
+	const title = page.locator('#project-title');
+	const description = page.locator('header > p').nth(1);
+	const screenshot = page.locator('article > picture > img');
+	const facts = page.locator('article > dl');
+	const firstFact = facts.locator('> div').first();
+
+	await expect(title).toHaveCSS('animation-name', /detail-lift/v);
+	await placeTop(page, 'header > p:nth-of-type(2)', 600);
+	await expect(description).toHaveCSS('animation-name', /detail-lift/v);
+	await expect(description).toHaveCSS('animation-delay', '0.3s');
+	await placeTop(page, 'article > picture', 700);
+	await expect(screenshot).toHaveAttribute('data-revealed');
+	await expect(screenshot).toHaveCSS('animation-name', /detail-unveil/v);
+	await expect
+		.poll(async () =>
+			screenshot.evaluate(
+				(element) => getComputedStyle(element).clipPath,
+			),
+		)
+		.toMatch(/^inset\(0px(?: 0px 0%)?\)$/v);
+	await expect(title).toHaveCSS('opacity', '1');
+
+	await placeTop(page, 'article > dl', 700);
+	await expect(facts).toHaveAttribute('data-revealed');
+	await expect
+		.poll(async () =>
+			firstFact.evaluate(
+				(element) => getComputedStyle(element, '::before').transform,
+			),
+		)
+		.toBe('matrix(1, 0, 0, 1, 0, 0)');
+});
+
+test('case headings lift, their items wipe in and testimonials follow', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto(PROJECT_PATH);
+	await page.evaluate(async () => document.fonts.ready);
+
+	const heading = page.locator('article > section h2').first();
+	const list = page.locator('article > section > ul').first();
+	const items = list.locator('li');
+
+	await placeTop(page, 'article > section > ul', 700);
+	await expect(heading).toHaveAttribute('data-revealed');
+	await expect(heading).toHaveCSS('animation-name', /detail-lift/v);
+	await expect(list).toHaveAttribute('data-revealed');
+	await expect(items.first()).toHaveCSS('animation-name', /detail-wipe/v);
+	expect(
+		await items.evaluateAll((elements) =>
+			elements.map((element) => getComputedStyle(element).animationDelay),
+		),
+	).toStrictEqual(
+		Array.from(
+			{ length: await items.count() },
+			(_, index) => `${(150 + index * 100) / 1000}s`,
+		),
+	);
+	await expect
+		.poll(async () =>
+			items.evaluateAll((elements) =>
+				elements.every((element) =>
+					getComputedStyle(element)
+						.clipPath.replace('inset(', '')
+						.replace(')', '')
+						.split(' ')
+						.every((side) => ['0', '0px', '0%'].includes(side)),
+				),
+			),
+		)
+		.toBe(true);
+
+	const testimonial = page.locator('article figure').first();
+	const quote = testimonial.locator('blockquote p');
+
+	await placeTop(page, 'article figure', 700);
+	await expect(testimonial).toHaveAttribute('data-revealed');
+	await expect(quote).toHaveCSS('animation-name', /detail-lift/v);
+	await expect(testimonial.locator('figcaption')).toHaveCSS(
+		'animation-name',
+		/detail-fade/v,
+	);
+});
+
+test('the project detail rests whole under reduced motion', async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto(PROJECT_PATH);
+
+	await expect(page.locator('#project-title')).toHaveCSS(
+		'animation-name',
+		'none',
+	);
+	await expect(page.locator('#project-title')).toHaveCSS('opacity', '1');
+	await expect(page.locator('article > picture > img')).toHaveCSS(
+		'clip-path',
+		'none',
+	);
+	expect(
+		await page
+			.locator('article > dl > div')
+			.first()
+			.evaluate(
+				(element) => getComputedStyle(element, '::before').content,
+			),
+	).toBe('none');
+});
+
+test.describe('the project detail without JavaScript', () => {
+	test.use({ javaScriptEnabled: false });
+
+	test('keeps the case and its facts visible', async ({ page }) => {
+		await page.goto(PROJECT_PATH);
+
+		await expect(page.locator('#project-title')).toBeVisible();
+		await expect(page.locator('article > picture > img')).toHaveCSS(
+			'clip-path',
+			'none',
+		);
+		await expect(page.locator('article > dl > div').first()).toBeVisible();
 	});
 });
 
