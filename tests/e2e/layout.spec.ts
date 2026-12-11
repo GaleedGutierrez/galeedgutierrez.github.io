@@ -165,8 +165,21 @@ for (const width of PHONES) {
 
 		const offsets = await page
 			.locator('main a:has(img)')
-			.evaluateAll((rows) =>
-				rows.map((row) => {
+			.evaluateAll(async (rows) => {
+				// Measure the finished grid, not a title tipped back mid-entrance.
+				await Promise.all(
+					rows.flatMap((row) =>
+						row
+							.getAnimations({ subtree: true })
+							.filter(
+								({ timeline }) =>
+									timeline === document.timeline,
+							)
+							.map(async ({ finished }) => finished),
+					),
+				);
+
+				return rows.map((row) => {
 					const image = row.querySelector('img');
 					const tops = [...row.querySelectorAll(':scope > span')]
 						.map((span) => span.getBoundingClientRect())
@@ -177,8 +190,8 @@ for (const width of PHONES) {
 						(image?.getBoundingClientRect().top ?? 0) -
 							Math.min(...tops),
 					);
-				}),
-			);
+				});
+			});
 
 		expect(Math.max(...offsets)).toBeLessThanOrEqual(1);
 	});
