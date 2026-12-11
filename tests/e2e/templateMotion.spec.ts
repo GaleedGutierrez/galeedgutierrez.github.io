@@ -461,6 +461,91 @@ test('the studies rest in place under reduced motion', async ({ page }) => {
 	);
 });
 
+test('the projects index reveals its headings, rules and rows in reading order', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/proyectos/');
+	await page.evaluate(async () => document.fonts.ready);
+
+	const heading = page.locator('#personal-heading');
+	const list = page.locator('#personal > ul').first();
+	const firstRow = list.locator('a[data-reveal]').first();
+	const thumbnail = firstRow.locator('img');
+	const title = firstRow.locator('> span').first();
+
+	await expect(heading).toHaveCSS('opacity', '0');
+	await expect(title).toHaveCSS('opacity', '0');
+	expect(
+		await thumbnail.evaluate(
+			(element) => getComputedStyle(element).clipPath,
+		),
+	).toBe('inset(0px 0px 100%)');
+
+	await placeTop(page, '#personal > ul', 700);
+	await expect(heading).toHaveAttribute('data-revealed');
+	await expect(list).toHaveAttribute('data-revealed');
+	await expect(firstRow).toHaveAttribute('data-revealed');
+	await expect(thumbnail).toHaveCSS('animation-name', /projects-unveil/v);
+	await expect(title).toHaveCSS('animation-name', /projects-lift/v);
+
+	await expect
+		.poll(async () =>
+			thumbnail.evaluate((element) => getComputedStyle(element).clipPath),
+		)
+		.toMatch(/^inset\(0px(?: 0px 0%)?\)$/v);
+	await expect(title).toHaveCSS('opacity', '1');
+	await expect
+		.poll(async () =>
+			list.evaluate(
+				(element) => getComputedStyle(element, '::before').transform,
+			),
+		)
+		.toBe('matrix(1, 0, 0, 1, 0, 0)');
+});
+
+test('the projects index rests whole under reduced motion', async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/proyectos/');
+
+	const list = page.locator('#personal > ul').first();
+	const firstRow = list.locator('a').first();
+
+	await placeTop(page, '#personal > ul', 700);
+	await expect(page.locator('#personal-heading')).toHaveCSS(
+		'animation-name',
+		'none',
+	);
+	await expect(page.locator('#personal-heading')).toHaveCSS('opacity', '1');
+	await expect(firstRow.locator('> span').first()).toHaveCSS('opacity', '1');
+	await expect(firstRow.locator('img')).toHaveCSS('clip-path', 'none');
+	expect(
+		await list.evaluate(
+			(element) => getComputedStyle(element, '::before').content,
+		),
+	).toBe('none');
+});
+
+test.describe('the projects index without JavaScript', () => {
+	test.use({ javaScriptEnabled: false });
+
+	test('keeps every project visible', async ({ page }) => {
+		await page.goto('/proyectos/');
+
+		const firstRow = page.locator('#personal > ul a').first();
+
+		await expect(page.locator('#projects-heading')).toBeVisible();
+		await expect(firstRow).toBeVisible();
+		await expect(firstRow.locator('> span').first()).toHaveCSS(
+			'opacity',
+			'1',
+		);
+		await expect(firstRow.locator('img')).toHaveCSS('clip-path', 'none');
+	});
+});
+
 test.describe('with a mouse', () => {
 	// Both projects run this with a mouse; the mobile project's touch screen
 	// gets its own test below.

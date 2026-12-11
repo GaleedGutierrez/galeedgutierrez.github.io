@@ -66,11 +66,17 @@ const year = (date: Date): string => String(date.getFullYear());
 	>
 		<h1
 			class={styles.heading}
+			data-reveal
 			id="projects-heading"
 		>
 			{t.projects.heading}
 		</h1>
-		<p class={styles.intro}>{t.projects.intro}</p>
+		<p
+			class={styles.intro}
+			data-reveal
+		>
+			{t.projects.intro}
+		</p>
 		{groups.map(({ kind, label, lang, intro, projects }, groupIndex) => (
 			<section
 				aria-labelledby={`${kind}-heading`}
@@ -79,17 +85,28 @@ const year = (date: Date): string => String(date.getFullYear());
 			>
 				<h2
 					class={styles['group-heading']}
+					data-reveal
 					id={`${kind}-heading`}
 					lang={lang}
 				>
 					{label}
 				</h2>
-				<p class={styles['group-intro']}>{intro}</p>
-				<ul class={styles.list}>
+				<p
+					class={styles['group-intro']}
+					data-reveal
+				>
+					{intro}
+				</p>
+				<ul
+					class={styles.list}
+					data-reveal
+				>
 					{projects.map((project) => (
 						<li>
 							<a
 								class={styles.row}
+								data-cursor-arrow
+								data-reveal
 								href={project.path}
 							>
 								<Picture
@@ -128,6 +145,7 @@ const year = (date: Date): string => String(date.getFullYear());
 					<>
 						<h3
 							class={styles['archive-heading']}
+							data-reveal
 							id="archive-heading"
 						>
 							{t.projects.archiveHeading}
@@ -135,11 +153,14 @@ const year = (date: Date): string => String(date.getFullYear());
 						<ul
 							aria-labelledby="archive-heading"
 							class={styles.list}
+							data-reveal
 						>
 							{archived.map((project) => (
 								<li>
 									<a
 										class={styles.entry}
+										data-cursor-arrow
+										data-reveal
 										href={project.path}
 									>
 										<span class={styles['entry-title']}>
