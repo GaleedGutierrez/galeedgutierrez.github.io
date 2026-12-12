@@ -551,23 +551,48 @@ test.describe('the projects index without JavaScript', () => {
 test('the project detail lifts its title, unveils its screenshot and draws the facts', async ({
 	page,
 }) => {
-	await page.setViewportSize({ width: 1440, height: 900 });
+	// Tall enough for the intro and poster to arrive together in reading order.
+	await page.setViewportSize({ width: 1440, height: 2400 });
 	await page.goto(PROJECT_PATH);
 	await page.evaluate(async () => document.fonts.ready);
 
 	const title = page.locator('#project-title');
-	const description = page.locator('header > p').nth(1);
+	const kind = page.locator('article header > p').first();
+	const description = page.locator('article header > p').nth(1);
+	const trailingIntro = page.locator('article header > [data-reveal]').last();
 	const screenshot = page.locator('article > picture > img');
 	const facts = page.locator('article > dl');
 	const firstFact = facts.locator('> div').first();
 
 	await expect(title).toHaveCSS('animation-name', /detail-lift/v);
-	await placeTop(page, 'header > p:nth-of-type(2)', 600);
 	await expect(description).toHaveCSS('animation-name', /detail-lift/v);
-	await expect(description).toHaveCSS('animation-delay', '0.3s');
-	await placeTop(page, 'article > picture', 700);
+	await expect(trailingIntro).toHaveAttribute('data-revealed');
 	await expect(screenshot).toHaveAttribute('data-revealed');
 	await expect(screenshot).toHaveCSS('animation-name', /detail-unveil/v);
+
+	const readDelay = async (locator: typeof title): Promise<number> =>
+		locator.evaluate((element) =>
+			Number(getComputedStyle(element).animationDelay.replace('s', '')),
+		);
+	const [
+		titleDelay,
+		kindDelay,
+		descriptionDelay,
+		trailingDelay,
+		screenshotDelay,
+	] = await Promise.all([
+		readDelay(title),
+		readDelay(kind),
+		readDelay(description),
+		readDelay(trailingIntro),
+		readDelay(screenshot),
+	]);
+
+	expect(titleDelay).toBeLessThan(kindDelay);
+	expect(kindDelay).toBeLessThan(descriptionDelay);
+	expect(descriptionDelay).toBeLessThan(trailingDelay);
+	expect(trailingDelay).toBeLessThan(screenshotDelay);
+
 	await expect
 		.poll(async () =>
 			screenshot.evaluate(
@@ -588,7 +613,7 @@ test('the project detail lifts its title, unveils its screenshot and draws the f
 		.toBe('matrix(1, 0, 0, 1, 0, 0)');
 });
 
-test('case headings lift, their items wipe in and testimonials follow', async ({
+test('case headings lift, their items rise with a capped stagger and testimonials follow', async ({
 	page,
 }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
@@ -603,7 +628,10 @@ test('case headings lift, their items wipe in and testimonials follow', async ({
 	await expect(heading).toHaveAttribute('data-revealed');
 	await expect(heading).toHaveCSS('animation-name', /detail-lift/v);
 	await expect(list).toHaveAttribute('data-revealed');
-	await expect(items.first()).toHaveCSS('animation-name', /detail-wipe/v);
+	await expect(items.first()).toHaveCSS('animation-name', /detail-item/v);
+
+	const expectedDelays = ['0.06s', '0.11s', '0.15s'];
+
 	expect(
 		await items.evaluateAll((elements) =>
 			elements.map((element) => getComputedStyle(element).animationDelay),
@@ -611,27 +639,31 @@ test('case headings lift, their items wipe in and testimonials follow', async ({
 	).toStrictEqual(
 		Array.from(
 			{ length: await items.count() },
-			(_, index) => `${(150 + index * 100) / 1000}s`,
+			(_, index) => expectedDelays.at(index) ?? '0.18s',
 		),
 	);
 	await expect
 		.poll(async () =>
 			items.evaluateAll((elements) =>
-				elements.every((element) =>
-					getComputedStyle(element)
-						.clipPath.replace('inset(', '')
-						.replace(')', '')
-						.split(' ')
-						.every((side) => ['0', '0px', '0%'].includes(side)),
+				elements.every(
+					(element) => getComputedStyle(element).opacity === '1',
 				),
 			),
 		)
 		.toBe(true);
 
-	const testimonial = page.locator('article figure').first();
+	const testimonialSection = page.locator('article > section:has(figure)');
+	const testimonialHeading = testimonialSection.locator('h2');
+	const testimonial = testimonialSection.locator('figure').first();
 	const quote = testimonial.locator('blockquote p');
 
-	await placeTop(page, 'article figure', 700);
+	await placeTop(page, 'article > section:has(figure)', 700);
+	await expect(testimonialHeading).toHaveAttribute('data-revealed');
+	await expect(testimonialHeading).toHaveCSS(
+		'animation-name',
+		/detail-lift/v,
+	);
+	await expect(testimonialHeading).toHaveCSS('opacity', '1');
 	await expect(testimonial).toHaveAttribute('data-revealed');
 	await expect(quote).toHaveCSS('animation-name', /detail-lift/v);
 	await expect(testimonial.locator('figcaption')).toHaveCSS(

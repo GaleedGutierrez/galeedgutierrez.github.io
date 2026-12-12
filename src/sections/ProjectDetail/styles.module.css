@@ -59,11 +59,25 @@
 	text-decoration: none;
 	transition:
 		background-color var(--duration-fast) var(--ease-out-expo),
-		color var(--duration-fast) var(--ease-out-expo);
+		color var(--duration-fast) var(--ease-out-expo),
+		transform var(--duration-fast) var(--ease-out-expo);
 
-	&:hover {
+	&:focus-visible {
 		background-color: var(--color-fg);
 		color: var(--color-bg);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		&:hover {
+			background-color: var(--color-fg);
+			color: var(--color-bg);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		&:active {
+			transform: scale(0.97);
+		}
 	}
 
 	@mixin body var(--f-body-lg);
@@ -201,16 +215,17 @@
 	stroke-width: 1.5;
 }
 
-/* One authored moment for the case: its poster opens after the title stands
-   up. The facts draw their rules as one block; the reading body keeps its
-   existing scroll-lit treatment. Without motion or JS, every frame is whole. */
+/* One authored sequence for the case: intro elements follow reading order by
+   `--order`, the screenshot unveils right behind them, facts draw their rules
+   as one block, and case lists rise with a short capped stagger for Read mode.
+   Without motion or JS, every frame rests whole. */
 @media (prefers-reduced-motion: no-preference) {
 	.title {
 		transform-origin: 50% 100%;
 
 		&[data-revealed] {
 			animation: detail-lift var(--duration-lift) var(--ease-out-expo)
-				calc(var(--order) * 100ms) both;
+				calc(var(--order) * 80ms) both;
 		}
 
 		:root[data-reveal-ready] &:not([data-revealed]) {
@@ -223,7 +238,7 @@
 
 		&[data-revealed] {
 			animation: detail-lift var(--duration-lift) var(--ease-out-expo)
-				300ms both;
+				calc(var(--order) * 80ms) both;
 		}
 
 		:root[data-reveal-ready] &:not([data-revealed]) {
@@ -235,8 +250,8 @@
 	.links,
 	.private {
 		&[data-revealed] {
-			animation: detail-fade var(--duration-lift) var(--ease-out-expo)
-				calc(var(--order) * 100ms) both;
+			animation: detail-fade var(--duration-slow) var(--ease-out-expo)
+				calc(var(--order) * 80ms) both;
 		}
 
 		:root[data-reveal-ready] &:not([data-revealed]) {
@@ -247,7 +262,7 @@
 	.screenshot {
 		&[data-revealed] {
 			animation: detail-unveil var(--duration-reveal) var(--ease-in-out)
-				150ms both;
+				calc(var(--order) * 70ms) both;
 		}
 
 		:root[data-reveal-ready] &:not([data-revealed]) {
@@ -290,7 +305,7 @@
 
 		&[data-revealed] {
 			animation: detail-lift var(--duration-lift) var(--ease-out-expo)
-				calc(var(--order) * 100ms) both;
+				calc(var(--order) * 80ms) both;
 		}
 
 		:root[data-reveal-ready] &:not([data-revealed]) {
@@ -300,12 +315,24 @@
 
 	.case-list {
 		&[data-revealed] li {
-			animation: detail-wipe var(--duration-reveal) var(--ease-out-expo)
-				calc(150ms + var(--i) * 100ms) both;
+			animation: detail-item var(--duration-slow) var(--ease-out-expo)
+				180ms both;
+
+			&:nth-child(1) {
+				animation-delay: 60ms;
+			}
+
+			&:nth-child(2) {
+				animation-delay: 110ms;
+			}
+
+			&:nth-child(3) {
+				animation-delay: 150ms;
+			}
 		}
 
 		:root[data-reveal-ready] &:not([data-revealed]) li {
-			clip-path: inset(0 100% 0 0);
+			opacity: 0;
 		}
 	}
 
@@ -314,7 +341,7 @@
 
 		.testimonial[data-revealed] & {
 			animation: detail-lift var(--duration-lift) var(--ease-out-expo)
-				calc(var(--order) * 100ms) both;
+				calc(var(--order) * 80ms) both;
 		}
 
 		:root[data-reveal-ready] .testimonial:not([data-revealed]) & {
@@ -324,8 +351,8 @@
 
 	.cite {
 		.testimonial[data-revealed] & {
-			animation: detail-fade var(--duration-lift) var(--ease-out-expo)
-				calc(150ms + var(--order) * 100ms) both;
+			animation: detail-fade var(--duration-slow) var(--ease-out-expo)
+				calc(120ms + var(--order) * 80ms) both;
 		}
 
 		:root[data-reveal-ready] .testimonial:not([data-revealed]) & {
@@ -375,13 +402,10 @@
 	}
 }
 
-@keyframes detail-wipe {
+@keyframes detail-item {
 	from {
-		clip-path: inset(0 100% 0 0);
-	}
-
-	to {
-		clip-path: inset(0);
+		translate: 0 var(--space-xs);
+		opacity: 0;
 	}
 }
 

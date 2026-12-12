@@ -186,7 +186,6 @@ const { src: imageUrl } = await getImage({
 				<ul
 					class={styles['case-list']}
 					data-reveal
-					data-stagger
 				>
 					{items.map((item) => (
 						<li>{item}</li>
@@ -196,7 +195,10 @@ const { src: imageUrl } = await getImage({
 		))}
 		{testimonials.length > 0 && (
 			<section class={styles.case}>
-				<h2 class={styles['case-heading']}>
+				<h2
+					class={styles['case-heading']}
+					data-reveal
+				>
 					{testimonials.length > 1
 						? t.project.testimonials
 						: t.project.testimonial}
