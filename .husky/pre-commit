@@ -4,3 +4,8 @@
 # included.
 npx lint-staged
 npm run lint:all
+
+# Run Gentleman Guardian Angel code review when installed locally.
+if command -v gga >/dev/null 2>&1; then
+	gga run
+fi
