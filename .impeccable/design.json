@@ -1,135 +1,414 @@
 {
-  "schemaVersion": 2,
-  "generatedAt": "2026-12-01T10:30:58Z",
-  "title": "Design System: Galeed Gutierrez",
-  "extensions": {
-    "colorMeta": {
-      "ink": { "role": "primary", "displayName": "Press Ink", "canonical": "oklch(15.5% 0.004 286)", "approxHex": "#0b0b0d", "applications": "--color-fg (light), --color-bg (dark), --color-inverse-bg (light)", "tonalRamp": ["oklch(15.5% 0.004 286)", "oklch(27% 0.004 286)", "oklch(43% 0.006 286)", "oklch(53% 0.006 286)", "oklch(71% 0.006 286)", "oklch(81% 0.004 106)", "oklch(88% 0.004 106)", "oklch(96.6% 0.004 106)"] },
-      "ink-800": { "role": "neutral", "displayName": "Soot Rule", "canonical": "oklch(27% 0.004 286)", "approxHex": "#26262a", "applications": "--color-rule (dark), --color-inverse-dim (light), --color-inverse-bg (dark): the raised dark of the curtain, About and the services band at night", "tonalRamp": ["oklch(15.5% 0.004 286)", "oklch(27% 0.004 286)", "oklch(43% 0.006 286)", "oklch(53% 0.006 286)", "oklch(71% 0.006 286)", "oklch(81% 0.004 106)", "oklch(88% 0.004 106)", "oklch(96.6% 0.004 106)"] },
-      "ink-600": { "role": "neutral", "displayName": "Graphite", "canonical": "oklch(43% 0.006 286)", "approxHex": "#4f4f53", "applications": "--color-fg-muted (light, >= 7:1), --color-inverse-dim (dark)", "tonalRamp": ["oklch(15.5% 0.004 286)", "oklch(27% 0.004 286)", "oklch(43% 0.006 286)", "oklch(53% 0.006 286)", "oklch(71% 0.006 286)", "oklch(81% 0.004 106)", "oklch(88% 0.004 106)", "oklch(96.6% 0.004 106)"] },
-      "ink-530": { "role": "neutral", "displayName": "Ghost Grey", "canonical": "oklch(53% 0.006 286)", "approxHex": "#6b6b6f", "applications": "--color-fg-ghost (light, >= 4.5:1)", "tonalRamp": ["oklch(15.5% 0.004 286)", "oklch(27% 0.004 286)", "oklch(43% 0.006 286)", "oklch(53% 0.006 286)", "oklch(71% 0.006 286)", "oklch(81% 0.004 106)", "oklch(88% 0.004 106)", "oklch(96.6% 0.004 106)"] },
-      "ink-460": { "role": "neutral", "displayName": "Smoke", "canonical": "oklch(60% 0.006 286)", "approxHex": "#808084", "applications": "--color-fg-ghost (dark, >= 4.5:1)", "tonalRamp": ["oklch(15.5% 0.004 286)", "oklch(27% 0.004 286)", "oklch(43% 0.006 286)", "oklch(60% 0.006 286)", "oklch(71% 0.006 286)", "oklch(81% 0.004 106)", "oklch(88% 0.004 106)", "oklch(96.6% 0.004 106)"] },
-      "ink-400": { "role": "neutral", "displayName": "Ash", "canonical": "oklch(71% 0.006 286)", "approxHex": "#a4a4aa", "applications": "--color-fg-muted (dark, >= 7:1), --color-inverse-muted (light)", "tonalRamp": ["oklch(15.5% 0.004 286)", "oklch(27% 0.004 286)", "oklch(43% 0.006 286)", "oklch(53% 0.006 286)", "oklch(71% 0.006 286)", "oklch(81% 0.004 106)", "oklch(88% 0.004 106)", "oklch(96.6% 0.004 106)"] },
-      "paper": { "role": "neutral", "displayName": "Poster Paper", "canonical": "oklch(96.6% 0.004 106)", "approxHex": "#f4f4f1", "applications": "--color-bg (light), --color-fg (dark), --color-inverse-fg (both)", "tonalRamp": ["oklch(15.5% 0.004 286)", "oklch(27% 0.004 286)", "oklch(43% 0.006 286)", "oklch(53% 0.006 286)", "oklch(71% 0.006 286)", "oklch(81% 0.004 106)", "oklch(88% 0.004 106)", "oklch(96.6% 0.004 106)"] },
-      "paper-200": { "role": "neutral", "displayName": "Fog Rule", "canonical": "oklch(88% 0.004 106)", "approxHex": "#d9d9d5", "applications": "--color-rule (light)", "tonalRamp": ["oklch(15.5% 0.004 286)", "oklch(27% 0.004 286)", "oklch(43% 0.006 286)", "oklch(53% 0.006 286)", "oklch(71% 0.006 286)", "oklch(81% 0.004 106)", "oklch(88% 0.004 106)", "oklch(96.6% 0.004 106)"] },
-      "paper-300": { "role": "neutral", "displayName": "Pale Rule", "canonical": "oklch(81% 0.004 106)", "approxHex": "#c5c5c1", "applications": "--color-inverse-muted (dark, >= 7:1 on ink-800)", "tonalRamp": ["oklch(15.5% 0.004 286)", "oklch(27% 0.004 286)", "oklch(43% 0.006 286)", "oklch(53% 0.006 286)", "oklch(71% 0.006 286)", "oklch(81% 0.004 106)", "oklch(88% 0.004 106)", "oklch(96.6% 0.004 106)"] }
-    },
-    "typographyMeta": {
-      "display-hero": { "displayName": "Display Hero", "purpose": "The name GALEED, sized to span the gutters; the 404 code." },
-      "display-xl": { "displayName": "Display XL", "purpose": "Ghost work heading, services heading, contact close, projects index heading, project page titles." },
-      "display-lg": { "displayName": "Display LG", "purpose": "About heading, service titles, case headings, technology names, next-project link." },
-      "display-md": { "displayName": "Display MD", "purpose": "Project tile titles, the all-projects link, the contact email address (mixed case, weight 300 rising to 600 on hover and focus)." },
-      "display-sm": { "displayName": "Display SM", "purpose": "Project page subheads and projects index row titles." },
-      "statement": { "displayName": "Statement", "purpose": "Hero and about statements, page intros, case list items; balanced wrap at 28 to 32ch." },
-      "body-lg": { "displayName": "Body LG", "purpose": "Navigation, paragraphs, service descriptions, fact values; 62ch measure." },
-      "body": { "displayName": "Body", "purpose": "Base text, metadata, footer." }
-    },
-    "shadows": [],
-    "motion": [
-      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Every hover transition." },
-      { "name": "duration-fast", "value": "160ms", "purpose": "Color and fill changes on links and the theme toggle." },
-      { "name": "duration-base", "value": "320ms", "purpose": "Arrow travel on hover; index thumbnail color return." },
-      { "name": "duration-slow", "value": "640ms", "purpose": "Project tile image scale on hover." },
-      { "name": "scroll-lit", "value": "view(), animation-range: entry 10% cover 40%, from opacity 0.72", "purpose": "Paragraphs rise from dim to full ink; opacity, not a muted color, so it holds 7:1 over any ground, About's animated ink included." },
-      { "name": "service-lit", "value": "view(), animation-range: entry 40% cover 45%", "purpose": "Service icon and title rise from --color-inverse-muted to full ink." },
-      { "name": "hero-split", "value": "named view timeline --hero, contain 4% to contain 75%", "purpose": "Ink panel clips open to the split halfway, then covers the whole hero like a curtain; portrait settles from scale 1.18." },
-      { "name": "hero-name-light", "value": "named view timeline --hero, contain 75% to contain 95%", "purpose": "The panel's copy of the name thins from 900 to 300 once the panel covers the hero." },
-      { "name": "about-ink", "value": "view(), exit -50svh to exit 0% over an ink margin of 50svh + xl; text and greys in steps(1) over exit -50svh to exit -25svh", "purpose": "About is read on the curtain's ink and fades to paper in the margin after its content, before Proyectos comes up." },
-      { "name": "tile-color", "value": "view(), entry 20% to cover 45%", "purpose": "Work wall screenshots come up from grayscale to color as each tile rises into view." },
-      { "name": "header-hide", "value": "scroll-state((scrolled: bottom) and (scrollable: top)), translate 0 -100%, 320ms", "purpose": "The sticky header slides away while scrolling down and returns on the way up or with focus." },
-      { "name": "services-push", "value": "named view timeline --services-track, cover 0% to cover 100%, translate -(100% + 100svh) to 100% + 100svh", "purpose": "Wide screens: the reversed icon column moves against the scroll so each icon meets its service at mid-screen." },
-      { "name": "stack-slide", "value": "view(), translate 0 to -50%", "purpose": "Technology band slides one line while it crosses the viewport." }
-    ],
-    "breakpoints": [
-      { "name": "md", "value": "48em" },
-      { "name": "lg", "value": "64em" }
-    ]
-  },
-  "components": [
-    {
-      "name": "Pill Link",
-      "kind": "button",
-      "refersTo": "pill-link",
-      "description": "Outlined pill for a project's demo and repository; fills with ink on hover.",
-      "html": "<a class=\"ds-pill-link\" href=\"#\">Ver demo <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></a>",
-      "css": ".ds-pill-link { display: inline-flex; gap: 0.5rem; align-items: center; padding: 0.5rem 1.5rem; border: 1px solid var(--color-fg, #0b0b0d); border-radius: 999px; color: var(--color-fg, #0b0b0d); font-family: 'Mona Sans Variable', system-ui, sans-serif; font-size: 1.25rem; line-height: 1.55; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pill-link:hover { background-color: var(--color-fg, #0b0b0d); color: var(--color-bg, #f4f4f1); } .ds-pill-link:focus-visible { outline: 2px solid var(--color-fg, #0b0b0d); outline-offset: 3px; }"
-    },
-    {
-      "name": "Theme Toggle",
-      "kind": "button",
-      "refersTo": "theme-toggle",
-      "description": "48px circle with a hairline and a drawn moon or sun; fills with ink on hover.",
-      "html": "<button class=\"ds-theme-toggle\" type=\"button\" aria-label=\"Cambiar a tema oscuro\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/></svg></button>",
-      "css": ".ds-theme-toggle { display: grid; place-items: center; block-size: 3rem; inline-size: 3rem; padding: 0; border: 1px solid var(--color-fg, #0b0b0d); border-radius: 50%; background: transparent; color: var(--color-fg, #0b0b0d); cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-theme-toggle:hover { background-color: var(--color-fg, #0b0b0d); color: var(--color-bg, #f4f4f1); } .ds-theme-toggle:focus-visible { outline: 2px solid var(--color-fg, #0b0b0d); outline-offset: 3px; }"
-    },
-    {
-      "name": "Navigation",
-      "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Header links whose underline appears on hover and on the current page.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Proyectos</a><a class=\"ds-nav-link\" href=\"#\">Sobre mí</a><a class=\"ds-nav-link\" href=\"#\">Servicios</a><a class=\"ds-nav-link\" href=\"#\">Contacto</a></nav>",
-      "css": ".ds-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; } .ds-nav-link { color: var(--color-fg, #0b0b0d); font-family: 'Mona Sans Variable', system-ui, sans-serif; font-size: 1.25rem; line-height: 1.55; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link:hover, .ds-nav-link[aria-current='page'] { text-decoration-color: currentColor; } .ds-nav-link:focus-visible { outline: 2px solid var(--color-fg, #0b0b0d); outline-offset: 3px; }"
-    },
-    {
-      "name": "Project Tile",
-      "kind": "card",
-      "refersTo": "project-tile-title",
-      "description": "Square 16:9 screenshot, compressed title with a drawn arrow, muted meta; no card surface.",
-      "html": "<a class=\"ds-tile\" href=\"#\"><span class=\"ds-tile-image\"></span><span class=\"ds-tile-meta\">Freelance · 2025</span><span class=\"ds-tile-title\">Proyecto <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></span></a>",
-      "css": ".ds-tile { display: grid; gap: 0.875rem; max-inline-size: 20rem; color: var(--color-fg, #0b0b0d); text-decoration: none; font-family: 'Mona Sans Variable', system-ui, sans-serif; } .ds-tile-image { display: block; aspect-ratio: 16 / 9; background: var(--color-rule, #d9d9d5); transition: scale 640ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tile:hover .ds-tile-image { scale: 1.02; } .ds-tile-meta { color: var(--color-fg-muted, #4f4f53); } .ds-tile-title { display: flex; justify-content: space-between; gap: 1.5rem; font-family: 'Hubot Sans Variable', 'Arial Narrow', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 2.5rem; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; } .ds-tile-title svg { flex-shrink: 0; block-size: 0.7em; inline-size: 0.7em; transition: translate 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tile:hover .ds-tile-title svg { translate: 0.08em -0.08em; } .ds-tile:focus-visible { outline: 2px solid var(--color-fg, #0b0b0d); outline-offset: 0.5rem; }"
-    },
-    {
-      "name": "Email Line",
-      "kind": "custom",
-      "refersTo": "display-md",
-      "description": "Contact address in mixed-case display type on a full-ink ruled row with a large arrow.",
-      "html": "<a class=\"ds-email\" href=\"#\"><span class=\"ds-email-address\">galeedgutierrez@hotmail.com</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></a>",
-      "css": ".ds-email { display: flex; gap: 1.5rem; justify-content: space-between; align-items: center; padding-block: 1.5rem; border-block-end: 1px solid var(--color-fg, #0b0b0d); color: var(--color-fg, #0b0b0d); text-decoration: none; } .ds-email-address { overflow-wrap: anywhere; font-family: 'Hubot Sans Variable', 'Arial Narrow', sans-serif; font-stretch: 75%; font-weight: 300; transition: font-weight 320ms cubic-bezier(0.16, 1, 0.3, 1); font-size: 2.5rem; line-height: 1; letter-spacing: -0.01em; } .ds-email svg { flex-shrink: 0; block-size: 3rem; inline-size: 3rem; transition: translate 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-email:is(:hover, :focus-visible) .ds-email-address { font-weight: 600; } .ds-email:hover svg { translate: 0.5rem -0.5rem; } .ds-email:focus-visible { outline: 2px solid var(--color-fg, #0b0b0d); outline-offset: 3px; }"
-    },
-    {
-      "name": "Services Band Row",
-      "kind": "custom",
-      "refersTo": "services-band",
-      "description": "Inverse band row: drawn icon, compressed title, readable description, ruled above.",
-      "html": "<div class=\"ds-band\"><div class=\"ds-band-item\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\"/><path d=\"M3 9h18\"/></svg><h3 class=\"ds-band-title\">Sitios y landing pages</h3><p class=\"ds-band-text\">Sitios rápidos, accesibles y fáciles de mantener.</p></div></div>",
-      "css": ".ds-band { padding: 3rem 1.5rem; background: var(--color-inverse-bg, #0b0b0d); color: var(--color-inverse-fg, #f4f4f1); } .ds-band-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.875rem 2rem; align-items: center; padding-block: 2rem; border-block-start: 1px solid var(--color-inverse-dim, #26262a); } .ds-band-item svg { block-size: 3rem; inline-size: 3rem; } .ds-band-title { margin: 0; font-family: 'Hubot Sans Variable', 'Arial Narrow', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 3.5rem; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; } .ds-band-text { grid-column: 1 / -1; max-inline-size: 40ch; margin: 0; font-family: 'Mona Sans Variable', system-ui, sans-serif; font-size: 1.25rem; line-height: 1.55; }"
-    }
-  ],
-  "narrative": {
-    "northStar": "The Poster Wall",
-    "overview": "The site is set like a wall of printed posters rather than an app. The name, the work and the services are compressed display type at architectural scale, in ink on paper, and the scroll performs the reveal: an ink panel with the portrait draws over the hero like a curtain and hands its ink to the next section, paragraphs come up from grey to full ink, the technology band slides, the service icons push one another past. Nothing moves on its own, and every animation but the curtain ends on the composition a reader without motion already sees.\n\nDensity is low and the scale contrast is extreme: one-word headings reach 220px while body copy stays at reading size inside a 62ch measure. Structure comes from hairline rules, square image crops and whole-band inversion, never from cards, shadows or tinted surfaces. Color belongs to the work alone: project screenshots are the only chromatic pixels on the page.\n\nThe two themes are exact inverses. Every color is a light-dark() application over one ink and paper scale, so the light theme is ink on paper and the dark theme is paper on ink, with the same contrast floors in both.",
-    "keyCharacteristics": [
-      "Committed monochrome, ink and paper; color only from project screenshots.",
-      "Hubot Sans at width 75 and weight 900, uppercase, leading of 1, for every heading; Mona Sans for statements and body.",
-      "Hairline rules (1px) as the only dividers; square crops; no shadows.",
-      "Inversion as the one surface change: the hero ink panel and the services band.",
-      "Scroll-linked motion only, with the static state as the final frame."
-    ],
-    "rules": [
-      { "name": "The Screenshot-Only Color Rule", "body": "No hue enters the interface. Accents, tints and gradients do not exist; project screenshots carry all the color, and the index list keeps them grayscale until hover or focus.", "section": "colors" },
-      { "name": "The Two Floors Rule", "body": "Secondary text clears 7:1 and ghost display type clears 4.5:1 in both themes. A new grey is a new application of the existing scale that meets one of these floors, never a fresh value.", "section": "colors" },
-      { "name": "The Compressed Shout Rule", "body": "Every heading uses the display mixin: Hubot Sans, width 75, weight 900 (300 only for the contact address and the curtain's name), uppercase, leading 1, balanced wrap; only a line that never wraps (the hero name, 0.8) goes tighter, since accents rise 0.91em and the tilde of Ñ 0.94em, and an underlined display link (1.25) looser, so its rule keeps 0.1em of air above the next line. Overrides go in as mixin parameters (size, case, leading, wrap, weight), never as declarations after the call. The email address is the one mixed-case display line.", "section": "typography" },
-      { "name": "The OS Text Size Rule", "body": "The root font size is never set; every size is a fluid clamp in rem between 360px and 1440px viewports, so the page follows the reader's text-size preference.", "section": "typography" },
-      { "name": "The Flat Ink Rule", "body": "A surface is either the page or its inverse. Anything that needs to stand forward inverts or overlaps; nothing lifts on a shadow.", "section": "elevation" },
-      { "name": "The Circle-Or-Square Rule", "body": "A container is square; only controls and identity marks are round, and they are fully round. No intermediate radius exists.", "section": "shapes" },
-      { "name": "The Final-Frame Rule", "body": "The page without animation is the finished composition. An animation may only start from a muted, clipped or offset state and resolve to the static one; nothing autoplays and nothing loops on a clock.", "section": "components" }
-    ],
-    "dos": [
-      "Do set every heading through the display mixin, passing size, case, leading or wrap as parameters.",
-      "Do take every color from the semantic light-dark() applications, never from the private ink and paper primitives.",
-      "Do separate content with 1px hairlines: the soft rule between rows, the full-ink rule under actions and above fact columns.",
-      "Do invert a whole band or panel when a surface must change, using the inverse token set.",
-      "Do wrap scroll-driven motion in prefers-reduced-motion: no-preference and @supports (animation-timeline: …), and declare only the start state.",
-      "Do draw arrows and icons as SVG strokes of 1.25 to 1.5 width.",
-      "Do use logical properties, the fluid spacing scale and kebab-case BEM class names in CSS Modules."
-    ],
-    "donts": [
-      "Don't introduce a hue, tint or gradient into the interface; color comes only from project screenshots.",
-      "Don't add shadows, blurs or elevated cards.",
-      "Don't round a container or image; radius is either none, a full circle or a pill.",
-      "Don't autoplay or loop motion on a timer; tie it to scroll or to hover.",
-      "Don't set the root font size or size type in fixed pixels.",
-      "Don't add a grey that misses the 7:1 (secondary text) or 4.5:1 (ghost display) floor in either theme."
-    ]
-  }
+	"schemaVersion": 2,
+	"generatedAt": "2026-12-12T00:49:00Z",
+	"title": "Design System: Galeed Gutierrez",
+	"extensions": {
+		"colorMeta": {
+			"ink": {
+				"role": "primary",
+				"displayName": "Press Ink",
+				"canonical": "oklch(15.5% 0.004 286)",
+				"approxHex": "#0c0c0e",
+				"applications": "--color-fg (light), --color-bg (dark), --color-inverse-bg (light)",
+				"tonalRamp": [
+					"oklch(15.5% 0.004 286)",
+					"oklch(27% 0.004 286)",
+					"oklch(43% 0.006 286)",
+					"oklch(53% 0.006 286)",
+					"oklch(71% 0.006 286)",
+					"oklch(81% 0.004 106)",
+					"oklch(88% 0.004 106)",
+					"oklch(96.6% 0.004 106)"
+				]
+			},
+			"ink-800": {
+				"role": "neutral",
+				"displayName": "Soot Rule",
+				"canonical": "oklch(27% 0.004 286)",
+				"approxHex": "#26262a",
+				"applications": "--color-rule (dark), --color-inverse-dim (light), --color-inverse-bg (dark): the raised dark of the curtain, About and the services band at night",
+				"tonalRamp": [
+					"oklch(15.5% 0.004 286)",
+					"oklch(27% 0.004 286)",
+					"oklch(43% 0.006 286)",
+					"oklch(53% 0.006 286)",
+					"oklch(71% 0.006 286)",
+					"oklch(81% 0.004 106)",
+					"oklch(88% 0.004 106)",
+					"oklch(96.6% 0.004 106)"
+				]
+			},
+			"ink-600": {
+				"role": "neutral",
+				"displayName": "Graphite",
+				"canonical": "oklch(43% 0.006 286)",
+				"approxHex": "#4f4f53",
+				"applications": "--color-fg-muted (light, >= 7:1), --color-inverse-dim (dark)",
+				"tonalRamp": [
+					"oklch(15.5% 0.004 286)",
+					"oklch(27% 0.004 286)",
+					"oklch(43% 0.006 286)",
+					"oklch(53% 0.006 286)",
+					"oklch(71% 0.006 286)",
+					"oklch(81% 0.004 106)",
+					"oklch(88% 0.004 106)",
+					"oklch(96.6% 0.004 106)"
+				]
+			},
+			"ink-530": {
+				"role": "neutral",
+				"displayName": "Ghost Grey",
+				"canonical": "oklch(53% 0.006 286)",
+				"approxHex": "#6b6b6f",
+				"applications": "--color-fg-ghost (light, >= 4.5:1)",
+				"tonalRamp": [
+					"oklch(15.5% 0.004 286)",
+					"oklch(27% 0.004 286)",
+					"oklch(43% 0.006 286)",
+					"oklch(53% 0.006 286)",
+					"oklch(71% 0.006 286)",
+					"oklch(81% 0.004 106)",
+					"oklch(88% 0.004 106)",
+					"oklch(96.6% 0.004 106)"
+				]
+			},
+			"ink-460": {
+				"role": "neutral",
+				"displayName": "Smoke",
+				"canonical": "oklch(60% 0.006 286)",
+				"approxHex": "#808084",
+				"applications": "--color-fg-ghost (dark, >= 4.5:1), --color-cursor-dot, and --color-cursor at 40% alpha (--ink-460-veil)",
+				"tonalRamp": [
+					"oklch(15.5% 0.004 286)",
+					"oklch(27% 0.004 286)",
+					"oklch(43% 0.006 286)",
+					"oklch(60% 0.006 286)",
+					"oklch(71% 0.006 286)",
+					"oklch(81% 0.004 106)",
+					"oklch(88% 0.004 106)",
+					"oklch(96.6% 0.004 106)"
+				]
+			},
+			"ink-400": {
+				"role": "neutral",
+				"displayName": "Ash",
+				"canonical": "oklch(71% 0.006 286)",
+				"approxHex": "#a4a4aa",
+				"applications": "--color-fg-muted (dark, >= 7:1), --color-inverse-muted (light)",
+				"tonalRamp": [
+					"oklch(15.5% 0.004 286)",
+					"oklch(27% 0.004 286)",
+					"oklch(43% 0.006 286)",
+					"oklch(53% 0.006 286)",
+					"oklch(71% 0.006 286)",
+					"oklch(81% 0.004 106)",
+					"oklch(88% 0.004 106)",
+					"oklch(96.6% 0.004 106)"
+				]
+			},
+			"paper": {
+				"role": "neutral",
+				"displayName": "Poster Paper",
+				"canonical": "oklch(96.6% 0.004 106)",
+				"approxHex": "#f4f4f1",
+				"applications": "--color-bg (light), --color-fg (dark), --color-inverse-fg (both)",
+				"tonalRamp": [
+					"oklch(15.5% 0.004 286)",
+					"oklch(27% 0.004 286)",
+					"oklch(43% 0.006 286)",
+					"oklch(53% 0.006 286)",
+					"oklch(71% 0.006 286)",
+					"oklch(81% 0.004 106)",
+					"oklch(88% 0.004 106)",
+					"oklch(96.6% 0.004 106)"
+				]
+			},
+			"paper-200": {
+				"role": "neutral",
+				"displayName": "Fog Rule",
+				"canonical": "oklch(88% 0.004 106)",
+				"approxHex": "#d9d9d5",
+				"applications": "--color-rule (light)",
+				"tonalRamp": [
+					"oklch(15.5% 0.004 286)",
+					"oklch(27% 0.004 286)",
+					"oklch(43% 0.006 286)",
+					"oklch(53% 0.006 286)",
+					"oklch(71% 0.006 286)",
+					"oklch(81% 0.004 106)",
+					"oklch(88% 0.004 106)",
+					"oklch(96.6% 0.004 106)"
+				]
+			},
+			"paper-300": {
+				"role": "neutral",
+				"displayName": "Pale Rule",
+				"canonical": "oklch(81% 0.004 106)",
+				"approxHex": "#c5c5c1",
+				"applications": "--color-inverse-muted (dark, >= 7:1 on ink-800)",
+				"tonalRamp": [
+					"oklch(15.5% 0.004 286)",
+					"oklch(27% 0.004 286)",
+					"oklch(43% 0.006 286)",
+					"oklch(53% 0.006 286)",
+					"oklch(71% 0.006 286)",
+					"oklch(81% 0.004 106)",
+					"oklch(88% 0.004 106)",
+					"oklch(96.6% 0.004 106)"
+				]
+			}
+		},
+		"typographyMeta": {
+			"display-hero": {
+				"displayName": "Display Hero",
+				"purpose": "The name GALEED, sized to span the gutters; the 404 code."
+			},
+			"display-xl": {
+				"displayName": "Display XL",
+				"purpose": "Ghost work heading, services heading, contact close, projects index heading, project page titles."
+			},
+			"display-lg": {
+				"displayName": "Display LG",
+				"purpose": "About heading, case headings, technology names, projects group headings, next-project link."
+			},
+			"display-md": {
+				"displayName": "Display MD",
+				"purpose": "Project tile titles, service row titles, archive heading, freelance contact CTA, and contact email address (mixed case, weight 300 rising to 600 on hover and focus)."
+			},
+			"display-sm": {
+				"displayName": "Display SM",
+				"purpose": "About studies subheading and projects index row titles."
+			},
+			"statement": {
+				"displayName": "Statement",
+				"purpose": "Hero and about statements, page intros, case list items, and client testimonial quotes; balanced wrap at 28 to 32ch."
+			},
+			"body-lg": {
+				"displayName": "Body LG",
+				"purpose": "Navigation, paragraphs, service descriptions, pill links, and fact values; 62ch measure."
+			},
+			"body": {
+				"displayName": "Body",
+				"purpose": "Base text, metadata, citations, and footer."
+			}
+		},
+		"shadows": [],
+		"motion": [
+			{
+				"name": "ease-out-expo",
+				"value": "cubic-bezier(0.16, 1, 0.3, 1)",
+				"purpose": "Hover/focus transitions, baseline-lifted entrances, Read-mode case list rises, and sticky header hide."
+			},
+			{
+				"name": "ease-in-out",
+				"value": "cubic-bezier(0.77, 0, 0.175, 1)",
+				"purpose": "Screenshot clip unveils and hairline rule draws."
+			},
+			{
+				"name": "duration-fast",
+				"value": "160ms",
+				"purpose": "Link color, fill, and press scale feedback; theme toggle and stack pause press."
+			},
+			{
+				"name": "duration-base",
+				"value": "320ms",
+				"purpose": "Arrow travel on hover/focus, index thumbnail color return, and sticky header hide."
+			},
+			{
+				"name": "duration-slow",
+				"value": "640ms",
+				"purpose": "Project tile hover scale, intro fades, and Read-mode case list item rises."
+			},
+			{
+				"name": "duration-lift",
+				"value": "800ms",
+				"purpose": "Baseline-tipped perspective lifts (--lift-from) for headings, statements, titles, and quotes."
+			},
+			{
+				"name": "duration-reveal",
+				"value": "1400ms",
+				"purpose": "Screenshot unveils, hairline rule draws, letter-by-letter display lifts, and study row wipes."
+			},
+			{
+				"name": "lift-from",
+				"value": "perspective(40em) translate3d(0, 60%, -0.2em) rotateX(-90deg)",
+				"purpose": "Shared start transform for one-shot baseline lifts across Hero, About, ProjectTile, Services, Contact, /proyectos, and /blog."
+			},
+			{
+				"name": "hero-split",
+				"value": "named view timeline --hero, contain 4% to contain 75%",
+				"purpose": "Ink panel clips open to the split halfway, then covers the whole hero like a curtain; portrait settles from scale 1.18 (contain 0% to 80%)."
+			},
+			{
+				"name": "hero-name-light",
+				"value": "named view timeline --hero, contain 4% to contain 75%",
+				"purpose": "The panel's copy of the name thins from weight 900 to 300 over the same range as the curtain."
+			},
+			{
+				"name": "about-ink",
+				"value": "view(), exit -50svh to exit 0% over an ink margin of 50svh + xl; text and greys in steps(1) over exit -50svh to exit -25svh",
+				"purpose": "About is read on the curtain's ink and fades to paper in the margin after its content, before Proyectos comes up."
+			},
+			{
+				"name": "tile-reveal",
+				"value": "one-shot initReveal (rootMargin: 0px 0px -15% 0px): clip-path 1400ms ease-in-out + grayscale 1400ms linear (467ms delay) + title lift 800ms (300ms + --order * 50ms)",
+				"purpose": "Home work wall screenshots uncover top-down once, come up from grayscale, and lift their titles in reading order."
+			},
+			{
+				"name": "stack-slide",
+				"value": "60s linear infinite, translate 0 to -50%, with edge alpha mask and accessible pause checkbox",
+				"purpose": "Technology band runs as a continuous banner until paused; reduced motion shows a static wrapped list without the toggle."
+			},
+			{
+				"name": "services-push",
+				"value": "wide (>= 64em): --services-track cover 0% to 100%, translate -(100% + 100svh) to 100% + 100svh; narrow (< 64em): one-shot serviceDrift.ts; service-lit view() entry 40% cover 45%",
+				"purpose": "Wide screens push the reversed icon column against scroll so each icon meets its service at mid-screen; narrow screens land each icon above its title."
+			},
+			{
+				"name": "header-hide",
+				"value": "scroll-state((scrolled: bottom) and (scrollable: top)) with JS data-hidden fallback, translate 0 calc(-100% - var(--header-fade)), 320ms ease-out-expo",
+				"purpose": "The sticky header and its eased fade band slide away while scrolling down and return on the way up or with keyboard focus."
+			},
+			{
+				"name": "projects-reveal",
+				"value": "one-shot initReveal: headings lift, list rules scaleX(0→1), thumbnails unveil, titles lift and metadata fades by --order",
+				"purpose": "Extends the home Poster Wall vocabulary to /proyectos while preserving the final frame without JS or motion."
+			},
+			{
+				"name": "project-detail-reveal",
+				"value": "one-shot initReveal: intro lifts/fades by --order * 80ms, screenshot unveils by --order * 70ms, fact rules draw together, case lists rise with capped stagger (60/110/150/180ms, 640ms), testimonials lift with heading",
+				"purpose": "Read-mode restraint on /blog/... case studies: reading-order intro, one focal poster unveil, and fast non-blocking list arrivals."
+			},
+			{
+				"name": "pointer-cursor",
+				"value": "fine-pointer custom dot + trailing ring (--color-cursor, --color-cursor-dot, --z-cursor: 30)",
+				"purpose": "Replaces the desktop arrow with a mid-grey dot and ring that swells over links and shows an arrow over project tiles; off on touch and reduced motion."
+			}
+		],
+		"breakpoints": [
+			{
+				"name": "md",
+				"value": "48em"
+			},
+			{
+				"name": "lg",
+				"value": "64em"
+			}
+		]
+	},
+	"components": [
+		{
+			"name": "Pill Link",
+			"kind": "button",
+			"refersTo": "pill-link",
+			"description": "Outlined pill for a project's demo, PR, and repository; fills with ink on fine-pointer hover or focus-visible and gives subtle press scale.",
+			"html": "<a class=\"ds-pill-link\" href=\"#\">Ver demo <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></a>",
+			"css": ".ds-pill-link { display: inline-flex; gap: 0.5rem; align-items: center; padding: 0.5rem 1.5rem; border: 1px solid var(--color-fg, #0c0c0e); border-radius: 999px; color: var(--color-fg, #0c0c0e); font-family: 'Mona Sans Variable', system-ui, sans-serif; font-size: 1.25rem; line-height: 1.55; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pill-link:focus-visible { background-color: var(--color-fg, #0c0c0e); color: var(--color-bg, #f4f4f1); outline: 2px solid var(--color-fg, #0c0c0e); outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .ds-pill-link:hover { background-color: var(--color-fg, #0c0c0e); color: var(--color-bg, #f4f4f1); } } @media (prefers-reduced-motion: no-preference) { .ds-pill-link:active { transform: scale(0.97); } }"
+		},
+		{
+			"name": "Theme Toggle",
+			"kind": "button",
+			"refersTo": "theme-toggle",
+			"description": "48px circle with a hairline and a drawn moon or sun; fills with ink on hover.",
+			"html": "<button class=\"ds-theme-toggle\" type=\"button\" aria-label=\"Cambiar a tema oscuro\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/></svg></button>",
+			"css": ".ds-theme-toggle { display: grid; place-items: center; block-size: 3rem; inline-size: 3rem; padding: 0; border: 1px solid var(--color-fg, #0c0c0e); border-radius: 50%; background: transparent; color: var(--color-fg, #0c0c0e); cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-theme-toggle:hover { background-color: var(--color-fg, #0c0c0e); color: var(--color-bg, #f4f4f1); } .ds-theme-toggle:focus-visible { outline: 2px solid var(--color-fg, #0c0c0e); outline-offset: 3px; }"
+		},
+		{
+			"name": "Navigation",
+			"kind": "nav",
+			"refersTo": "nav-link",
+			"description": "Header links whose underline appears on hover and on the current page.",
+			"html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Proyectos</a><a class=\"ds-nav-link\" href=\"#\">Sobre mí</a><a class=\"ds-nav-link\" href=\"#\">Servicios</a><a class=\"ds-nav-link\" href=\"#\">Contacto</a></nav>",
+			"css": ".ds-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; } .ds-nav-link { color: var(--color-fg, #0c0c0e); font-family: 'Mona Sans Variable', system-ui, sans-serif; font-size: 1.25rem; line-height: 1.55; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: transparent; transition: text-decoration-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link:hover, .ds-nav-link[aria-current='page'] { text-decoration-color: currentColor; } .ds-nav-link:focus-visible { outline: 2px solid var(--color-fg, #0c0c0e); outline-offset: 3px; }"
+		},
+		{
+			"name": "Project Tile",
+			"kind": "card",
+			"refersTo": "project-tile-title",
+			"description": "Square 16:9 screenshot, compressed title with a drawn arrow, muted meta; no card surface.",
+			"html": "<a class=\"ds-tile\" href=\"#\"><span class=\"ds-tile-image\"></span><span class=\"ds-tile-meta\">Freelance · 2025</span><span class=\"ds-tile-title\">Proyecto <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></span></a>",
+			"css": ".ds-tile { display: grid; gap: 0.875rem; max-inline-size: 20rem; color: var(--color-fg, #0c0c0e); text-decoration: none; font-family: 'Mona Sans Variable', system-ui, sans-serif; } .ds-tile-image { display: block; aspect-ratio: 16 / 9; background: var(--color-rule, #d9d9d5); transition: scale 640ms cubic-bezier(0.16, 1, 0.3, 1); } @media (hover: hover) and (pointer: fine) { .ds-tile:hover .ds-tile-image { scale: 1.02; } } .ds-tile-meta { color: var(--color-fg-muted, #4f4f53); } .ds-tile-title { display: flex; justify-content: space-between; gap: 1.5rem; font-family: 'Hubot Sans Variable', 'Arial Narrow', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 2.5rem; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; } .ds-tile-title svg { flex-shrink: 0; block-size: 0.7em; inline-size: 0.7em; transition: translate 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tile:hover .ds-tile-title svg { translate: 0.08em -0.08em; } .ds-tile:focus-visible { outline: 2px solid var(--color-fg, #0c0c0e); outline-offset: 0.5rem; }"
+		},
+		{
+			"name": "Email Line",
+			"kind": "custom",
+			"refersTo": "display-md",
+			"description": "Contact address in mixed-case display type on a full-ink ruled row with a large arrow.",
+			"html": "<a class=\"ds-email\" href=\"#\"><span class=\"ds-email-address\">galeedgutierrez@hotmail.com</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></a>",
+			"css": ".ds-email { display: flex; gap: 1.5rem; justify-content: space-between; align-items: center; padding-block: 1.5rem; border-block-end: 1px solid var(--color-fg, #0c0c0e); color: var(--color-fg, #0c0c0e); text-decoration: none; } .ds-email-address { overflow-wrap: anywhere; font-family: 'Hubot Sans Variable', 'Arial Narrow', sans-serif; font-stretch: 75%; font-weight: 300; transition: font-weight 320ms cubic-bezier(0.16, 1, 0.3, 1); font-size: 2.5rem; line-height: 1; letter-spacing: -0.01em; } .ds-email svg { flex-shrink: 0; block-size: 3rem; inline-size: 3rem; transition: translate 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-email:is(:hover, :focus-visible) .ds-email-address { font-weight: 600; } .ds-email:hover svg { translate: 0.5rem -0.5rem; } .ds-email:focus-visible { outline: 2px solid var(--color-fg, #0c0c0e); outline-offset: 3px; }"
+		},
+		{
+			"name": "Services Band Row",
+			"kind": "custom",
+			"refersTo": "services-band",
+			"description": "Inverse band row: drawn icon, compressed numbered title, readable description, ruled above.",
+			"html": "<div class=\"ds-band\"><div class=\"ds-band-item\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\"/><path d=\"M3 9h18\"/></svg><h3 class=\"ds-band-title\">Sitios y landing pages</h3><p class=\"ds-band-text\">Sitios rápidos, accesibles y fáciles de mantener.</p></div></div>",
+			"css": ".ds-band { padding: 3rem 1.5rem; background: var(--color-inverse-bg, #0c0c0e); color: var(--color-inverse-fg, #f4f4f1); } .ds-band-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.875rem 2rem; align-items: center; padding-block: 2rem; border-block-start: 1px solid var(--color-inverse-dim, #26262a); } .ds-band-item svg { block-size: 3rem; inline-size: 3rem; } .ds-band-title { margin: 0; font-family: 'Hubot Sans Variable', 'Arial Narrow', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 3.5rem; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; } .ds-band-text { grid-column: 1 / -1; max-inline-size: 40ch; margin: 0; font-family: 'Mona Sans Variable', system-ui, sans-serif; font-size: 1.25rem; line-height: 1.55; }"
+		}
+	],
+	"narrative": {
+		"northStar": "The Poster Wall",
+		"overview": "The site is set like a wall of printed posters rather than an app. The name, the work and the services are compressed display type at architectural scale, in ink on paper, and scroll plus one-shot reveals perform the entrance: an ink panel with the portrait draws over the hero like a curtain and hands its ink to the next section, headings lift off their baseline once on first sight, the technology banner runs with a pause control, and the service icons push one another past. Every entrance ends on the composition a reader without motion already sees.\n\nDensity is low and the scale contrast is extreme: one-word headings reach 220px while body copy stays at reading size inside a 62ch measure. Structure comes from hairline rules, square image crops and whole-band inversion, never from cards, shadows or tinted surfaces. Color belongs to the work alone: project screenshots are the only chromatic pixels on the page.\n\nThe page grounds are inverses. Every color is a light-dark() application over one ink and paper scale, so the light theme is ink on paper and the dark theme is paper on ink, with the same contrast floors in both. The inverse surfaces are the exception: the dark theme is for night reading, so where the light theme inverts to ink, it lifts to a raised dark instead of flashing paper.",
+		"keyCharacteristics": [
+			"Committed monochrome, ink and paper; color only from project screenshots.",
+			"Hubot Sans at width 75 and weight 900, uppercase, leading of 1, for every heading; weight 300 only for the contact address and the curtain's name; Mona Sans for statements and body.",
+			"Hairline rules (1px) as the only dividers; square crops; no shadows.",
+			"Inversion as the one surface change: the hero ink panel and the services band (a raised dark in the dark theme, never paper).",
+			"Scroll-linked sequences, one-shot initReveal entrances, and a pausable technology banner — with the static state as the final frame (the hero curtain is the one exception)."
+		],
+		"rules": [
+			{
+				"name": "The Screenshot-Only Color Rule",
+				"body": "No hue enters the interface. Accents, tints and gradients do not exist; project screenshots carry all the color, and the index list keeps them grayscale until hover or focus.",
+				"section": "colors"
+			},
+			{
+				"name": "The Two Floors Rule",
+				"body": "Secondary text clears 7:1 and ghost display type clears 4.5:1 in both themes. A new grey is a new application of the existing scale that meets one of these floors, never a fresh value.",
+				"section": "colors"
+			},
+			{
+				"name": "The Compressed Shout Rule",
+				"body": "Every heading uses the display mixin: Hubot Sans, width 75, weight 900 (300 only for the contact address and the curtain's name), uppercase, leading 1, balanced wrap; only a line that never wraps (the hero name, 0.8) goes tighter, since accents rise 0.91em and the tilde of Ñ 0.94em, and an underlined display link (1.25) looser, so its rule keeps 0.1em of air above the next line. Overrides go in as mixin parameters (size, case, leading, wrap, weight), never as declarations after the call. The email address is the one mixed-case display line.",
+				"section": "typography"
+			},
+			{
+				"name": "The OS Text Size Rule",
+				"body": "The root font size is never set; every size is a fluid clamp in rem between 360px and 1440px viewports, so the page follows the reader's text-size preference.",
+				"section": "typography"
+			},
+			{
+				"name": "The Flat Ink Rule",
+				"body": "A surface is either the page or its inverse. Anything that needs to stand forward inverts or overlaps; nothing lifts on a shadow.",
+				"section": "elevation"
+			},
+			{
+				"name": "The Circle-Or-Square Rule",
+				"body": "A container is square; only controls and identity marks are round, and they are fully round. No intermediate radius exists.",
+				"section": "shapes"
+			},
+			{
+				"name": "The Final-Frame Rule",
+				"body": "The page without animation is the finished composition. An entrance may only start from a muted, clipped or offset state and resolve to the static one; any continuous loop (the technology banner) ships with a visible pause control and rests static under reduced motion. The hero curtain is the one scroll exception: it passes through the static split and goes on to cover the hero, because About picks up its ink.",
+				"section": "components"
+			}
+		],
+		"dos": [
+			"Do set every heading through the display mixin, passing size, case, leading or wrap as parameters.",
+			"Do take every color from the semantic light-dark() applications, never from the private ink and paper primitives.",
+			"Do separate content with 1px hairlines: the soft rule between rows, the full-ink rule under actions and above fact columns.",
+			"Do invert a whole band or panel when a surface must change, using the inverse token set.",
+			"Do wrap scroll-driven and one-shot motion in prefers-reduced-motion: no-preference, keep content visible without JavaScript (:root[data-reveal-ready]), and pair any continuous loop with an accessible pause control.",
+			"Do draw arrows and icons as SVG strokes of 1.25 to 1.5 width.",
+			"Do use logical properties, the fluid spacing scale and kebab-case BEM class names in CSS Modules."
+		],
+		"donts": [
+			"Don't introduce a hue, tint or gradient into the interface; color comes only from project screenshots.",
+			"Don't add shadows, blurs or elevated cards.",
+			"Don't round a container or image; radius is either none, a full circle or a pill.",
+			"Don't autoplay or loop motion without a visible pause control and a static prefers-reduced-motion state.",
+			"Don't set the root font size or size type in fixed pixels.",
+			"Don't add a grey that misses the 7:1 (secondary text) or 4.5:1 (ghost display) floor in either theme."
+		]
+	}
 }

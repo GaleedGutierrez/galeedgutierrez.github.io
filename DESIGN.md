@@ -139,14 +139,17 @@ Rules:
 - Don't introduce a hue, tint or gradient into the interface; color comes
 - Don't add shadows, blurs or elevated cards.
 - Don't round a container or image; radius is either none, a full circle or
-- Don't autoplay or loop motion on a timer; tie it to scroll or to hover.
+- Don't autoplay or loop motion without a visible pause control and a static
+  `prefers-reduced-motion` state.
 - Don't set the root font size or size type in fixed pixels.
 - Don't add a grey that misses the 7:1 (secondary text) or 4.5:1 (ghost Do:
 - Do set every heading through the display mixin, passing size, case,
 - Do take every color from the semantic `light-dark()` applications, never
 - Do separate content with 1px hairlines: the soft rule between rows, the
 - Do invert a whole band or panel when a surface must change, using the
-- Do wrap scroll-driven motion in `prefers-reduced-motion: no-preference`
+- Do wrap scroll-driven and one-shot motion in
+  `prefers-reduced-motion: no-preference`, keep content visible without JS, and
+  pair any loop with a pause control.
 - Do draw arrows and icons as SVG strokes of 1.25 to 1.5 width.
 - Do use logical properties, the fluid spacing scale and kebab-case BEM Full:
   .impeccable/design-full.md (read a section when you need its detail)

@@ -122,11 +122,11 @@ components:
 
 **Creative North Star: "The Poster Wall"** The site is set like a wall of
 printed posters rather than an app. The name, the work and the services are
-compressed display type at architectural scale, in ink on paper, and the scroll
-performs the reveal: an ink panel with the portrait draws over the hero like a
-curtain and hands its ink to the next section, paragraphs come up from grey to
-full ink, the technology band slides, the service icons push one another past.
-Nothing moves on its own, and every animation but the curtain ends on the
+compressed display type at architectural scale, in ink on paper, and scroll plus
+one-shot reveals perform the entrance: an ink panel with the portrait draws over
+the hero like a curtain and hands its ink to the next section, headings lift off
+their baseline once on first sight, the technology banner runs with a pause
+control, and the service icons push one another past. Every entrance ends on the
 composition a reader without motion already sees.
 
 Density is low and the scale contrast is extreme: one-word headings reach 220px
@@ -150,8 +150,9 @@ inverts to ink, it lifts to a raised dark instead of flashing paper.
 - Hairline rules (1px) as the only dividers; square crops; no shadows.
 - Inversion as the one surface change: the hero ink panel and the services band
   (a raised dark in the dark theme, never paper).
-- Scroll-linked motion only, with the static state as the final frame (the hero
-  curtain is the one exception).
+- Scroll-linked sequences, one-shot `initReveal` entrances, and a pausable
+  technology banner — with the static state as the final frame (the hero curtain
+  is the one exception).
 
 ## Colors
 
@@ -383,25 +384,29 @@ marks are round, and they are fully round. No intermediate radius exists.
 ### Technology Band
 
 - Technology names in Display LG separated by middle dots between two full-ink
-  rules. Static: the names wrap. With scroll-driven animation: one line that
-  slides half its length while the band crosses the viewport.
+  rules. Static and reduced motion: the names wrap with no toggle. In motion: a
+  continuous one-line banner (`60s linear infinite`) with edge alpha masking and
+  an accessible pause/play checkbox.
 
 ### Motion Grammar
 
-- Scroll-linked only: `view()` and `scroll(root)` timelines, each inside
-  `prefers-reduced-motion: no-preference` and an `@supports` check for
-  `animation-timeline`. Keyframes declare only the `from` state, so the resting
-  style is the end frame.
-- Hover feedback is the one time-based motion: 160ms for color, 320ms for arrow
-  travel, 640ms for image scale, all on `cubic-bezier(0.16, 1, 0.3, 1)`.
+- Scroll-linked sequences (`view()` timelines and `scroll-state` header hide)
+  live inside `prefers-reduced-motion: no-preference` and `@supports` checks.
+- One-shot entrances (`src/scripts/reveal.ts`, `rootMargin: 0px 0px -15% 0px`)
+  lift headings, unveil screenshots, draw hairlines, and rise Read-mode case
+  lists once on first sight, leaving the page whole when JavaScript is off.
+- Hover, focus, and press feedback run on `cubic-bezier(0.16, 1, 0.3, 1)` at
+  160ms (color/fill/press), 320ms (arrow travel, header hide), and 640ms (tile
+  image scale), with hover motion gated to fine pointers.
 
 ### Named Rules
 
 **The Final-Frame Rule.** The page without animation is the finished
-composition. An animation may only start from a muted, clipped or offset state
-and resolve to the static one; nothing autoplays and nothing loops on a clock.
-The hero curtain is the one exception: it passes through the static split and
-goes on to cover the hero, because About picks up its ink.
+composition. An entrance may only start from a muted, clipped or offset state
+and resolve to the static one; any continuous loop (the technology banner) ships
+with a visible pause control and rests static under reduced motion. The hero
+curtain is the one scroll exception: it passes through the static split and goes
+on to cover the hero, because About picks up its ink.
 
 ## Do's and Don'ts
 
@@ -415,8 +420,10 @@ goes on to cover the hero, because About picks up its ink.
   full-ink rule under actions and above fact columns.
 - **Do** invert a whole band or panel when a surface must change, using the
   inverse token set.
-- **Do** wrap scroll-driven motion in `prefers-reduced-motion: no-preference`
-  and `@supports (animation-timeline: …)`, and declare only the start state.
+- **Do** wrap scroll-driven and one-shot motion in
+  `prefers-reduced-motion: no-preference`, keep content visible without
+  JavaScript (`:root[data-reveal-ready]`), and pair any continuous loop with an
+  accessible pause control.
 - **Do** draw arrows and icons as SVG strokes of 1.25 to 1.5 width.
 - **Do** use logical properties, the fluid spacing scale and kebab-case BEM
   class names in CSS Modules.
@@ -428,7 +435,8 @@ goes on to cover the hero, because About picks up its ink.
 - **Don't** add shadows, blurs or elevated cards.
 - **Don't** round a container or image; radius is either none, a full circle or
   a pill.
-- **Don't** autoplay or loop motion on a timer; tie it to scroll or to hover.
+- **Don't** autoplay or loop motion without a visible pause control and a static
+  `prefers-reduced-motion` state.
 - **Don't** set the root font size or size type in fixed pixels.
 - **Don't** add a grey that misses the 7:1 (secondary text) or 4.5:1 (ghost
   display) floor in either theme.
