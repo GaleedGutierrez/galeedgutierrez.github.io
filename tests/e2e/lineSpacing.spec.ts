@@ -226,6 +226,8 @@ for (const width of WIDTHS) {
 		const context = await browser.newContext({
 			baseURL,
 			viewport: { width, height: 800 },
+			// Line geometry belongs to the final frame, not the entrance.
+			reducedMotion: 'reduce',
 		});
 		const found = await Promise.all(
 			['/', '/proyectos/', '/404.html', ...projects].map(async (path) => {

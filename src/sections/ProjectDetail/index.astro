@@ -82,17 +82,22 @@ const { src: imageUrl } = await getImage({
 					styles.title,
 					longestWord > 10 && styles['title-long'],
 				]}
+				data-reveal
 				id="project-title"
 			>
 				{project.title}
 			</h1>
 			<p
 				class={styles.kind}
+				data-reveal
 				lang={kind.lang}
 			>
 				{kind.label}
 			</p>
-			<p class={styles.description}>
+			<p
+				class={styles.description}
+				data-reveal
+			>
 				{splitEmoji(project.description).map((part, index) =>
 					index % 2 === 1 ? (
 						<span aria-hidden="true">{part}</span>
@@ -102,7 +107,10 @@ const { src: imageUrl } = await getImage({
 				)}
 			</p>
 			{links.length > 0 ? (
-				<ul class={styles.links}>
+				<ul
+					class={styles.links}
+					data-reveal
+				>
 					{links.map(({ href, label }) => (
 						<li>
 							<a
@@ -124,19 +132,28 @@ const { src: imageUrl } = await getImage({
 					))}
 				</ul>
 			) : (
-				<p class={styles.private}>{t.project.private}</p>
+				<p
+					class={styles.private}
+					data-reveal
+				>
+					{t.project.private}
+				</p>
 			)}
 		</header>
 		<Picture
 			alt={`${t.a11y.screenshotAlt} ${project.title}`}
 			class={styles.screenshot}
+			data-reveal
 			formats={['avif', 'webp']}
 			loading="eager"
 			sizes="100vw"
 			src={screenshot}
 			widths={[640, 1024, 1600]}
 		/>
-		<dl class={styles.facts}>
+		<dl
+			class={styles.facts}
+			data-reveal
+		>
 			<div class={styles.fact}>
 				<dt>{t.project.context}</dt>
 				<dd>{project.context}</dd>
@@ -160,26 +177,40 @@ const { src: imageUrl } = await getImage({
 		</dl>
 		{caseSections.map(({ heading, items }) => (
 			<section class={styles.case}>
-				<h2 class={styles['case-heading']}>{heading}</h2>
-				<ul class={styles['case-list']}>
+				<h2
+					class={styles['case-heading']}
+					data-reveal
+				>
+					{heading}
+				</h2>
+				<ul
+					class={styles['case-list']}
+					data-reveal
+				>
 					{items.map((item) => (
-						<li class="scroll-lit">{item}</li>
+						<li>{item}</li>
 					))}
 				</ul>
 			</section>
 		))}
 		{testimonials.length > 0 && (
 			<section class={styles.case}>
-				<h2 class={styles['case-heading']}>
+				<h2
+					class={styles['case-heading']}
+					data-reveal
+				>
 					{testimonials.length > 1
 						? t.project.testimonials
 						: t.project.testimonial}
 				</h2>
 				<div class={styles.testimonials}>
 					{testimonials.map(({ author, role, text }) => (
-						<figure class={styles.testimonial}>
+						<figure
+							class={styles.testimonial}
+							data-reveal
+						>
 							<blockquote>
-								<p class:list={[styles.quote, 'scroll-lit']}>
+								<p class={styles.quote}>
 									{`${t.project.quoteOpen}${text}${t.project.quoteClose}`}
 								</p>
 							</blockquote>

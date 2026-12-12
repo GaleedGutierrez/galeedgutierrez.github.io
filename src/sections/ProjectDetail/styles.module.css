@@ -59,11 +59,25 @@
 	text-decoration: none;
 	transition:
 		background-color var(--duration-fast) var(--ease-out-expo),
-		color var(--duration-fast) var(--ease-out-expo);
+		color var(--duration-fast) var(--ease-out-expo),
+		transform var(--duration-fast) var(--ease-out-expo);
 
-	&:hover {
+	&:focus-visible {
 		background-color: var(--color-fg);
 		color: var(--color-bg);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		&:hover {
+			background-color: var(--color-fg);
+			color: var(--color-bg);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		&:active {
+			transform: scale(0.97);
+		}
 	}
 
 	@mixin body var(--f-body-lg);
@@ -197,5 +211,210 @@
 	flex-shrink: 0;
 	block-size: 0.6em;
 	inline-size: 0.6em;
+	transition: translate var(--duration-base) var(--ease-out-expo);
 	stroke-width: 1.5;
+}
+
+/* One authored sequence for the case: intro elements follow reading order by
+   `--order`, the screenshot unveils right behind them, facts draw their rules
+   as one block, and case lists rise with a short capped stagger for Read mode.
+   Without motion or JS, every frame rests whole. */
+@media (prefers-reduced-motion: no-preference) {
+	.title {
+		transform-origin: 50% 100%;
+
+		&[data-revealed] {
+			animation: detail-lift var(--duration-lift) var(--ease-out-expo)
+				calc(var(--order) * 80ms) both;
+		}
+
+		:root[data-reveal-ready] &:not([data-revealed]) {
+			opacity: 0;
+		}
+	}
+
+	.description {
+		transform-origin: 50% 100%;
+
+		&[data-revealed] {
+			animation: detail-lift var(--duration-lift) var(--ease-out-expo)
+				calc(var(--order) * 80ms) both;
+		}
+
+		:root[data-reveal-ready] &:not([data-revealed]) {
+			opacity: 0;
+		}
+	}
+
+	.kind,
+	.links,
+	.private {
+		&[data-revealed] {
+			animation: detail-fade var(--duration-slow) var(--ease-out-expo)
+				calc(var(--order) * 80ms) both;
+		}
+
+		:root[data-reveal-ready] &:not([data-revealed]) {
+			opacity: 0;
+		}
+	}
+
+	.screenshot {
+		&[data-revealed] {
+			animation: detail-unveil var(--duration-reveal) var(--ease-in-out)
+				calc(var(--order) * 70ms) both;
+		}
+
+		:root[data-reveal-ready] &:not([data-revealed]) {
+			clip-path: inset(0 0 100% 0);
+		}
+	}
+
+	.facts {
+		.fact {
+			position: relative;
+
+			&::before {
+				position: absolute;
+				inset-inline: 0;
+				inset-block-start: calc(-1 * var(--rule));
+				block-size: var(--rule);
+				background-color: var(--color-rule-strong);
+				transform: scaleX(1);
+				transform-origin: 0 50%;
+				content: "";
+			}
+		}
+
+		&[data-revealed] .fact::before {
+			animation: detail-rule var(--duration-reveal) var(--ease-in-out)
+				calc(var(--order) * 70ms) both;
+		}
+
+		:root[data-reveal-ready] & .fact {
+			border-block-start-color: transparent;
+		}
+
+		:root[data-reveal-ready] &:not([data-revealed]) .fact::before {
+			transform: scaleX(0);
+		}
+	}
+
+	.case-heading {
+		transform-origin: 50% 100%;
+
+		&[data-revealed] {
+			animation: detail-lift var(--duration-lift) var(--ease-out-expo)
+				calc(var(--order) * 80ms) both;
+		}
+
+		:root[data-reveal-ready] &:not([data-revealed]) {
+			opacity: 0;
+		}
+	}
+
+	.case-list {
+		&[data-revealed] li {
+			animation: detail-item var(--duration-slow) var(--ease-out-expo)
+				180ms both;
+
+			&:nth-child(1) {
+				animation-delay: 60ms;
+			}
+
+			&:nth-child(2) {
+				animation-delay: 110ms;
+			}
+
+			&:nth-child(3) {
+				animation-delay: 150ms;
+			}
+		}
+
+		:root[data-reveal-ready] &:not([data-revealed]) li {
+			opacity: 0;
+		}
+	}
+
+	.quote {
+		transform-origin: 50% 100%;
+
+		.testimonial[data-revealed] & {
+			animation: detail-lift var(--duration-lift) var(--ease-out-expo)
+				calc(var(--order) * 80ms) both;
+		}
+
+		:root[data-reveal-ready] .testimonial:not([data-revealed]) & {
+			opacity: 0;
+		}
+	}
+
+	.cite {
+		.testimonial[data-revealed] & {
+			animation: detail-fade var(--duration-slow) var(--ease-out-expo)
+				calc(120ms + var(--order) * 80ms) both;
+		}
+
+		:root[data-reveal-ready] .testimonial:not([data-revealed]) & {
+			opacity: 0;
+		}
+	}
+
+	.next-arrow {
+		.contact:focus-visible &,
+		.next:focus-visible & {
+			translate: var(--space-xs) 0;
+		}
+
+		@media (hover: hover) and (pointer: fine) {
+			.contact:hover &,
+			.next:hover & {
+				translate: var(--space-xs) 0;
+			}
+		}
+	}
+}
+
+@keyframes detail-lift {
+	from {
+		transform: var(--lift-from);
+		opacity: 0;
+	}
+
+	to {
+		transform: perspective(40em);
+	}
+}
+
+@keyframes detail-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes detail-unveil {
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+
+	to {
+		clip-path: inset(0);
+	}
+}
+
+@keyframes detail-item {
+	from {
+		translate: 0 var(--space-xs);
+		opacity: 0;
+	}
+}
+
+@keyframes detail-rule {
+	from {
+		transform: scaleX(0);
+	}
+
+	to {
+		transform: scaleX(1);
+	}
 }
