@@ -46,7 +46,7 @@
 		"@fontsource-variable/hubot-sans": "^5.3.0",
 		"@fontsource-variable/mona-sans": "^5.3.0",
 		"@galeedgutierrez/shared-assets": "^0.10.1",
-		"astro": "^7.4.13",
+		"astro": "^7.4.14",
 		"astro-icon": "^1.2.0",
 		"astro-seo": "^1.2.0",
 		"astro-seo-schema": "^7.0.2",
