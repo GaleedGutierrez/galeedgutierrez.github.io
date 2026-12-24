@@ -76,6 +76,17 @@ describe('demo proxy', () => {
 		expect(await response.text()).toBe('demo');
 	});
 
+	it('keeps the demos out of search results', async () => {
+		vi.stubGlobal('fetch', vi.fn(answer('demo', { status: 200 })));
+
+		const response = await worker.fetch(
+			new Request(`${SITE}/Brand-Platzi/`),
+			bindings,
+		);
+
+		expect(response.headers.get('x-robots-tag')).toBe('noindex');
+	});
+
 	it('keeps a GitHub Pages redirect on the site domain', async () => {
 		vi.stubGlobal(
 			'fetch',
