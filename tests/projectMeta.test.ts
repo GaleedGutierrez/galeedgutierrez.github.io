@@ -42,7 +42,11 @@ describe('toSearchDescription', () => {
 	});
 
 	it('cuts a long description at a whole word, with an ellipsis', () => {
-		const shop = byTitle('Shop.co');
+		const shop = {
+			...byTitle('Shop.co'),
+			description:
+				'Tienda online del trabajo integrador de Analista Programador Universitario, con inicio de sesión, rutas protegidas, favoritos y carga, edición y borrado de productos.',
+		};
 		const text = toSearchDescription(shop, words);
 
 		expect(text.length).toBeLessThanOrEqual(MAX_SEARCH_DESCRIPTION);
