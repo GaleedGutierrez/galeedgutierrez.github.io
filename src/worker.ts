@@ -48,6 +48,11 @@ export default {
 		const response = new Response(upstream.body, upstream);
 		const location = response.headers.get('location');
 
+		// Course exercises, some of them clones of other sites: open to
+		// visitors, out of search results. Not a robots.txt rule, which would
+		// keep crawlers from ever reading this header.
+		response.headers.set('x-robots-tag', 'noindex');
+
 		// Compares parsed origins, not strings: a prefix check would also
 		// rewrite a host such as galeedgutierrez.github.io.example.com.
 		if (location) {

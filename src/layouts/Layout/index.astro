@@ -9,13 +9,13 @@ import { getLastModified } from '@galeedgutierrez/frontend-config/git';
 import { education, technologies } from '@galeedgutierrez/shared-assets';
 import portrait from '@galeedgutierrez/shared-assets/assets/images/me/me-large.webp';
 import { SEO } from 'astro-seo';
-import { Schema } from 'astro-seo-schema';
 import type { Thing } from 'schema-dts';
 
 import Cursor from '@/components/Cursor/index.astro';
 import Footer from '@/components/Footer/index.astro';
 import Header from '@/components/Header/index.astro';
 import { buildEducationSchema } from '@/data/educationSchema';
+import { serializeJsonLd } from '@/data/jsonLd';
 import { buildPersonSchema, buildProfilePageSchema } from '@/data/personSchema';
 import { FEATURED_COUNT, getFeaturedProjects } from '@/data/projects';
 import { projectWorkId } from '@/data/projectSchema';
@@ -224,23 +224,22 @@ const ogImage = {
 			}}
 		/>
 		{!noindex && (
-			<Schema
-				item={{
-					'@context': 'https://schema.org',
-					'@graph': [
-						{
-							'@type': 'WebSite',
-							'@id': WEBSITE_ID,
-							url: `${SITE_URL}/`,
-							name: person.name,
-							inLanguage: 'es-AR',
-							publisher: { '@id': PERSON_ID },
-						},
-						...profileNodes,
-						personNode,
-						...schema,
-					],
-				}}
+			<script
+				is:inline
+				set:html={serializeJsonLd([
+					{
+						'@type': 'WebSite',
+						'@id': WEBSITE_ID,
+						url: `${SITE_URL}/`,
+						name: person.name,
+						inLanguage: 'es-AR',
+						publisher: { '@id': PERSON_ID },
+					},
+					...profileNodes,
+					personNode,
+					...schema,
+				])}
+				type="application/ld+json"
 			/>
 		)}
 	</head>
