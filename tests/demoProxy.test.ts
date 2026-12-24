@@ -76,7 +76,7 @@ describe('demo proxy', () => {
 		expect(await response.text()).toBe('demo');
 	});
 
-	it('keeps the demos out of search results', async () => {
+	it('lets search engines index the demos', async () => {
 		vi.stubGlobal('fetch', vi.fn(answer('demo', { status: 200 })));
 
 		const response = await worker.fetch(
@@ -84,7 +84,59 @@ describe('demo proxy', () => {
 			bindings,
 		);
 
-		expect(response.headers.get('x-robots-tag')).toBe('noindex');
+		expect(response.headers.has('x-robots-tag')).toBe(false);
+	});
+
+	it.each([
+		['/Brand-Platzi/', '/Brand-Platzi/'],
+		['/Brand-Platzi/index.html', '/Brand-Platzi/'],
+		['/Brand-Platzi/about.html?from=home', '/Brand-Platzi/about.html'],
+	])(
+		'names the site domain as the canonical of %s',
+		async (path, canonical) => {
+			const html = { 'content-type': 'text/html; charset=utf-8' };
+			const stale = `<link rel="canonical" href="${PAGES}/Brand-Platzi/" />`;
+			const styles = '<link rel="stylesheet" href="style.css" />';
+
+			vi.stubGlobal(
+				'fetch',
+				vi.fn(
+					answer(`${stale}${styles}`, { status: 200, headers: html }),
+				),
+			);
+
+			const response = await worker.fetch(
+				new Request(`${SITE}${path}`),
+				bindings,
+			);
+
+			expect(response.headers.get('link')).toBe(
+				`<${SITE}${canonical}>; rel="canonical"`,
+			);
+			expect(await response.text()).toBe(styles);
+		},
+	);
+
+	it('passes a file that is not a page through unchanged', async () => {
+		const script = 'const tag = \'<link rel="canonical" href="/" />\';';
+
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(
+				answer(script, {
+					status: 200,
+					headers: { 'content-type': 'application/javascript' },
+				}),
+			),
+		);
+
+		const response = await worker.fetch(
+			new Request(`${SITE}/Brand-Platzi/index.js`),
+			bindings,
+		);
+
+		expect(response.headers.has('link')).toBe(false);
+		expect(await response.text()).toBe(script);
 	});
 
 	it('keeps a GitHub Pages redirect on the site domain', async () => {

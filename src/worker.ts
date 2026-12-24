@@ -1,3 +1,5 @@
+import { SITE_URL } from '@/data/site';
+
 // The Worker in front of the static assets. It only runs for the paths listed
 // in wrangler.jsonc `assets.run_worker_first`: the course and lab demos that
 // GitHub Pages used to serve under galeedgutierrez.com/<repository>/. Every
@@ -9,11 +11,37 @@
  * redirect every demo back here, in a loop.
  */
 const PAGES_ORIGIN = 'https://galeedgutierrez.github.io';
+/** A canonical link element in a demo's HTML. */
+const CANONICAL_LINK = /<link\b[^>]*\brel=["']?canonical\b[^>]*>/giu;
 
 interface Bindings {
 	/** The static assets binding (dist/), with its 404 page. */
 	ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
+
+/**
+ * Names the page on the site's domain as the canonical one. The demos are also
+ * public on GitHub Pages, and some of them declare that copy, or an http or www
+ * address, as canonical. The header replaces whatever the HTML says.
+ * @param page - A demo's HTML page.
+ * @param pathname - The path it was requested at.
+ * @returns The page with a canonical `Link` header and no canonical element.
+ */
+const withCanonical = async (
+	page: Response,
+	pathname: string,
+): Promise<Response> => {
+	const html = await page.text();
+	const response = new Response(html.replaceAll(CANONICAL_LINK, ''), page);
+	const canonical = SITE_URL + pathname.replace(/\/index\.html$/u, '/');
+
+	response.headers.set('link', `<${canonical}>; rel="canonical"`);
+	// They describe the original bytes.
+	response.headers.delete('content-length');
+	response.headers.delete('etag');
+
+	return response;
+};
 
 export default {
 	/**
@@ -45,13 +73,16 @@ export default {
 			return bindings.ASSETS.fetch(request);
 		}
 
+		const isPage =
+			upstream.status === 200 &&
+			upstream.headers.get('content-type')?.startsWith('text/html');
+
+		if (isPage) {
+			return withCanonical(upstream, url.pathname);
+		}
+
 		const response = new Response(upstream.body, upstream);
 		const location = response.headers.get('location');
-
-		// Course exercises, some of them clones of other sites: open to
-		// visitors, out of search results. Not a robots.txt rule, which would
-		// keep crawlers from ever reading this header.
-		response.headers.set('x-robots-tag', 'noindex');
 
 		// Compares parsed origins, not strings: a prefix check would also
 		// rewrite a host such as galeedgutierrez.github.io.example.com.
