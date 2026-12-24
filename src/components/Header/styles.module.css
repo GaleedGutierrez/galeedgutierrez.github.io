@@ -104,9 +104,20 @@
 	@mixin body var(--f-body-lg);
 }
 
-/* Small screens: the three anchors move to the footer; projects stays. */
+/* Small screens: projects and contact stay; the two anchors between them move
+   to the footer. The gap grows from 8px at 320px wide to 20px at 390px, so both
+   links share one line on the narrowest phones. */
 @media (width < 48em) {
-	.list li:not(:first-child) {
+	.header,
+	.list {
+		column-gap: clamp(var(--space-xs), -2.93rem + 17.1vw, var(--space-m));
+	}
+
+	.list li:not(:first-child, :last-child) {
 		display: none;
+	}
+
+	.link {
+		font-size: var(--f-body);
 	}
 }
