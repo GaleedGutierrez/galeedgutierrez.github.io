@@ -185,6 +185,38 @@
 	}
 }
 
+/* What a client says of that work, under the list it backs up. On wide
+   screens it keeps the track's split: who speaks on the left, the words
+   where the services were. */
+.testimonial {
+	display: grid;
+	gap: var(--space-m) var(--space-l);
+	padding-block-start: var(--space-m);
+	border-block-start: var(--rule) solid var(--color-inverse-dim);
+
+	@media (width >= 64em) {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+		& blockquote {
+			grid-row: 1;
+			grid-column: 2;
+		}
+	}
+}
+
+.quote {
+	@mixin statement;
+}
+
+.cite {
+	display: grid;
+	gap: var(--space-2xs);
+	align-content: start;
+	justify-items: start;
+
+	@mixin body var(--f-body-lg);
+}
+
 @keyframes services-lift {
 	from {
 		transform: var(--lift-from);

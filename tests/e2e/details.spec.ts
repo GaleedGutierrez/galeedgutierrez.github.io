@@ -52,6 +52,25 @@ for (const path of [
 	});
 }
 
+test('the home quotes the client next to the services and links the case', async ({
+	page,
+}) => {
+	await page.goto('/');
+
+	const testimonial = page.locator('#servicios figure');
+
+	await expect(testimonial.locator('blockquote')).toHaveText(
+		'“Desde que tengo este programa ya no pierdo tiempo cambiando de nombre la música que descargo y ya no tengo miedo de descargar algún virus. El programa es muy intuitivo y fácil de usar.”',
+	);
+	await expect(testimonial.locator('figcaption')).toContainText(
+		'Enrique, DJ, Enrique Producciones',
+	);
+	await expect(testimonial.getByRole('link')).toHaveAttribute(
+		'href',
+		'/blog/freelance-projects/0/youtube-downloader/',
+	);
+});
+
 test('a freelance case quotes its client by name', async ({ page }) => {
 	await page.goto('/blog/freelance-projects/0/youtube-downloader/');
 

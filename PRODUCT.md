@@ -81,8 +81,9 @@ told as a case (problem, solution, results, lessons) instead of a thumbnail.
   with screenshots; education; certificates with diplomas; the technology
   catalog with icons; photos in `assets/images/me`; favicons.
 - One client testimonial: Enrique (DJ, Enrique Producciones) on the YouTube
-  Downloader case, quoted word for word with his permission. No other
-  testimonials, client quotes, metrics or press exist. Do not invent them.
+  Downloader case and under the services on the home, quoted word for word with
+  his permission. No other testimonials, client quotes, metrics or press exist.
+  Do not invent them.
 
 ## Product Principles
 
