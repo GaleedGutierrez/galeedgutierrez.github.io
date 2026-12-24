@@ -173,7 +173,7 @@
 	@mixin body;
 }
 
-/* A freelance case ends on the offer before the next project. */
+/* Every project ends on the offer before the next one. */
 .contact {
 	display: flex;
 	gap: var(--space-m);

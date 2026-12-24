@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 
+import { getProjectsByKind } from '@/data/projects';
 import { getDictionary } from '@/i18n';
 
 import styles from './styles.module.css';
@@ -17,6 +18,12 @@ const services = t.services.items.map((service, index) => ({
 	...service,
 	icon: icons.at(index) ?? 'lucide:code',
 }));
+const testimonials = getProjectsByKind('freelance').flatMap((project) =>
+	(project.testimonials ?? []).map((testimonial) => ({
+		...testimonial,
+		project,
+	})),
+);
 ---
 
 <section
@@ -77,6 +84,21 @@ const services = t.services.items.map((service, index) => ({
 			))}
 		</ul>
 	</div>
+	{testimonials.map(({ author, role, text, project }) => (
+		<figure class={styles.testimonial}>
+			<blockquote>
+				<p class={styles.quote}>
+					{`${t.project.quoteOpen}${text}${t.project.quoteClose}`}
+				</p>
+			</blockquote>
+			<figcaption class={styles.cite}>
+				<span>
+					{author}, {role}
+				</span>
+				<a href={project.path}>{project.title}</a>
+			</figcaption>
+		</figure>
+	))}
 </section>
 <script>
 	import { initServiceDrift } from '@/scripts/serviceDrift';
