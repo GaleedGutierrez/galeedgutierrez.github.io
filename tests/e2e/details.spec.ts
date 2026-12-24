@@ -38,13 +38,19 @@ test('the 404 page leads to the projects and to contact', async ({ page }) => {
 	);
 });
 
-test('a freelance case ends with a way to get in touch', async ({ page }) => {
-	await page.goto('/blog/freelance-projects/0/youtube-downloader/');
+for (const path of [
+	'/blog/freelance-projects/0/youtube-downloader/',
+	'/blog/open-source-projects/0/web-oficial-de-la-velada-del-ano/',
+	'/blog/personal-projects/0/brand/',
+]) {
+	test(`${path} ends with a way to get in touch`, async ({ page }) => {
+		await page.goto(path);
 
-	await expect(
-		page.locator('main').getByRole('link', { name: 'Hablemos' }),
-	).toHaveAttribute('href', '/#contacto');
-});
+		await expect(
+			page.locator('main').getByRole('link', { name: 'Hablemos' }),
+		).toHaveAttribute('href', '/#contacto');
+	});
+}
 
 test('a freelance case quotes its client by name', async ({ page }) => {
 	await page.goto('/blog/freelance-projects/0/youtube-downloader/');
